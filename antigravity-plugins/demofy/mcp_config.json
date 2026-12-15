@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "demofy": {
+      "serverUrl": "https://app.demofy.io/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pubfly",
+  "displayName": "Pubfly",
+  "version": "1.0.0",
+  "description": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "What is the release status of my apps on the App Store, Google Play and Microsoft Store?",
+    "Preview a listing description change for my Android app before sending it",
+    "Is any of my iOS builds stuck in App Review?"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "pubfly",
+    "app-store",
+    "google-play",
+    "releases",
+    "mcp",
+    "antigravity"
+  ],
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca",
+    "url": "https://devino.ca"
+  },
+  "homepage": "https://pubfly.io",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "license": "MIT"
+}

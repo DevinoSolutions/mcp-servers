@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "videofy",
+  "displayName": "Videofy",
+  "version": "1.0.0",
+  "description": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Make a 30-second marketing video for my product from https://example.com",
+    "What videos are in my Videofy workspace and which are ready to post?",
+    "Plan a short UGC-style video about our new feature"
+  ],
+  "category": "Marketing",
+  "keywords": [
+    "videofy",
+    "marketing-video",
+    "video-generation",
+    "ugc",
+    "mcp",
+    "antigravity"
+  ],
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca",
+    "url": "https://devino.ca"
+  },
+  "homepage": "https://videofy.now",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "license": "MIT"
+}

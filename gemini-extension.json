@@ -9,6 +9,9 @@
     "caly": {
       "httpUrl": "https://mcp.trycaly.com/mcp"
     },
+    "demofy": {
+      "httpUrl": "https://app.demofy.io/api/mcp"
+    },
     "dodomain": {
       "httpUrl": "https://app.dodomain.io/api/mcp"
     },
@@ -21,6 +24,9 @@
     "postify": {
       "httpUrl": "https://app.usepostify.com/api/mcp"
     },
+    "pubfly": {
+      "httpUrl": "https://app.pubfly.io/api/mcp"
+    },
     "sendly": {
       "httpUrl": "https://app.sendly.now/api/mcp"
     },
@@ -29,6 +35,9 @@
     },
     "snapvisor": {
       "httpUrl": "https://mcp.snapvisor.io/"
+    },
+    "statify": {
+      "httpUrl": "https://app.statify.now/api/mcp"
     },
     "superbooks": {
       "httpUrl": "https://app.superbooks.io/mcp"
@@ -41,6 +50,9 @@
     },
     "uptimely": {
       "httpUrl": "https://app.getuptimely.com/api/mcp"
+    },
+    "videofy": {
+      "httpUrl": "https://app.videofy.now/api/mcp"
     },
     "voicelabs": {
       "httpUrl": "https://app.voicelabs.now/api/mcp"
