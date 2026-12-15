@@ -64,6 +64,37 @@
       }
     },
     {
+      "name": "demofy",
+      "displayName": "Demofy",
+      "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+      "mcpUrl": "https://app.demofy.io/api/mcp",
+      "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/demofy",
+      "homepage": "https://demofy.io/docs/mcp",
+      "links": {
+        "cursor": "https://cursor.com/install-mcp?name=demofy&config=eyJ1cmwiOiJodHRwczovL2FwcC5kZW1vZnkuaW8vYXBpL21jcCJ9",
+        "cursorDeeplink": "cursor://anysphere.cursor-deeplink/mcp/install?name=demofy&config=eyJ1cmwiOiJodHRwczovL2FwcC5kZW1vZnkuaW8vYXBpL21jcCJ9",
+        "vscode": "https://insiders.vscode.dev/redirect/mcp/install?name=demofy&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.demofy.io%2Fapi%2Fmcp%22%7D",
+        "vscodeDeeplink": "vscode:mcp/install?%7B%22name%22%3A%22demofy%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.demofy.io%2Fapi%2Fmcp%22%7D",
+        "kiro": "https://kiro.dev/launch/mcp/add?name=demofy&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.demofy.io%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D",
+        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IkRlbW9meSIsImJhc2VVcmwiOiJodHRwczovL2FwcC5kZW1vZnkuaW8vYXBpL21jcCJ9",
+        "claudeDirectory": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "chatgpt": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "antigravityCommand": "agy plugin install https://github.com/DevinoSolutions/mcp-servers/antigravity-plugins/demofy",
+        "geminiCliCommand": "gemini extensions install https://github.com/DevinoSolutions/mcp-servers",
+        "claudeCodeCommand": "claude mcp add --transport http demofy https://app.demofy.io/api/mcp",
+        "codexToml": "[mcp_servers.demofy]\nurl = \"https://app.demofy.io/api/mcp\"\n",
+        "manualUrl": "https://app.demofy.io/api/mcp"
+      }
+    },
+    {
       "name": "dodomain",
       "displayName": "doDomain",
       "description": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.",
@@ -270,6 +301,37 @@
       }
     },
     {
+      "name": "statify",
+      "displayName": "Statify",
+      "description": "Read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
+      "mcpUrl": "https://app.statify.now/api/mcp",
+      "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/statify",
+      "homepage": "https://statify.now/docs/mcp",
+      "links": {
+        "cursor": "https://cursor.com/install-mcp?name=statify&config=eyJ1cmwiOiJodHRwczovL2FwcC5zdGF0aWZ5Lm5vdy9hcGkvbWNwIn0%3D",
+        "cursorDeeplink": "cursor://anysphere.cursor-deeplink/mcp/install?name=statify&config=eyJ1cmwiOiJodHRwczovL2FwcC5zdGF0aWZ5Lm5vdy9hcGkvbWNwIn0=",
+        "vscode": "https://insiders.vscode.dev/redirect/mcp/install?name=statify&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.statify.now%2Fapi%2Fmcp%22%7D",
+        "vscodeDeeplink": "vscode:mcp/install?%7B%22name%22%3A%22statify%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.statify.now%2Fapi%2Fmcp%22%7D",
+        "kiro": "https://kiro.dev/launch/mcp/add?name=statify&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.statify.now%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D",
+        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IlN0YXRpZnkiLCJiYXNlVXJsIjoiaHR0cHM6Ly9hcHAuc3RhdGlmeS5ub3cvYXBpL21jcCJ9",
+        "claudeDirectory": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "chatgpt": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "antigravityCommand": "agy plugin install https://github.com/DevinoSolutions/mcp-servers/antigravity-plugins/statify",
+        "geminiCliCommand": "gemini extensions install https://github.com/DevinoSolutions/mcp-servers",
+        "claudeCodeCommand": "claude mcp add --transport http statify https://app.statify.now/api/mcp",
+        "codexToml": "[mcp_servers.statify]\nurl = \"https://app.statify.now/api/mcp\"\n",
+        "manualUrl": "https://app.statify.now/api/mcp"
+      }
+    },
+    {
       "name": "superbooks",
       "displayName": "SuperBooks",
       "description": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
@@ -386,6 +448,37 @@
         "claudeCodeCommand": "claude mcp add --transport http uptimely https://app.getuptimely.com/api/mcp",
         "codexToml": "[mcp_servers.uptimely]\nurl = \"https://app.getuptimely.com/api/mcp\"\n",
         "manualUrl": "https://app.getuptimely.com/api/mcp"
+      }
+    },
+    {
+      "name": "videofy",
+      "displayName": "Videofy",
+      "description": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "mcpUrl": "https://app.videofy.now/api/mcp",
+      "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/videofy",
+      "homepage": "https://videofy.now/llms.txt",
+      "links": {
+        "cursor": "https://cursor.com/install-mcp?name=videofy&config=eyJ1cmwiOiJodHRwczovL2FwcC52aWRlb2Z5Lm5vdy9hcGkvbWNwIn0%3D",
+        "cursorDeeplink": "cursor://anysphere.cursor-deeplink/mcp/install?name=videofy&config=eyJ1cmwiOiJodHRwczovL2FwcC52aWRlb2Z5Lm5vdy9hcGkvbWNwIn0=",
+        "vscode": "https://insiders.vscode.dev/redirect/mcp/install?name=videofy&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.videofy.now%2Fapi%2Fmcp%22%7D",
+        "vscodeDeeplink": "vscode:mcp/install?%7B%22name%22%3A%22videofy%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.videofy.now%2Fapi%2Fmcp%22%7D",
+        "kiro": "https://kiro.dev/launch/mcp/add?name=videofy&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.videofy.now%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D",
+        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IlZpZGVvZnkiLCJiYXNlVXJsIjoiaHR0cHM6Ly9hcHAudmlkZW9meS5ub3cvYXBpL21jcCJ9",
+        "claudeDirectory": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "chatgpt": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "antigravityCommand": "agy plugin install https://github.com/DevinoSolutions/mcp-servers/antigravity-plugins/videofy",
+        "geminiCliCommand": "gemini extensions install https://github.com/DevinoSolutions/mcp-servers",
+        "claudeCodeCommand": "claude mcp add --transport http videofy https://app.videofy.now/api/mcp",
+        "codexToml": "[mcp_servers.videofy]\nurl = \"https://app.videofy.now/api/mcp\"\n",
+        "manualUrl": "https://app.videofy.now/api/mcp"
       }
     },
     {

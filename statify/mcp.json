@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "statify": {
+      "url": "https://app.statify.now/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "demofy",
+  "version": "1.0.0",
+  "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca",
+    "url": "https://devino.ca"
+  },
+  "homepage": "https://demofy.io",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "license": "MIT",
+  "keywords": [
+    "demofy",
+    "demo-video",
+    "screen-recording",
+    "product-demo",
+    "demo video",
+    "product demo",
+    "walkthrough",
+    "screen recording",
+    "mcp"
+  ]
+}
