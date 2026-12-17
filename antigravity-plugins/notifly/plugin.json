@@ -10,7 +10,6 @@
     "Did the welcome email go out to dana@example.com?",
     "Send the order-confirmation workflow to subscriber wc-1020"
   ],
-  "category": "Developer Tools",
   "keywords": [
     "notifly",
     "notifications",

@@ -10,7 +10,6 @@
     "Approve build 42, the nav restyle is intentional",
     "Ignore the date-widget change, it's the flaky clock again"
   ],
-  "category": "Developer Tools",
   "keywords": [
     "snapvisor",
     "testing",
