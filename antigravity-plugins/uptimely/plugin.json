@@ -10,7 +10,6 @@
     "Start monitoring https://api.example.com/health and run a first check",
     "Write up the postmortem for yesterday's checkout outage"
   ],
-  "category": "Developer Tools",
   "keywords": [
     "uptimely",
     "uptime",

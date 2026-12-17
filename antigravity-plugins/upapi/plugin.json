@@ -10,7 +10,6 @@
     "Search the web for the latest release notes of this library through upAPI",
     "Fetch the GitHub repo details for DevinoSolutions/mcp-servers via upAPI"
   ],
-  "category": "Developer Tools",
   "keywords": [
     "upapi",
     "api",

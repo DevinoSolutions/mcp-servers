@@ -10,7 +10,6 @@
     "Start a doDomain connect session for shop.acme.com on my app and give me the DNS records",
     "Which of my connected customer domains have DNS drift right now?"
   ],
-  "category": "Developer Tools",
   "keywords": [
     "dodomain",
     "domains",
