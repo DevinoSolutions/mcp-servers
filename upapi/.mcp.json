@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "upapi": {
+      "type": "http",
+      "url": "https://app.upapi.io/api/mcp"
+    }
+  }
+}

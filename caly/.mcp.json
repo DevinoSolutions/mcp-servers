@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "caly": {
+      "type": "http",
+      "url": "https://mcp.trycaly.com/mcp"
+    }
+  }
+}
