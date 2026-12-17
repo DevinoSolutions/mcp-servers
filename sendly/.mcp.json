@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sendly": {
+      "type": "http",
+      "url": "https://app.sendly.now/api/mcp"
+    }
+  }
+}

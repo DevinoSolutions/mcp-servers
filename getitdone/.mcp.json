@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "getitdone": {
+      "type": "http",
+      "url": "https://app.nowgetitdone.com/api/mcp"
+    }
+  }
+}

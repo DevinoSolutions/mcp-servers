@@ -1,0 +1,22 @@
+{
+  "name": "getitdone",
+  "displayName": "GetItDone",
+  "version": "1.0.0",
+  "description": "Create, update and track tasks and projects across your GetItDone team workspaces.",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca"
+  },
+  "homepage": "https://nowgetitdone.com/docs/connecting-ai-assistants",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "privacyPolicyUrl": "https://nowgetitdone.com/privacy",
+  "license": "MIT",
+  "keywords": [
+    "getitdone",
+    "tasks",
+    "project-management",
+    "teams",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

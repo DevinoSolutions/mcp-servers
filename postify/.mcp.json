@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "postify": {
+      "type": "http",
+      "url": "https://app.usepostify.com/api/mcp"
+    }
+  }
+}
