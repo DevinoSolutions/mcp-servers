@@ -18,11 +18,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECK = ROOT / "scripts" / "check_packages.py"
+NL = chr(10)
+BOM = chr(0xFEFF)
+SKILL = NL.join(["---", "name: checking-caly-stats", "description: Reads Caly stats.", "---", "", "# Caly", ""])
 FAIL_LINE = re.compile(r"^FAIL (\S+) \((\d+)\)$", re.M)
 
 
 def run_check(tree):
-    result = subprocess.run([sys.executable, str(CHECK), str(tree)], capture_output=True, text=True)
+    result = subprocess.run([sys.executable, "-I", str(CHECK), str(tree)], capture_output=True, text=True)
     counts = {rule: int(n) for rule, n in FAIL_LINE.findall(result.stdout)}
     return result.returncode, counts, result.stdout
 
@@ -173,10 +176,39 @@ class CheckPackages(unittest.TestCase):
         self.assert_fails("skill-frontmatter")
 
     def test_a_valid_new_skill_folder_adds_no_failure(self):
-        # What adding antigravity-plugins/statify/skills looks like.
-        self.add("antigravity-plugins/statify/skills/checking-statify-stats/SKILL.md",
-                 "---\nname: checking-statify-stats\ndescription: Reads Statify analytics.\n---\n\n# Statify\n")
+        # A hand-written product (caly) gains a skill; the copilot generator would reject an extra
+        # skill for a product it generates, so this stays in antigravity-plugins/.
+        self.add("antigravity-plugins/caly/skills/checking-caly-stats/SKILL.md", SKILL)
         self.assert_no_new_failures()
+
+    def test_a_skill_file_with_a_byte_order_mark_is_read_not_rejected(self):
+        self.add("antigravity-plugins/caly/skills/checking-caly-stats/SKILL.md", BOM + SKILL)
+        self.assert_no_new_failures()
+
+    def test_a_stale_but_valid_generated_copilot_file_fails_the_generator_rule(self):
+        self.edit_json("copilot-plugins/bioflow/plugin.json", lambda d: d.update(description=d["description"] + " (edited)"))
+        self.assert_fails("generator-fresh")
+
+    def test_a_readme_endpoint_that_differs_from_mcp_json_fails(self):
+        self.edit("README.md", lambda text: text.replace("`https://mcp.trycaly.com/mcp`", "`https://example.invalid/mcp`", 1))
+        self.assert_fails("mcp-url")
+
+    def test_a_different_url_in_the_grok_mcp_file_fails(self):
+        self.edit_json("caly/.mcp.json", lambda d: d["mcpServers"]["caly"].update(url="https://example.invalid/mcp"))
+        self.assert_fails("mcp-url")
+
+    def test_a_different_url_in_the_agent_plugins_package_fails(self):
+        self.edit_json("agent-plugins/caly/mcp.json", lambda d: d["mcpServers"]["caly"].update(url="https://example.invalid/mcp"))
+        self.assert_fails("mcp-url")
+
+    def test_a_duplicate_json_key_fails(self):
+        self.edit("copilot-plugins/caly/plugin.json",
+                  lambda text: text.replace('"license": "MIT",', '"license": "MIT",' + NL + '  "license": "GPL",', 1))
+        self.assert_fails("json-valid")
+
+    def test_a_package_folder_in_agent_plugins_without_a_product_fails(self):
+        self.copy_dir("agent-plugins/caly", "agent-plugins/ghost")
+        self.assert_fails("orphan-package")
 
 
 if __name__ == "__main__":
