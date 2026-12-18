@@ -4,6 +4,8 @@ Anonymous one-to-one text chat with strangers: find a chat, read and reply, leav
 
 This plugin connects [Google Antigravity](https://antigravity.google) to the hosted SafeMeet MCP server at `https://app.safemeet.now/api/mcp` (Streamable HTTP). There is nothing to run locally and no API key: the first time the agent calls the server, a browser window opens on the SafeMeet sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. You need an account at https://safemeet.now.
 
+Skills included: `chatting-on-safemeet`, `staying-safe-on-safemeet`.
+
 ## Install
 
 From the Antigravity Marketplace, once listed:
@@ -26,4 +28,4 @@ The server runs in Code Mode: it exposes `search_tools` and `execute_typescript`
 
 ## Support
 
-Maintained by [Devino Solutions](https://devino.ca). Contact support@devino.ca. MIT licensed.
+Maintained by [Devino Solutions](https://devino.ca). Contact support@devino.ca. MIT licensed. Privacy policy: https://safemeet.now/privacy.

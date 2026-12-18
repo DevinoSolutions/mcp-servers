@@ -28,4 +28,4 @@ The server runs in Code Mode: it exposes `search_tools` and `execute_typescript`
 
 ## Support
 
-Maintained by [Devino Solutions](https://devino.ca). Contact support@devino.ca. MIT licensed.
+Maintained by [Devino Solutions](https://devino.ca). Contact support@devino.ca. MIT licensed. Privacy policy: https://trycaly.com/privacy.

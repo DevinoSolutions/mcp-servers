@@ -4,6 +4,8 @@ Search Marka listings, draft and publish them, run orders and shipping, manage b
 
 This plugin connects [Google Antigravity](https://antigravity.google) to the hosted Marka MCP server at `https://joinmarka.com/api/mcp` (Streamable HTTP). There is nothing to run locally and no API key: the first time the agent calls the server, a browser window opens on the Marka sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. You need an account at https://joinmarka.com/en.
 
+Skills included: `creating-marka-listings`, `finding-marka-listings`, `managing-marka-orders`.
+
 ## Install
 
 From the Antigravity Marketplace, once listed:
@@ -26,4 +28,4 @@ The server runs in Code Mode: it exposes `search_tools` and `execute_typescript`
 
 ## Support
 
-Maintained by [Devino Solutions](https://devino.ca). Contact support@devino.ca. MIT licensed.
+Maintained by [Devino Solutions](https://devino.ca). Contact support@devino.ca. MIT licensed. Privacy policy: https://joinmarka.com/en/privacy.
