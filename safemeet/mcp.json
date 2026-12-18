@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "safemeet": {
+      "url": "https://app.safemeet.now/api/mcp"
+    }
+  }
+}

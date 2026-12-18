@@ -1,0 +1,22 @@
+{
+  "name": "videofy",
+  "displayName": "Videofy",
+  "version": "1.0.0",
+  "description": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca"
+  },
+  "homepage": "https://videofy.now/llms.txt",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "privacyPolicyUrl": "https://videofy.now/privacy",
+  "license": "MIT",
+  "keywords": [
+    "videofy",
+    "marketing-video",
+    "video-generation",
+    "ugc",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

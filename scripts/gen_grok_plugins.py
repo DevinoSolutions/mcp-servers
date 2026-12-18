@@ -2,8 +2,9 @@
 
 Grok Build (xai-org/plugin-marketplace) reads a plugin's manifest from
 `.grok-plugin/plugin.json` and its MCP servers from `.mcp.json` at the plugin root.
-This script writes both for each server in GROK_SERVERS, so the wording is never
-re-typed:
+This script writes both for every server folder that has a `.cursor-plugin/plugin.json`
+(discovered, not listed, so a new product folder is covered as soon as it exists), so the wording
+is never re-typed:
 
   <server>/.cursor-plugin/plugin.json -> <server>/.grok-plugin/plugin.json
       (name, version, description, author, homepage, repository, license, keywords, logo copied
@@ -26,8 +27,11 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 CHECK = "--check" in sys.argv[1:]
 ROOT = Path(args[0]) if args else Path(__file__).resolve().parents[1]
 
-# The eight B2B products listed in Grok Build's plugin marketplace.
-GROK_SERVERS = ["upapi", "uptimely", "notifly", "sendly", "getitdone", "caly", "superbooks", "postify"]
+# Every product folder with a Cursor manifest is a Grok Build plugin. A folder that has an
+# mcp.json but no `.cursor-plugin/plugin.json` has no source manifest to copy, so it is reported
+# (not silently ignored) and left for someone to add the manifest first.
+GROK_SERVERS = sorted(p.parent.parent.name for p in ROOT.glob("*/.cursor-plugin/plugin.json"))
+SKIPPED = sorted(p.parent.name for p in ROOT.glob("*/mcp.json") if p.parent.name not in GROK_SERVERS)
 
 
 def load(path: Path):
@@ -97,3 +101,5 @@ if CHECK:
     print(f"Grok plugin files OK for {len(GROK_SERVERS)} servers")
 else:
     print(f"wrote {len(expected)} files for {len(GROK_SERVERS)} servers")
+if SKIPPED:
+    print(f"skipped (no .cursor-plugin/plugin.json to copy): {', '.join(SKIPPED)}", file=sys.stderr)

@@ -153,6 +153,37 @@
       }
     },
     {
+      "name": "marka",
+      "displayName": "Marka",
+      "description": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+      "mcpUrl": "https://joinmarka.com/api/mcp",
+      "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/marka",
+      "homepage": "https://docs.joinmarka.com/docs/mcp",
+      "links": {
+        "cursor": "https://cursor.com/install-mcp?name=marka&config=eyJ1cmwiOiJodHRwczovL2pvaW5tYXJrYS5jb20vYXBpL21jcCJ9",
+        "cursorDeeplink": "cursor://anysphere.cursor-deeplink/mcp/install?name=marka&config=eyJ1cmwiOiJodHRwczovL2pvaW5tYXJrYS5jb20vYXBpL21jcCJ9",
+        "vscode": "https://insiders.vscode.dev/redirect/mcp/install?name=marka&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fjoinmarka.com%2Fapi%2Fmcp%22%7D",
+        "vscodeDeeplink": "vscode:mcp/install?%7B%22name%22%3A%22marka%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fjoinmarka.com%2Fapi%2Fmcp%22%7D",
+        "kiro": "https://kiro.dev/launch/mcp/add?name=marka&config=%7B%22url%22%3A%22https%3A%2F%2Fjoinmarka.com%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D",
+        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6Ik1hcmthIiwiYmFzZVVybCI6Imh0dHBzOi8vam9pbm1hcmthLmNvbS9hcGkvbWNwIn0=",
+        "claudeDirectory": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "chatgpt": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "antigravityCommand": "agy plugin install https://github.com/DevinoSolutions/mcp-servers/antigravity-plugins/marka",
+        "geminiCliCommand": "gemini extensions install https://github.com/DevinoSolutions/mcp-servers",
+        "claudeCodeCommand": "claude mcp add --transport http marka https://joinmarka.com/api/mcp",
+        "codexToml": "[mcp_servers.marka]\nurl = \"https://joinmarka.com/api/mcp\"\n",
+        "manualUrl": "https://joinmarka.com/api/mcp"
+      }
+    },
+    {
       "name": "notifly",
       "displayName": "Notifly",
       "description": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
@@ -209,6 +240,37 @@
         "claudeCodeCommand": "claude mcp add --transport http postify https://app.usepostify.com/api/mcp",
         "codexToml": "[mcp_servers.postify]\nurl = \"https://app.usepostify.com/api/mcp\"\n",
         "manualUrl": "https://app.usepostify.com/api/mcp"
+      }
+    },
+    {
+      "name": "safemeet",
+      "displayName": "SafeMeet",
+      "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+      "mcpUrl": "https://app.safemeet.now/api/mcp",
+      "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/safemeet",
+      "homepage": "https://safemeet.now/docs/agents",
+      "links": {
+        "cursor": "https://cursor.com/install-mcp?name=safemeet&config=eyJ1cmwiOiJodHRwczovL2FwcC5zYWZlbWVldC5ub3cvYXBpL21jcCJ9",
+        "cursorDeeplink": "cursor://anysphere.cursor-deeplink/mcp/install?name=safemeet&config=eyJ1cmwiOiJodHRwczovL2FwcC5zYWZlbWVldC5ub3cvYXBpL21jcCJ9",
+        "vscode": "https://insiders.vscode.dev/redirect/mcp/install?name=safemeet&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.safemeet.now%2Fapi%2Fmcp%22%7D",
+        "vscodeDeeplink": "vscode:mcp/install?%7B%22name%22%3A%22safemeet%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.safemeet.now%2Fapi%2Fmcp%22%7D",
+        "kiro": "https://kiro.dev/launch/mcp/add?name=safemeet&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.safemeet.now%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D",
+        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IlNhZmVNZWV0IiwiYmFzZVVybCI6Imh0dHBzOi8vYXBwLnNhZmVtZWV0Lm5vdy9hcGkvbWNwIn0=",
+        "claudeDirectory": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "chatgpt": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "antigravityCommand": "agy plugin install https://github.com/DevinoSolutions/mcp-servers/antigravity-plugins/safemeet",
+        "geminiCliCommand": "gemini extensions install https://github.com/DevinoSolutions/mcp-servers",
+        "claudeCodeCommand": "claude mcp add --transport http safemeet https://app.safemeet.now/api/mcp",
+        "codexToml": "[mcp_servers.safemeet]\nurl = \"https://app.safemeet.now/api/mcp\"\n",
+        "manualUrl": "https://app.safemeet.now/api/mcp"
       }
     },
     {

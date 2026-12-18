@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bioflow": {
+      "type": "http",
+      "url": "https://app.getbioflow.com/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "unotes",
+  "displayName": "uNotes",
+  "version": "1.0.0",
+  "description": "Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca"
+  },
+  "homepage": "https://unotes.net/docs",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "privacyPolicyUrl": "https://unotes.net/privacy",
+  "license": "MIT",
+  "keywords": [
+    "unotes",
+    "study",
+    "university",
+    "notes",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "marka": {
+      "serverUrl": "https://joinmarka.com/api/mcp"
+    }
+  }
+}

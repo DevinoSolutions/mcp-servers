@@ -1,0 +1,22 @@
+{
+  "name": "shorty",
+  "displayName": "Shorty",
+  "version": "1.0.0",
+  "description": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca"
+  },
+  "homepage": "https://aishorty.com/docs/connecting-ai-assistants",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "privacyPolicyUrl": "https://aishorty.com/privacy",
+  "license": "MIT",
+  "keywords": [
+    "shorty",
+    "summaries",
+    "transcription",
+    "video",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

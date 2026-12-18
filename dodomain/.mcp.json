@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dodomain": {
+      "type": "http",
+      "url": "https://app.dodomain.io/api/mcp"
+    }
+  }
+}

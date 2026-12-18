@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "marka",
+  "displayName": "Marka",
+  "version": "1.0.0",
+  "description": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Search Marka listings for a chair",
+    "Draft a new listing on Marka",
+    "List my Marka orders"
+  ],
+  "keywords": [
+    "marka",
+    "marketplace",
+    "listings",
+    "mcp",
+    "antigravity"
+  ],
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca",
+    "url": "https://devino.ca"
+  },
+  "homepage": "https://joinmarka.com/en",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "license": "MIT"
+}

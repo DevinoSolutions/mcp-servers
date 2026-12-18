@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "safemeet",
+  "displayName": "SafeMeet",
+  "version": "1.0.0",
+  "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find me someone to chat with about films and tell me when they reply",
+    "Who replied since this morning?",
+    "Get me out of this chat now"
+  ],
+  "keywords": [
+    "safemeet",
+    "anonymous-chat",
+    "mcp",
+    "antigravity"
+  ],
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca",
+    "url": "https://devino.ca"
+  },
+  "homepage": "https://safemeet.now",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "license": "MIT"
+}
