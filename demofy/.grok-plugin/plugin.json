@@ -1,0 +1,22 @@
+{
+  "name": "demofy",
+  "displayName": "Demofy",
+  "version": "1.0.0",
+  "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca"
+  },
+  "homepage": "https://demofy.io/docs/mcp",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "privacyPolicyUrl": "https://demofy.io/privacy",
+  "license": "MIT",
+  "keywords": [
+    "demofy",
+    "demo-video",
+    "screen-recording",
+    "product-demo",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

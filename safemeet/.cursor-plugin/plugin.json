@@ -1,0 +1,18 @@
+{
+  "name": "safemeet",
+  "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca"
+  },
+  "homepage": "https://safemeet.now/docs/agents",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "license": "MIT",
+  "keywords": [
+    "safemeet",
+    "anonymous-chat",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

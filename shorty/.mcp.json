@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shorty": {
+      "type": "http",
+      "url": "https://aishorty.com/api/mcp"
+    }
+  }
+}

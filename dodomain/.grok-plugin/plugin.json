@@ -1,0 +1,23 @@
+{
+  "name": "dodomain",
+  "displayName": "doDomain",
+  "version": "1.0.0",
+  "description": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca"
+  },
+  "homepage": "https://dodomain.io/docs/connecting-ai-assistants",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "privacyPolicyUrl": "https://dodomain.io/privacy",
+  "license": "MIT",
+  "keywords": [
+    "dodomain",
+    "domains",
+    "dns",
+    "ssl",
+    "saas",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

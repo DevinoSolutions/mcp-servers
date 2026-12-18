@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "videofy": {
+      "type": "http",
+      "url": "https://app.videofy.now/api/mcp"
+    }
+  }
+}

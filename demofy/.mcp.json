@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "demofy": {
+      "type": "http",
+      "url": "https://app.demofy.io/api/mcp"
+    }
+  }
+}

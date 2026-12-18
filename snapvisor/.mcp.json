@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "snapvisor": {
+      "type": "http",
+      "url": "https://mcp.snapvisor.io/"
+    }
+  }
+}

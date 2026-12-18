@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "unotes": {
+      "type": "http",
+      "url": "https://unotes.net/api/mcp"
+    }
+  }
+}
