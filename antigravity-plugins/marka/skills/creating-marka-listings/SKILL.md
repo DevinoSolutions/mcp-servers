@@ -33,9 +33,10 @@ A destructive call such as `publish_listing` or `pause_listing` first returns a 
 1. Gather the details from the user: title, description, price and currency, condition, category, photos (public URLs), and how the buyer can get it (pickup, shipping) and pay (direct with the seller, or card checkout). Ask for what is missing; do not guess prices or condition.
 2. Call `marka:list_categories` once and choose the closest `categoryPath`; confirm it with the user if more than one fits.
 3. Show the draft in words and wait for the seller's approval. After they approve, call `marka:create_listing_draft` immediately with the agreed values; do not restate the listing instead of creating it.
-4. Make requested changes with `marka:update_listing_draft`, then show the result.
-5. To publish, tell the user the title, price and how it can be bought, and get an explicit yes. Then call `marka:publish_listing` with the confirmation step. If it is refused, report what is missing and offer the fix (confirm the email, finish Stripe onboarding, add stock).
-6. Report the outcome: the listing id and status.
+4. Keep the id that `marka:create_listing_draft` returned. Pass it as `draftId` to `marka:update_listing_draft` and as `listingId` to `marka:publish_listing` and `marka:pause_listing`; if it is unclear which id belongs to which listing, read it back with `marka:list_my_listings`. Make requested changes with `marka:update_listing_draft`, then show the result.
+5. To publish, tell the user the title, price and how it can be bought, and get an explicit yes. Then call `marka:publish_listing` with the confirmation step. If it is refused, report what is missing and offer the fix that tools can do (resend the confirmation email, finish Stripe onboarding). No tool sets stock: if the refusal says stock is missing, tell the user to set it in Marka itself, and never claim the agent can add it.
+6. To pause: name the listing, get an explicit yes, then call `marka:pause_listing` with its confirmation step.
+7. Report the outcome: the listing id and status.
 
 ## Rules
 

@@ -39,5 +39,6 @@ A destructive call such as `cancel_order` first returns a `confirmToken`. Tell t
 ## Rules
 
 - Shipping labels, pickup scheduling, and handover codes are decisions that cost money or touch the other party; do them only when the user asks, ask them for the courier, addresses, times and codes, and never use placeholders.
+- Any other tool that places or pays for an order, ships, confirms delivery or pickup, rejects a pickup, submits a review or changes checkout policy (`create_order`, `checkout_order`, `confirm_delivery`, `pack_order`, `dispatch_shipment`, `submit_review`, `reject_pickup`, `update_checkout_policy`): state exactly what it will do and get an explicit yes first.
 - Report only what the tools returned.
 - Keep buyers' personal details out of your answers beyond what the task needs.

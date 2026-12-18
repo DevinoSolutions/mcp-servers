@@ -11,7 +11,7 @@ Skills included: `chatting-on-safemeet`, `staying-safe-on-safemeet`.
 From the Antigravity Marketplace, once listed:
 
 ```bash
-agy plugin install safemeet@antigravity-plugins-partners
+agy plugin install safemeet@antigravity-plugins-official
 ```
 
 Directly from this repository:

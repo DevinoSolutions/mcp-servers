@@ -44,5 +44,6 @@ A refused call throws an Error whose message starts with its code, for example `
 
 - Never send a message the user did not ask for. A chat is with a real person; do not chat on the user's behalf, role-play, or answer on a loop.
 - Never choose for the user: their birthday, the 18+ confirmation, a report reason, whether to keep chatting. Ask.
+- If `safemeet:request_match` or `safemeet:send_message` throws `RESTRICTED:`, the account is restricted: call `safemeet:get_appeal_status`, tell the user what it says, and point to the `staying-safe-on-safemeet` skill for an appeal. Do not retry.
 - Do not pass on, guess or collect personal details about the other person.
 - If the user feels unsafe or the other person is harmful, stop and use the `staying-safe-on-safemeet` skill.

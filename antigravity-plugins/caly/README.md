@@ -11,7 +11,7 @@ Skills included: `booking-meetings`, `finding-meeting-times`, `managing-bookings
 From the Antigravity Marketplace, once listed:
 
 ```bash
-agy plugin install caly@antigravity-plugins-partners
+agy plugin install caly@antigravity-plugins-official
 ```
 
 Directly from this repository:

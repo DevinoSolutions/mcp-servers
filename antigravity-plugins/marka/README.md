@@ -11,7 +11,7 @@ Skills included: `creating-marka-listings`, `finding-marka-listings`, `managing-
 From the Antigravity Marketplace, once listed:
 
 ```bash
-agy plugin install marka@antigravity-plugins-partners
+agy plugin install marka@antigravity-plugins-official
 ```
 
 Directly from this repository:
