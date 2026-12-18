@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "safemeet",
+  "version": "1.0.0",
+  "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+  "author": {
+    "name": "Devino Solutions",
+    "url": "https://devino.ca"
+  },
+  "homepage": "https://safemeet.now",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "license": "MIT",
+  "keywords": [
+    "safemeet",
+    "anonymous-chat",
+    "mcp"
+  ]
+}
