@@ -11,8 +11,8 @@ Turn the user's store reviews into a short, honest summary, and point to the one
 
 Every tool in this skill comes from the `statify` MCP server, the Statify connector, and is written here as `statify:<tool>`.
 
-- **Tools listed by name:** call them directly, for example `statify:fleet_overview`.
-- **Only `statify:search_tools` and `statify:execute_typescript` listed (Code Mode, the default):** call `statify:search_tools` first, then call each tool inside `statify:execute_typescript` as `external_<tool>` (for example `external_fleet_overview`); the program must `return` its result. A failed call throws inside the program, and a program that throws comes back as `success: false`, so check `success`.
+- **Tools listed by name:** call them directly, for example `statify:reviews_digest`.
+- **Only `statify:search_tools` and `statify:execute_typescript` listed (Code Mode, the default):** call `statify:search_tools` first, then call each tool inside `statify:execute_typescript` as `external_<tool>` (for example `external_reviews_digest`); the program must `return` its result. A failed call throws inside the program, and a program that throws comes back as `success: false`, so check `success`.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call.
 - **No `statify` tools at all:** Statify is not connected yet. Add the server as shown in https://github.com/DevinoSolutions/mcp-servers/tree/main/statify#install; it signs in with OAuth on first use.
 
@@ -22,7 +22,7 @@ Every tool also takes an optional `workspaceId`. If the connection covers more t
 
 - `statify:reviews_digest`: counts by rating, the average, how many are unanswered, recurring words and phrases, and the most recent low-rated reviews (optional `app`, `store`, `days`, `minRating`, `maxRating`).
 - `statify:reviews_unanswered`: reviews with no developer reply, newest first (optional `app`, `store`, `min_rating`, `max_rating`, `days`, `limit`).
-- `statify:reviews_inbox`: every app's reviews in one place, with a per-store summary (optional `app`, `store`, `days`, `only_unanswered`, `max_rating`, `limit`).
+- `statify:reviews_inbox`: every app's reviews in one place, with a per-store summary and the newest reviews, unanswered low ratings first (optional `app`, `store`, `days`, `only_unanswered`, `max_rating`, `limit`).
 - `statify:apple_reviews_recent`, `statify:play_reviews_recent`, `statify:ms_reviews_recent`: the newest reviews for one `app` on one store (optional `limit`).
 
 ## Workflow
@@ -30,8 +30,8 @@ Every tool also takes an optional `workspaceId`. If the connection covers more t
 1. Pick the scope from the user's words: app, store, rating range and period. If none is given, start with `statify:reviews_inbox` across all apps.
 2. For "what are people saying", call `statify:reviews_digest`. Report the rating split, the average, the unanswered count and the recurring themes it returned, and quote only reviews it returned.
 3. For "what still needs a reply", call `statify:reviews_unanswered` with the rating bounds the user wants. List the app, store, rating, date and the start of each review.
-4. Note when `total` is larger than what was listed (`truncated`), so the user knows the list is partial.
-5. If the user wants to reply, say that replying is a separate step that needs extra access (the `reviews:write` permission, which the user can add with `statify:request_scopes`) and their explicit approval of each reply. Do not draft-and-send, and do not call any reply tool from this skill.
+4. `statify:reviews_digest` and `statify:reviews_unanswered` return a real `total` and say with `truncated` when the list was cut. If it was cut, tell the user the list is partial.
+5. If the user wants to reply, say that replying is a separate step: it needs extra access (the consent screen names it `reviews:write`), added through `statify:request_scopes`, and the user's explicit yes for each reply. Do not draft-and-send, and do not call any reply tool from this skill.
 
 ## Rules
 
