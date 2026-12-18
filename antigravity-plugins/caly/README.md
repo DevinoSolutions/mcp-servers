@@ -11,7 +11,7 @@ Skills included: `booking-meetings`, `finding-meeting-times`, `managing-bookings
 From the Antigravity Marketplace, once listed:
 
 ```bash
-agy plugin install caly@antigravity-plugins-official
+agy plugin install caly@antigravity-plugins-partners
 ```
 
 Directly from this repository:
@@ -28,4 +28,4 @@ The server runs in Code Mode: it exposes `search_tools` and `execute_typescript`
 
 ## Support
 
-Maintained by [Devino Solutions](https://devino.ca). Contact support@devino.ca. MIT licensed.
+Maintained by [Devino Solutions](https://devino.ca). Contact support@devino.ca. MIT licensed. Privacy policy: https://trycaly.com/privacy.
