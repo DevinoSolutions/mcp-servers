@@ -1,0 +1,69 @@
+{
+  "name": "devino",
+  "owner": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca"
+  },
+  "plugins": [
+    {
+      "name": "caly",
+      "description": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/caly"
+    },
+    {
+      "name": "dodomain",
+      "description": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.",
+      "version": "1.1.0",
+      "source": "copilot-plugins/dodomain"
+    },
+    {
+      "name": "getitdone",
+      "description": "Create, update and track tasks and projects across your GetItDone team workspaces.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/getitdone"
+    },
+    {
+      "name": "notifly",
+      "description": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
+      "version": "1.1.0",
+      "source": "copilot-plugins/notifly"
+    },
+    {
+      "name": "postify",
+      "description": "Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/postify"
+    },
+    {
+      "name": "sendly",
+      "description": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
+      "version": "1.1.0",
+      "source": "copilot-plugins/sendly"
+    },
+    {
+      "name": "snapvisor",
+      "description": "Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+      "version": "1.1.0",
+      "source": "copilot-plugins/snapvisor"
+    },
+    {
+      "name": "superbooks",
+      "description": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/superbooks"
+    },
+    {
+      "name": "upapi",
+      "description": "Call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.",
+      "version": "1.1.0",
+      "source": "copilot-plugins/upapi"
+    },
+    {
+      "name": "uptimely",
+      "description": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
+      "version": "1.1.0",
+      "source": "copilot-plugins/uptimely"
+    }
+  ]
+}

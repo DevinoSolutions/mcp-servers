@@ -56,6 +56,17 @@ agy plugin install https://github.com/DevinoSolutions/mcp-servers/antigravity-pl
 
 Or clone the repository and run `agy plugin install ./antigravity-plugins/<server>`. In the Antigravity IDE, copy `antigravity-plugins/<server>` into `.agents/plugins/<server>` for one workspace or `~/.gemini/config/plugins/<server>` for all of them, then run `agy plugin list` to confirm. Antigravity does not yet support third-party marketplaces, so there is no marketplace manifest to add; this section will change when it does.
 
+## GitHub Copilot CLI
+
+This repository is also a [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli) plugin marketplace, named `devino`: `.github/plugin/marketplace.json` lists the plugins under `copilot-plugins/<server>` (GetItDone, Caly, SuperBooks, Postify, SnapVisor, Uptimely, upAPI, Notifly, Sendly and doDomain). Each plugin adds the hosted MCP server and its skills. OAuth sign-in happens in the browser on first use, so no API key or local process is needed.
+
+```bash
+copilot plugin marketplace add DevinoSolutions/mcp-servers
+copilot plugin install uptimely@devino
+```
+
+Replace `uptimely` with any plugin from the list above, by its folder name (for example `getitdone`). To install one plugin without adding the marketplace, run `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/<server>`. If a server later shows `needs-auth`, run `/mcp auth <server>` in Copilot CLI.
+
 ## Badges
 
 `badges/` holds "Add to <agent>" SVG buttons (dark and light) for Claude, ChatGPT, Cursor, VS Code, Kiro, Replit, Antigravity, Gemini, Codex, Perplexity, Mistral and Grok, and `install-links.json` lists the install link or command for every server and agent. Embed them on a product site from jsDelivr, for example `https://cdn.jsdelivr.net/gh/DevinoSolutions/mcp-servers@main/badges/add-to-cursor.svg`. See [badges/README.md](badges/README.md) for the embed snippets and which link each badge should open.
