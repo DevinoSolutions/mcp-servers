@@ -20,7 +20,7 @@ The plugin adds the hosted Videofy MCP server (`https://app.videofy.now/api/mcp`
 
    Or straight from this repository: `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/videofy`.
 
-2. Start Copilot CLI and ask for something that uses Videofy. The first call opens a browser window on the Videofy sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. If the server later shows `needs-auth`, run `/mcp auth videofy`.
+2. Start Copilot CLI and ask for something that uses Videofy. The first call opens a browser window on the Videofy sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do.
 3. Run `/mcp show videofy` to check the connection and see its tools.
 
 ## How the tools appear
@@ -30,6 +30,8 @@ The server lists one MCP tool per Videofy operation, and only the tools the scop
 ## Limitations
 
 - It needs network access to app.videofy.now and a signed-in Videofy account. There is no offline or self-hosted mode.
+- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in Videofy and sign in again.
+- Calls act on your real Videofy data.
 
 ## Links
 

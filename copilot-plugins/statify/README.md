@@ -20,7 +20,7 @@ The plugin adds the hosted Statify MCP server (`https://app.statify.now/api/mcp`
 
    Or straight from this repository: `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/statify`.
 
-2. Start Copilot CLI and ask for something that uses Statify. The first call opens a browser window on the Statify sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. If the server later shows `needs-auth`, run `/mcp auth statify`.
+2. Start Copilot CLI and ask for something that uses Statify. The first call opens a browser window on the Statify sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do.
 3. Run `/mcp show statify` to check the connection and see its tools.
 
 ## How the tools appear
@@ -30,6 +30,8 @@ The server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typ
 ## Limitations
 
 - It needs network access to app.statify.now and a signed-in Statify account. There is no offline or self-hosted mode.
+- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in Statify and sign in again.
+- Calls act on your real Statify data.
 
 ## Links
 

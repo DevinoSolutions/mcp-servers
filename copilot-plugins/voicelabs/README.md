@@ -20,7 +20,7 @@ The plugin adds the hosted VoiceLabs MCP server (`https://app.voicelabs.now/api/
 
    Or straight from this repository: `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/voicelabs`.
 
-2. Start Copilot CLI and ask for something that uses VoiceLabs. The first call opens a browser window on the VoiceLabs sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. If the server later shows `needs-auth`, run `/mcp auth voicelabs`.
+2. Start Copilot CLI and ask for something that uses VoiceLabs. The first call opens a browser window on the VoiceLabs sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do.
 3. Run `/mcp show voicelabs` to check the connection and see its tools.
 
 ## How the tools appear
@@ -36,6 +36,8 @@ The server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typ
 ## Limitations
 
 - It needs network access to app.voicelabs.now and a signed-in VoiceLabs account. There is no offline or self-hosted mode.
+- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in VoiceLabs and sign in again.
+- Calls act on your real VoiceLabs data. The included skills ask before any step that sends, publishes or changes something; other prompts should do the same.
 
 ## Links
 

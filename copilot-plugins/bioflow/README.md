@@ -20,7 +20,7 @@ The plugin adds the hosted BioFlow MCP server (`https://app.getbioflow.com/api/m
 
    Or straight from this repository: `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/bioflow`.
 
-2. Start Copilot CLI and ask for something that uses BioFlow. The first call opens a browser window on the BioFlow sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. If the server later shows `needs-auth`, run `/mcp auth bioflow`.
+2. Start Copilot CLI and ask for something that uses BioFlow. The first call opens a browser window on the BioFlow sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do.
 3. Run `/mcp show bioflow` to check the connection and see its tools.
 
 ## How the tools appear
@@ -36,6 +36,8 @@ The server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typ
 ## Limitations
 
 - It needs network access to app.getbioflow.com and a signed-in BioFlow account. There is no offline or self-hosted mode.
+- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in BioFlow and sign in again.
+- Calls act on your real BioFlow data. The included skills ask before any step that sends, publishes or changes something; other prompts should do the same.
 
 ## Links
 

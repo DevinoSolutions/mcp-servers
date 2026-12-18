@@ -14,7 +14,7 @@ Every tool in this skill comes from the `safemeet` MCP server, the SafeMeet conn
 - **Tools listed by name:** call them directly, for example `safemeet:panic`.
 - **Only `safemeet:search_tools` and `safemeet:execute_typescript` listed (Code Mode, the default):** call `safemeet:search_tools` first, then call each tool inside `safemeet:execute_typescript` as `external_<tool>` (for example `external_panic`); the program must `return` its result.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call.
-- **No `safemeet` tools at all:** SafeMeet is not connected yet. Install the SafeMeet plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use (run `/mcp auth safemeet` to sign in again).
+- **No `safemeet` tools at all:** SafeMeet is not connected yet. Install the SafeMeet plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use.
 
 A destructive call (`report_user`, `block_user`, `create_appeal`) first throws `CONFIRMATION_REQUIRED:` with a `confirmToken` in `next.args`. End that program, tell the user exactly what will happen, and only after they agree repeat the same call with the same arguments plus the `confirmToken` in a new call.
 

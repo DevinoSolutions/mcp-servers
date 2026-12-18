@@ -20,7 +20,7 @@ The plugin adds the hosted Pubfly MCP server (`https://app.pubfly.io/api/mcp`, S
 
    Or straight from this repository: `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/pubfly`.
 
-2. Start Copilot CLI and ask for something that uses Pubfly. The first call opens a browser window on the Pubfly sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. If the server later shows `needs-auth`, run `/mcp auth pubfly`.
+2. Start Copilot CLI and ask for something that uses Pubfly. The first call opens a browser window on the Pubfly sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do.
 3. Run `/mcp show pubfly` to check the connection and see its tools.
 
 ## How the tools appear
@@ -30,6 +30,8 @@ The plugin adds the hosted Pubfly MCP server (`https://app.pubfly.io/api/mcp`, S
 ## Limitations
 
 - It needs network access to app.pubfly.io and a signed-in Pubfly account. There is no offline or self-hosted mode.
+- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in Pubfly and sign in again.
+- Calls act on your real Pubfly data.
 
 ## Links
 

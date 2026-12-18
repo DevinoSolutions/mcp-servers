@@ -65,7 +65,7 @@ copilot plugin marketplace add DevinoSolutions/mcp-servers
 copilot plugin install uptimely@devino
 ```
 
-Replace `uptimely` with any plugin from the list above, by its folder name (for example `getitdone`). To install one plugin without adding the marketplace, run `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/<server>`. If a server later shows `needs-auth`, run `/mcp auth <server>` in Copilot CLI.
+Replace `uptimely` with any plugin from the list above, by its folder name (for example `getitdone`). To install one plugin without adding the marketplace, run `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/<server>`. `/mcp auth <server>` in Copilot CLI works today for Uptimely, upAPI, Postify, GetItDone, Sendly and Marka; the other servers sign in on first use.
 
 ## Badges
 

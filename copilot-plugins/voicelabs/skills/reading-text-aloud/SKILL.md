@@ -14,7 +14,7 @@ Every tool in this skill comes from the `voicelabs` MCP server, the VoiceLabs co
 - **Tools listed by name:** call them directly, for example `voicelabs:list_voice_profiles`.
 - **Several operations in one round trip, or a named tool is missing:** call `voicelabs:search_tools` first, then call each tool inside `voicelabs:execute_typescript` as `external_<tool>` (for example `external_list_voice_profiles`); the program must `return` its result. Scopes, confirmations and gates are identical on both surfaces.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `voicelabs:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects VoiceLabs and approves that scope.
-- **No `voicelabs` tools at all:** VoiceLabs is not connected yet. Install the VoiceLabs plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use (run `/mcp auth voicelabs` to sign in again).
+- **No `voicelabs` tools at all:** VoiceLabs is not connected yet. Install the VoiceLabs plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use.
 
 ## Tools you will use
 

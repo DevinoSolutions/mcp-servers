@@ -36,6 +36,8 @@ The server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typ
 ## Limitations
 
 - It needs network access to joinmarka.com and a signed-in Marka account. There is no offline or self-hosted mode.
+- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in Marka and run `/mcp auth marka` to sign in again.
+- Calls act on your real Marka data. The included skills ask before any step that sends, publishes or changes something; other prompts should do the same.
 
 ## Links
 

@@ -14,7 +14,7 @@ Every tool in this skill comes from the `safemeet` MCP server, the SafeMeet conn
 - **Tools listed by name:** call them directly, for example `safemeet:list_inbox`.
 - **Only `safemeet:search_tools` and `safemeet:execute_typescript` listed (Code Mode, the default):** call `safemeet:search_tools` first, then call each tool inside `safemeet:execute_typescript` as `external_<tool>` (for example `external_list_inbox`); the program must `return` its result.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call.
-- **No `safemeet` tools at all:** SafeMeet is not connected yet. Install the SafeMeet plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use (run `/mcp auth safemeet` to sign in again).
+- **No `safemeet` tools at all:** SafeMeet is not connected yet. Install the SafeMeet plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use.
 
 A refused call throws an Error whose message starts with its code, for example `SCOPE_MISSING:` (call `safemeet:request_scopes`) or `VALIDATION_ERROR:` (fix the named arguments).
 

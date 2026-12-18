@@ -36,6 +36,11 @@ CHECK = "--check" in sys.argv[1:]
 ROOT = Path(args[0]) if args else Path(__file__).resolve().parents[1]
 
 # Products whose copilot-plugins package is generated here. The other ten are hand-written and untouched.
+# Servers whose authorize endpoint accepts the `prompt=consent select_account` that Copilot CLI sends, so
+# `/mcp auth <slug>` completes. Checked against production on 2026-12-18: only Marka. Add a slug here once its
+# server is fixed; the `/mcp auth` sentences then return in that product's README and skills.
+MCP_AUTH_OK = {"marka"}
+
 SERVERS = ["bioflow", "demofy", "marka", "pubfly", "safemeet", "shorty", "statify", "unotes", "videofy", "voicelabs"]
 
 
@@ -96,10 +101,10 @@ for slug in SERVERS:
             if len(bullet.findall(text)) != 1:
                 errors.append(f"{f.relative_to(ROOT)}: expected one 'No `{slug}` tools at all' bullet")
                 continue
+            again = f" (run `/mcp auth {slug}` to sign in again)" if slug in MCP_AUTH_OK else ""
             text = bullet.sub(
                 f"- **No `{slug}` tools at all:** {display} is not connected yet. Install the {display} plugin "
-                f"for Copilot CLI, which adds the server; it signs in with OAuth on first use "
-                f"(run `/mcp auth {slug}` to sign in again).",
+                f"for Copilot CLI, which adds the server; it signs in with OAuth on first use{again}.",
                 text,
             )
             desc = re.search(r'^description:\s*"(.*)"\s*$', text, re.M).group(1)
@@ -158,7 +163,7 @@ for slug in SERVERS:
         "",
         f"2. Start Copilot CLI and ask for something that uses {display}. The first call opens a browser window on the "
         f"{display} sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose "
-        f"what the agent may do. If the server later shows `needs-auth`, run `/mcp auth {slug}`.",
+        f"what the agent may do." + (f" If the server later shows `needs-auth`, run `/mcp auth {slug}`." if slug in MCP_AUTH_OK else ""),
         f"3. Run `/mcp show {slug}` to check the connection and see its tools.",
         "",
         "## How the tools appear",
@@ -172,6 +177,14 @@ for slug in SERVERS:
         "## Limitations",
         "",
         f"- It needs network access to {host} and a signed-in {display} account. There is no offline or self-hosted mode.",
+        f"- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in {display}"
+        + (f" and run `/mcp auth {slug}` to sign in again." if slug in MCP_AUTH_OK else " and sign in again."),
+        f"- Calls act on your real {display} data."
+        + (
+            " The included skills ask before any step that sends, publishes or changes something; other prompts should do the same."
+            if skills
+            else ""
+        ),
         "",
         "## Links",
         "",
