@@ -6,10 +6,22 @@
   },
   "plugins": [
     {
+      "name": "bioflow",
+      "description": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/bioflow"
+    },
+    {
       "name": "caly",
       "description": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
       "version": "1.0.0",
       "source": "copilot-plugins/caly"
+    },
+    {
+      "name": "demofy",
+      "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/demofy"
     },
     {
       "name": "dodomain",
@@ -24,6 +36,12 @@
       "source": "copilot-plugins/getitdone"
     },
     {
+      "name": "marka",
+      "description": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/marka"
+    },
+    {
       "name": "notifly",
       "description": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
       "version": "1.1.0",
@@ -36,10 +54,28 @@
       "source": "copilot-plugins/postify"
     },
     {
+      "name": "pubfly",
+      "description": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review. Every store change is previewed and only sent once you confirm it.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/pubfly"
+    },
+    {
+      "name": "safemeet",
+      "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/safemeet"
+    },
+    {
       "name": "sendly",
       "description": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
       "version": "1.1.0",
       "source": "copilot-plugins/sendly"
+    },
+    {
+      "name": "shorty",
+      "description": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/shorty"
     },
     {
       "name": "snapvisor",
@@ -48,10 +84,22 @@
       "source": "copilot-plugins/snapvisor"
     },
     {
+      "name": "statify",
+      "description": "Read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/statify"
+    },
+    {
       "name": "superbooks",
       "description": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
       "version": "1.0.0",
       "source": "copilot-plugins/superbooks"
+    },
+    {
+      "name": "unotes",
+      "description": "Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/unotes"
     },
     {
       "name": "upapi",
@@ -64,6 +112,18 @@
       "description": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
       "version": "1.1.0",
       "source": "copilot-plugins/uptimely"
+    },
+    {
+      "name": "videofy",
+      "description": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/videofy"
+    },
+    {
+      "name": "voicelabs",
+      "description": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+      "version": "1.0.0",
+      "source": "copilot-plugins/voicelabs"
     }
   ]
 }
