@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pubfly",
+  "version": "1.0.0",
+  "description": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review. Every store change is previewed and only sent once you confirm it.",
+  "author": {
+    "name": "Devino Solutions",
+    "url": "https://devino.ca"
+  },
+  "homepage": "https://pubfly.io",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "license": "MIT",
+  "keywords": [
+    "pubfly",
+    "app-store",
+    "google-play",
+    "releases",
+    "mcp"
+  ]
+}

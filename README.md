@@ -8,7 +8,7 @@ The repository root is also a [Gemini CLI](https://geminicli.com) extension with
 
 `agent-plugins/<server>` holds the same servers as Kiro powers in the [Agent Plugins](https://agent-plugins.org) format (`plugin.json` + `mcp.json` + skills).
 
-`copilot-plugins/<server>` holds GitHub Copilot CLI plugins, in the same format, for the servers that fit a coding agent (SnapVisor, Uptimely, upAPI, Notifly, Sendly, doDomain): `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/<server>`.
+`copilot-plugins/<server>` holds GitHub Copilot CLI plugins, in the same format, for all twenty servers: `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/<server>`.
 
 `antigravity-plugins/<server>` holds [Google Antigravity](https://antigravity.google/docs/plugins/) plugins for all servers (`plugin.json` + `mcp_config.json` + skills). See [Antigravity](#antigravity) below.
 
@@ -58,7 +58,7 @@ Or clone the repository and run `agy plugin install ./antigravity-plugins/<serve
 
 ## GitHub Copilot CLI
 
-This repository is also a [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli) plugin marketplace, named `devino`: `.github/plugin/marketplace.json` lists the plugins under `copilot-plugins/<server>` (GetItDone, Caly, SuperBooks, Postify, SnapVisor, Uptimely, upAPI, Notifly, Sendly and doDomain). Each plugin adds the hosted MCP server and its skills. OAuth sign-in happens in the browser on first use, so no API key or local process is needed.
+This repository is also a [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli) plugin marketplace, named `devino`: `.github/plugin/marketplace.json` lists the plugins under `copilot-plugins/<server>` (every server in the table above). Each plugin adds the hosted MCP server and its skills (Pubfly, Statify and Videofy have none yet). OAuth sign-in happens in the browser on first use, so no API key or local process is needed.
 
 ```bash
 copilot plugin marketplace add DevinoSolutions/mcp-servers

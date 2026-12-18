@@ -243,6 +243,37 @@
       }
     },
     {
+      "name": "pubfly",
+      "displayName": "Pubfly",
+      "description": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.",
+      "mcpUrl": "https://app.pubfly.io/api/mcp",
+      "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/pubfly",
+      "homepage": "https://pubfly.io/docs/mcp",
+      "links": {
+        "cursor": "https://cursor.com/install-mcp?name=pubfly&config=eyJ1cmwiOiJodHRwczovL2FwcC5wdWJmbHkuaW8vYXBpL21jcCJ9",
+        "cursorDeeplink": "cursor://anysphere.cursor-deeplink/mcp/install?name=pubfly&config=eyJ1cmwiOiJodHRwczovL2FwcC5wdWJmbHkuaW8vYXBpL21jcCJ9",
+        "vscode": "https://insiders.vscode.dev/redirect/mcp/install?name=pubfly&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.pubfly.io%2Fapi%2Fmcp%22%7D",
+        "vscodeDeeplink": "vscode:mcp/install?%7B%22name%22%3A%22pubfly%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.pubfly.io%2Fapi%2Fmcp%22%7D",
+        "kiro": "https://kiro.dev/launch/mcp/add?name=pubfly&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.pubfly.io%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D",
+        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IlB1YmZseSIsImJhc2VVcmwiOiJodHRwczovL2FwcC5wdWJmbHkuaW8vYXBpL21jcCJ9",
+        "claudeDirectory": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "chatgpt": {
+          "url": null,
+          "verified": false,
+          "note": "not listed yet"
+        },
+        "antigravityCommand": "agy plugin install https://github.com/DevinoSolutions/mcp-servers/antigravity-plugins/pubfly",
+        "geminiCliCommand": "gemini extensions install https://github.com/DevinoSolutions/mcp-servers",
+        "claudeCodeCommand": "claude mcp add --transport http pubfly https://app.pubfly.io/api/mcp",
+        "codexToml": "[mcp_servers.pubfly]\nurl = \"https://app.pubfly.io/api/mcp\"\n",
+        "manualUrl": "https://app.pubfly.io/api/mcp"
+      }
+    },
+    {
       "name": "safemeet",
       "displayName": "SafeMeet",
       "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
