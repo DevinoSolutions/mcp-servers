@@ -14,7 +14,7 @@ Every tool in this skill comes from the `bioflow` MCP server, the BioFlow connec
 - **Tools listed by name:** call them directly, for example `bioflow:page.list`.
 - **Only `bioflow:search_tools` and `bioflow:execute_typescript` listed (Code Mode, the default):** call `bioflow:search_tools` first, then call each tool inside `bioflow:execute_typescript` as `external_` plus the tool name with dots swapped for underscores (for example `external_page_list` for `bioflow:page.list`); the program must `return` its result. Scopes, confirmations and gates are identical on both surfaces.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `bioflow:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects BioFlow and approves that scope.
-- **No `bioflow` tools at all:** BioFlow is not connected yet. Install the BioFlow plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use.
+- **No `bioflow` tools at all:** BioFlow is not connected yet. Install the BioFlow plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use (run `/mcp auth bioflow` to sign in again).
 
 ## Tools you will use
 

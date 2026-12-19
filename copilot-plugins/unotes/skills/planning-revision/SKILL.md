@@ -14,7 +14,7 @@ Every tool in this skill comes from the `unotes` MCP server, the uNotes connecto
 - **Tools listed by name (how uNotes serves them today):** call them directly, for example `unotes:search_library`.
 - **Only `unotes:search_tools` and `unotes:execute_typescript` listed (Code Mode):** call `unotes:search_tools` first, then call each tool inside `unotes:execute_typescript` as `external_<tool>` (for example `external_search_library`); the program must `return` its result. Scopes, confirmations and gates are identical on both surfaces.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `unotes:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects uNotes and approves that scope.
-- **No `unotes` tools at all:** uNotes is not connected yet. Install the uNotes plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use.
+- **No `unotes` tools at all:** uNotes is not connected yet. Install the uNotes plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use (run `/mcp auth unotes` to sign in again).
 
 ## Tools you will use
 

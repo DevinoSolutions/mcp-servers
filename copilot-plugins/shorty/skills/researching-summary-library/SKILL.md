@@ -14,7 +14,7 @@ Every tool in this skill comes from the `shorty` MCP server, the Shorty connecto
 - **Tools listed by name:** call them directly, for example `shorty:search_articles`.
 - **Only `shorty:search_tools` and `shorty:execute_typescript` listed (Code Mode, the default):** call `shorty:search_tools` first, then call each tool inside `shorty:execute_typescript` as `external_<tool>` (for example `external_search_articles`); the program must `return` its result. Scopes, confirmations and gates are identical on both surfaces.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `shorty:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects Shorty and approves that scope.
-- **No `shorty` tools at all:** Shorty is not connected yet. Install the Shorty plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use.
+- **No `shorty` tools at all:** Shorty is not connected yet. Install the Shorty plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use (run `/mcp auth shorty` to sign in again).
 
 The Shorty server's default surface lists two tools, `shorty:search_tools` and `shorty:execute_typescript`. Call `shorty:search_tools` for the declarations, then call each operation below as `external_<name>(...)` inside a `shorty:execute_typescript` program. Batch independent reads with `Promise.all`, for example several `external_get_article` calls in one program. A denied call throws an Error whose message starts with its code. If the operations are listed as individual tools instead, call them directly.
 

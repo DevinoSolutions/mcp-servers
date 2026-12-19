@@ -20,7 +20,7 @@ The plugin adds the hosted uNotes MCP server (`https://unotes.net/api/mcp`, Stre
 
    Or straight from this repository: `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/unotes`.
 
-2. Start Copilot CLI and ask for something that uses uNotes. The first call opens a browser window on the uNotes sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do.
+2. Start Copilot CLI and ask for something that uses uNotes. The first call opens a browser window on the uNotes sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. If the server later shows `needs-auth`, run `/mcp auth unotes`.
 3. Run `/mcp show unotes` to check the connection and see its tools.
 
 ## How the tools appear
@@ -36,7 +36,7 @@ The server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typ
 ## Limitations
 
 - It needs network access to unotes.net and a signed-in uNotes account. There is no offline or self-hosted mode.
-- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in uNotes and sign in again.
+- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in uNotes and run `/mcp auth unotes` to sign in again.
 - Calls act on your real uNotes data. The included skills ask before any step that sends, publishes or changes something; other prompts should do the same.
 
 ## Links

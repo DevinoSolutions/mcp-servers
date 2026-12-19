@@ -20,7 +20,7 @@ The plugin adds the hosted Demofy MCP server (`https://app.demofy.io/api/mcp`, S
 
    Or straight from this repository: `copilot plugin install DevinoSolutions/mcp-servers:copilot-plugins/demofy`.
 
-2. Start Copilot CLI and ask for something that uses Demofy. The first call opens a browser window on the Demofy sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do.
+2. Start Copilot CLI and ask for something that uses Demofy. The first call opens a browser window on the Demofy sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. If the server later shows `needs-auth`, run `/mcp auth demofy`.
 3. Run `/mcp show demofy` to check the connection and see its tools.
 
 ## How the tools appear
@@ -36,7 +36,7 @@ The server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typ
 ## Limitations
 
 - It needs network access to app.demofy.io and a signed-in Demofy account. There is no offline or self-hosted mode.
-- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in Demofy and sign in again.
+- The agent can only use the operations whose scopes you approved. To change them, revoke the connection in Demofy and run `/mcp auth demofy` to sign in again.
 - Calls act on your real Demofy data. The included skills ask before any step that sends, publishes or changes something; other prompts should do the same.
 
 ## Links

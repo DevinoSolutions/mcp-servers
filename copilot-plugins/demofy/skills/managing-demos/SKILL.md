@@ -14,7 +14,7 @@ Every tool in this skill comes from the `demofy` MCP server, the Demofy connecto
 - **Tools listed by name:** call them directly, for example `demofy:demofy_list_demos`.
 - **Only `demofy:search_tools` and `demofy:execute_typescript` listed (Code Mode, the default):** call `demofy:search_tools` first, then call each tool inside `demofy:execute_typescript` as `external_<tool>` (for example `external_demofy_list_demos`); the program must `return` its result. Validation and confirmation are identical on both surfaces.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call.
-- **No `demofy` tools at all:** Demofy is not connected yet. Install the Demofy plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use.
+- **No `demofy` tools at all:** Demofy is not connected yet. Install the Demofy plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use (run `/mcp auth demofy` to sign in again).
 
 A refused call throws an Error whose message starts with its code, for example `NOT_FOUND:` or `CONFIRMATION_REQUIRED:`.
 
