@@ -37,9 +37,10 @@ ROOT = Path(args[0]) if args else Path(__file__).resolve().parents[1]
 
 # Products whose copilot-plugins package is generated here. The other ten are hand-written and untouched.
 # Servers whose authorize endpoint accepts the `prompt=consent select_account` that Copilot CLI sends, so
-# `/mcp auth <slug>` completes. Checked against production on 2026-12-18: only Marka. Add a slug here once its
-# server is fixed; the `/mcp auth` sentences then return in that product's README and skills.
-MCP_AUTH_OK = {"marka"}
+# `/mcp auth <slug>` completes. Checked against production with an authorize-endpoint probe: Marka on
+# 2026-12-18, the other nine generated products on 2026-12-19. A slug outside this set loses the
+# `/mcp auth` sentences in its README and skills.
+MCP_AUTH_OK = {"marka", "bioflow", "demofy", "pubfly", "safemeet", "shorty", "statify", "unotes", "videofy", "voicelabs"}
 
 SERVERS = ["bioflow", "demofy", "marka", "pubfly", "safemeet", "shorty", "statify", "unotes", "videofy", "voicelabs"]
 

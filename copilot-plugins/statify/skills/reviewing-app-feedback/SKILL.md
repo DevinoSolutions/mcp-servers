@@ -14,7 +14,7 @@ Every tool in this skill comes from the `statify` MCP server, the Statify connec
 - **Tools listed by name:** call them directly, for example `statify:reviews_digest`.
 - **Only `statify:search_tools` and `statify:execute_typescript` listed (Code Mode, the default):** call `statify:search_tools` first, then call each tool inside `statify:execute_typescript` as `external_<tool>` (for example `external_reviews_digest`); the program must `return` its result. A failed call throws inside the program, and a program that throws comes back as `success: false`, so check `success`.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call.
-- **No `statify` tools at all:** Statify is not connected yet. Install the Statify plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use.
+- **No `statify` tools at all:** Statify is not connected yet. Install the Statify plugin for Copilot CLI, which adds the server; it signs in with OAuth on first use (run `/mcp auth statify` to sign in again).
 
 Every tool also takes an optional `workspaceId`. If the connection covers more than one workspace, call `statify:list_workspaces` once and pass the chosen id on every call.
 
