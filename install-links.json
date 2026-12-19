@@ -437,7 +437,7 @@
         "vscode": "https://insiders.vscode.dev/redirect/mcp/install?name=superbooks&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.superbooks.io%2Fmcp%22%7D",
         "vscodeDeeplink": "vscode:mcp/install?%7B%22name%22%3A%22superbooks%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.superbooks.io%2Fmcp%22%7D",
         "kiro": "https://kiro.dev/launch/mcp/add?name=superbooks&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.superbooks.io%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D",
-        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IlN1cGVyQm9va3MiLCJiYXNlVXJsIjoiaHR0cHM6Ly9hcGkuc3VwZXJib29rcy5pby9tY3AifQ%3D%3D",
+        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IlN1cGVyQm9va3MiLCJiYXNlVXJsIjoiaHR0cHM6Ly9hcHAuc3VwZXJib29rcy5pby9tY3AifQ%3D%3D",
         "claudeDirectory": {
           "url": "https://claude.ai/directory/superbooks",
           "verified": true
