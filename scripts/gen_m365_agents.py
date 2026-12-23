@@ -27,6 +27,7 @@ must equal the file next to it. Needs Pillow (`pip install pillow`).
 """
 import json
 import re
+import shutil
 import sys
 import zipfile
 from io import BytesIO
@@ -284,7 +285,11 @@ for p in built:
     expected_text[d / "intro.md"] = intro(p)
 expected_text[OUT / "LISTINGS.md"] = listings(data["products"])
 
+held_back = [p for p in data["products"] if not p.get("build", True)]
 if CHECK:
+    for p in held_back:
+        if (OUT / p["slug"]).exists():
+            errors.append(f"{(OUT / p['slug']).relative_to(ROOT)} exists but {p['slug']} is held back (build is false)")
     for path, text in expected_text.items():
         if not path.exists():
             errors.append(f"missing {path.relative_to(ROOT)}")
@@ -323,6 +328,8 @@ if CHECK:
             if bad:
                 errors.append(f"{p['slug']}/Outline.png: must be 32x32, white on transparent, with a visible symbol")
 else:
+    for p in held_back:
+        shutil.rmtree(OUT / p["slug"], ignore_errors=True)
     for path, text in expected_text.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")

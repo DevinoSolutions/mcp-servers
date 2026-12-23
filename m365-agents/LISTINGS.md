@@ -454,37 +454,7 @@ Each block is the text for one offer. The short description and the name are the
 
 ## Statify
 
-- **Name:** Statify
-- **Short description (77 of 100 characters):** Read App Store, Google Play and Microsoft Store analytics, reviews and ranks.
-- **Categories (up to 3):** Analytics, Developer tools
-- **Search keywords:** app store analytics, app reviews, keyword ranking, Google Play, App Store
-- **Package:** `m365-agents/statify/statify.zip`
-- **MCP server:** `https://app.statify.now/api/mcp`
-- **Privacy policy:** https://statify.now/privacy
-- **Terms of use / EULA:** https://statify.now/terms
-- **Support:** https://statify.now/support
-
-**Long description**
-
-> Work with Statify from Microsoft 365 Copilot.
->
-> **Ask Copilot to:**
-> - How are my apps performing across the stores this month?
-> - Which reviews are still unanswered?
-> - How have my keyword ranks changed?
->
-> **What it does:** Read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.
->
-> **How it works**
-> - Microsoft 365 Copilot connects to the Statify remote MCP server over HTTPS.
-> - You sign in to your own Statify account with OAuth and approve the access Copilot gets.
-> - Statify is built and run by Devino Solutions.
->
-> You need an account with Statify to use it (https://statify.now).
->
-> Support: https://statify.now/support
-> Privacy policy: https://statify.now/privacy
-> Terms of use: https://statify.now/terms
+Not built: tool file held back: tools/list needs a sign-in (401) and no client session could read it; the README Code Mode sentence is not trusted as the tool list.
 
 ## SuperBooks
 
@@ -523,71 +493,11 @@ Each block is the text for one offer. The short description and the name are the
 
 ## uNotes
 
-- **Name:** uNotes
-- **Short description (74 of 100 characters):** Search university course materials and your uNotes flashcards and quizzes.
-- **Categories (up to 3):** Education, Productivity
-- **Search keywords:** course materials, past exams, flashcards, study notes, university
-- **Package:** `m365-agents/unotes/unotes.zip`
-- **MCP server:** `https://unotes.net/api/mcp`
-- **Privacy policy:** https://unotes.net/privacy
-- **Terms of use / EULA:** https://unotes.net/terms
-- **Support:** https://unotes.net/support
-
-**Long description**
-
-> Work with uNotes from Microsoft 365 Copilot.
->
-> **Ask Copilot to:**
-> - Search for past exams for my course.
-> - Show my flashcard sets and quizzes.
-> - Find lecture notes on a topic.
->
-> **What it does:** Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.
->
-> **How it works**
-> - Microsoft 365 Copilot connects to the uNotes remote MCP server over HTTPS.
-> - You sign in to your own uNotes account with OAuth and approve the access Copilot gets.
-> - uNotes is built and run by Devino Solutions.
->
-> You need an account with uNotes to use it (https://unotes.net).
->
-> Support: https://unotes.net/support
-> Privacy policy: https://unotes.net/privacy
-> Terms of use: https://unotes.net/terms
+Not built: tool file held back: tools/list needs a sign-in (401); the server exposes many direct tools (not the Code Mode pair the README describes) and their definitions could not be exported without hand copying.
 
 ## upAPI
 
-- **Name:** upAPI
-- **Short description (70 of 100 characters):** Call a catalog of ready-to-use APIs through one upAPI account and key.
-- **Categories (up to 3):** Developer tools, Productivity
-- **Search keywords:** API catalog, API gateway, API key, developer APIs, integrations
-- **Package:** `m365-agents/upapi/upapi.zip`
-- **MCP server:** `https://app.upapi.io/api/mcp`
-- **Privacy policy:** https://upapi.io/privacy
-- **Terms of use / EULA:** https://upapi.io/terms
-- **Support:** https://app.upapi.io/support
-
-**Long description**
-
-> Work with upAPI from Microsoft 365 Copilot.
->
-> **Ask Copilot to:**
-> - Find an API in the upAPI catalog for this task.
-> - Call that API and return the result.
-> - Show my upAPI usage.
->
-> **What it does:** Call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.
->
-> **How it works**
-> - Microsoft 365 Copilot connects to the upAPI remote MCP server over HTTPS.
-> - You sign in to your own upAPI account with OAuth and approve the access Copilot gets.
-> - upAPI is built and run by Devino Solutions.
->
-> You need an account with upAPI to use it (https://upapi.io).
->
-> Support: https://app.upapi.io/support
-> Privacy policy: https://upapi.io/privacy
-> Terms of use: https://upapi.io/terms
+Not built: tool file held back: tools/list needs a sign-in (401); the server exposes many direct tools (for example call_op and search_ops), not the Code Mode pair the README describes, and their definitions could not be exported without hand copying.
 
 ## Uptimely
 
