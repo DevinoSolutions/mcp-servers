@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "669d6f73-6a61-5b53-8037-2c116bb74159",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://voicelabs.now",
+    "privacyUrl": "https://voicelabs.now/privacy",
+    "termsOfUseUrl": "https://voicelabs.now/terms"
+  },
+  "name": {
+    "short": "VoiceLabs"
+  },
+  "description": {
+    "short": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+    "full": "Work with VoiceLabs from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Read this text aloud in my voice.\n- Transcribe this audio file.\n- List my saved voice profiles.\n\n**What it does:** Generate speech from text in your voices and transcribe audio with VoiceLabs.\n\n**How it works**\n- Microsoft 365 Copilot connects to the VoiceLabs remote MCP server over HTTPS.\n- You sign in to your own VoiceLabs account with OAuth and approve the access Copilot gets.\n- VoiceLabs is built and run by Devino Solutions.\n\nYou need an account with VoiceLabs to use it (https://voicelabs.now).\n\nSupport: https://voicelabs.now/support\nPrivacy policy: https://voicelabs.now/privacy\nTerms of use: https://voicelabs.now/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#039A30",
+  "agentConnectors": [
+    {
+      "id": "voicelabs",
+      "displayName": "VoiceLabs",
+      "description": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.voicelabs.now/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

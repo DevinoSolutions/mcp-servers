@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "c6ace4ee-9e32-5242-ae73-b5af5c54e731",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://upapi.io",
+    "privacyUrl": "https://upapi.io/privacy",
+    "termsOfUseUrl": "https://upapi.io/terms"
+  },
+  "name": {
+    "short": "upAPI"
+  },
+  "description": {
+    "short": "Call a catalog of ready-to-use APIs through one upAPI account and key.",
+    "full": "Work with upAPI from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Find an API in the upAPI catalog for this task.\n- Call that API and return the result.\n- Show my upAPI usage.\n\n**What it does:** Call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.\n\n**How it works**\n- Microsoft 365 Copilot connects to the upAPI remote MCP server over HTTPS.\n- You sign in to your own upAPI account with OAuth and approve the access Copilot gets.\n- upAPI is built and run by Devino Solutions.\n\nYou need an account with upAPI to use it (https://upapi.io).\n\nSupport: https://app.upapi.io/support\nPrivacy policy: https://upapi.io/privacy\nTerms of use: https://upapi.io/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#C7D400",
+  "agentConnectors": [
+    {
+      "id": "upapi",
+      "displayName": "upAPI",
+      "description": "Call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.upapi.io/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

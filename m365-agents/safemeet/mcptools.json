@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "Lists the SafeMeet operations this connection can call (find a chat, read and send messages, leave, report or block, manage the account), as TypeScript declarations for execute_typescript.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "execute_typescript",
+      "description": "Runs a TypeScript program that calls the external_* functions search_tools declared, in one round trip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

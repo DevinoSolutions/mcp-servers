@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "b0937ebb-ada6-5c44-9f69-5e73bdd7adab",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://nowgetitdone.com",
+    "privacyUrl": "https://nowgetitdone.com/privacy",
+    "termsOfUseUrl": "https://nowgetitdone.com/terms"
+  },
+  "name": {
+    "short": "GetItDone"
+  },
+  "description": {
+    "short": "Create, update and track tasks and projects across your GetItDone workspaces.",
+    "full": "Work with GetItDone from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Create a task called 'Prepare the quarterly review' in my project.\n- What tasks are still open in my workspace?\n- Mark this task as done and add a note.\n\n**What it does:** Create, update and track tasks and projects across your GetItDone team workspaces.\n\n**How it works**\n- Microsoft 365 Copilot connects to the GetItDone remote MCP server over HTTPS.\n- You sign in to your own GetItDone account with OAuth and approve the access Copilot gets.\n- GetItDone is built and run by Devino Solutions.\n\nYou need an account with GetItDone to use it (https://nowgetitdone.com).\n\nSupport: https://app.nowgetitdone.com/support\nPrivacy policy: https://nowgetitdone.com/privacy\nTerms of use: https://nowgetitdone.com/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#2B2B2B",
+  "agentConnectors": [
+    {
+      "id": "getitdone",
+      "displayName": "GetItDone",
+      "description": "Create, update and track tasks and projects across your GetItDone team workspaces.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.nowgetitdone.com/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

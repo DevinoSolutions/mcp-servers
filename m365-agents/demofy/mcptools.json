@@ -1,0 +1,35 @@
+{
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "Find the Demofy tools this connection can reach, as TypeScript declarations to call from execute_typescript.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Case-insensitive text matched against each tool's name, title and description. Omit to list all.",
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "execute_typescript",
+      "description": "Run a short TypeScript program that calls Demofy tools (found with search_tools) in an isolated sandbox.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 50000,
+            "description": "A TypeScript program body. Call the external_* functions search_tools declared, and `return` the result."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

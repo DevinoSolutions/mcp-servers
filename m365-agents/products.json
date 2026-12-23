@@ -1,0 +1,2172 @@
+{
+  "$comment": "Single data file for scripts/gen_m365_agents.py. Names, descriptions, URLs and logos come from install-links.json, each product README Links section and <slug>/assets/logo.png; this file only adds the Microsoft 365 listing copy and the tool files.",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://devino.ca"
+  },
+  "authorization": {
+    "type": "AzureKeyVault",
+    "referenceId": "DCRBasedAuthorization"
+  },
+  "manifestVersion": "1.30",
+  "packageVersion": "1.0.0",
+  "products": [
+    {
+      "slug": "bioflow",
+      "displayName": "BioFlow",
+      "appId": "cd486261-2455-5468-bc3b-259d1ed74444",
+      "mcpUrl": "https://app.getbioflow.com/api/mcp",
+      "productUrl": "https://getbioflow.com",
+      "privacyUrl": "https://app.getbioflow.com/privacy",
+      "termsUrl": "https://app.getbioflow.com/terms",
+      "supportUrl": "https://app.getbioflow.com/support",
+      "supportEmail": "hello@devino.ca",
+      "shortDescription": "Edit and publish your link-in-bio page and read its analytics and signups.",
+      "connectorDescription": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+      "asks": [
+        "Add a new link to my bio page and move it to the top.",
+        "Schedule my page to publish on Friday morning.",
+        "How many people clicked my links last week?",
+        "Show my latest signups."
+      ],
+      "keywords": [
+        "link in bio",
+        "bio page",
+        "page analytics",
+        "signups",
+        "landing page"
+      ],
+      "categories": [
+        "Marketing",
+        "Productivity"
+      ],
+      "accentColor": "#F0A400",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the BioFlow MCP tools for the user's link-in-bio page (their bio page): adding and editing links and blocks, scheduling and publishing the page, page analytics, and signups/contacts. Returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates BioFlow MCP tools (found via search_tools) to manage the user's link-in-bio page / bio page - add or edit links and blocks, schedule or publish the page, read page analytics, or look up signups and contacts - in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "caly",
+      "displayName": "Caly",
+      "appId": "620cb9e1-1d6f-59f3-86b9-ccf2495b6c3d",
+      "mcpUrl": "https://mcp.trycaly.com/mcp",
+      "productUrl": "https://trycaly.com",
+      "privacyUrl": "https://trycaly.com/privacy/",
+      "termsUrl": "https://trycaly.com/terms/",
+      "supportUrl": "https://trycaly.com/support/",
+      "supportEmail": "hello@devino.ca",
+      "shortDescription": "Find open times, book, reschedule and cancel meetings in your Caly calendar.",
+      "connectorDescription": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+      "asks": [
+        "Find open meeting times for next week.",
+        "Book a 30-minute meeting with a new contact.",
+        "Reschedule or cancel a booking.",
+        "Show my event types and schedules."
+      ],
+      "keywords": [
+        "meeting scheduler",
+        "book meetings",
+        "calendar availability",
+        "reschedule",
+        "bookings"
+      ],
+      "categories": [
+        "Productivity",
+        "Calendar and scheduling"
+      ],
+      "accentColor": "#171717",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the Caly tools this connection can call, returned as TypeScript declarations to use from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that calls Caly tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "demofy",
+      "displayName": "Demofy",
+      "appId": "ee4ac380-c670-5e7f-9954-dfbe9bfecbbc",
+      "mcpUrl": "https://app.demofy.io/api/mcp",
+      "productUrl": "https://demofy.io",
+      "privacyUrl": "https://demofy.io/privacy",
+      "termsUrl": "https://demofy.io/terms",
+      "supportUrl": "https://demofy.io/support",
+      "supportEmail": null,
+      "shortDescription": "Turn a URL and one line of intent into a narrated product demo video.",
+      "connectorDescription": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+      "asks": [
+        "Turn this product URL into a narrated demo video.",
+        "List my Demofy demos and projects.",
+        "Show the voices I can use for narration."
+      ],
+      "keywords": [
+        "product demo video",
+        "demo video",
+        "narrated demo",
+        "screen recording",
+        "sales demo"
+      ],
+      "categories": [
+        "Sales and marketing",
+        "Productivity"
+      ],
+      "accentColor": "#23C18B",
+      "build": true,
+      "toolsSource": "live: unauthenticated tools/list (POST, no token) read 2026-12-23; non-ASCII punctuation in descriptions replaced with ASCII",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the Demofy tools this connection can reach, as TypeScript declarations to call from execute_typescript.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "description": "Case-insensitive text matched against each tool's name, title and description. Omit to list all.",
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that calls Demofy tools (found with search_tools) in an isolated sandbox.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "maxLength": 50000,
+                "description": "A TypeScript program body. Call the external_* functions search_tools declared, and `return` the result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dodomain",
+      "displayName": "doDomain",
+      "appId": "b3a9c2d3-7c01-511d-98ae-ccda231c1cc3",
+      "mcpUrl": "https://app.dodomain.io/api/mcp",
+      "productUrl": "https://dodomain.io",
+      "privacyUrl": "https://dodomain.io/privacy",
+      "termsUrl": "https://dodomain.io/terms",
+      "supportUrl": "https://app.dodomain.io/support",
+      "supportEmail": "support@dodomain.io",
+      "shortDescription": "Connect customer domains to your product with guided DNS setup and verification.",
+      "connectorDescription": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.",
+      "asks": [
+        "Start connecting my customer's custom domain to my product.",
+        "Check whether the DNS records for this domain are verified.",
+        "Show the certificate status for my connected domains."
+      ],
+      "keywords": [
+        "custom domain",
+        "DNS setup",
+        "domain verification",
+        "SSL certificate",
+        "white label domain"
+      ],
+      "categories": [
+        "Developer tools",
+        "IT administration"
+      ],
+      "accentColor": "#101513",
+      "build": true,
+      "toolsSource": "live: unauthenticated tools/list (POST, no token) read 2026-12-23; non-ASCII punctuation in descriptions replaced with ASCII",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the DoDomain MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach.",
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates DoDomain MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "getitdone",
+      "displayName": "GetItDone",
+      "appId": "b0937ebb-ada6-5c44-9f69-5e73bdd7adab",
+      "mcpUrl": "https://app.nowgetitdone.com/api/mcp",
+      "productUrl": "https://nowgetitdone.com",
+      "privacyUrl": "https://nowgetitdone.com/privacy",
+      "termsUrl": "https://nowgetitdone.com/terms",
+      "supportUrl": "https://app.nowgetitdone.com/support",
+      "supportEmail": null,
+      "shortDescription": "Create, update and track tasks and projects across your GetItDone workspaces.",
+      "connectorDescription": "Create, update and track tasks and projects across your GetItDone team workspaces.",
+      "asks": [
+        "Create a task called 'Prepare the quarterly review' in my project.",
+        "What tasks are still open in my workspace?",
+        "Mark this task as done and add a note."
+      ],
+      "keywords": [
+        "task management",
+        "to do list",
+        "project tracking",
+        "team tasks",
+        "workspace"
+      ],
+      "categories": [
+        "Project management",
+        "Productivity"
+      ],
+      "accentColor": "#2B2B2B",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the GetItDone tools this credential can reach. With tool names as the query (e.g. \"list_tasks get_task_details\") it returns their TypeScript function stubs for use inside execute_typescript; without a query, a one-line index of every tool.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "One or more tool names separated by spaces (e.g. \"list_tasks get_task_details\") to get exactly their TypeScript declarations, or a word to match tool names and titles (falling back to descriptions); more than a few matches answer with their one-line index. Omit it for a one-line index of every tool this credential can reach (no signatures)."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a TypeScript program in a sandbox that can call the external_<toolName> functions declared by search_tools. Use this to orchestrate multiple tool calls (looping, branching, combining results) in one round trip.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body. Call `external_<toolName>(args)` (from search_tools) to reach a tool; the value you `return` becomes the result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "marka",
+      "displayName": "Marka",
+      "appId": "636c8e1e-f6f3-5c26-bb92-832cff151455",
+      "mcpUrl": "https://joinmarka.com/api/mcp",
+      "productUrl": "https://joinmarka.com/en",
+      "privacyUrl": "https://joinmarka.com/en/privacy",
+      "termsUrl": "https://joinmarka.com/en/terms",
+      "supportUrl": "https://joinmarka.com/en/support",
+      "supportEmail": null,
+      "shortDescription": "Search, draft and publish Marka listings and run orders and shipping.",
+      "connectorDescription": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+      "asks": [
+        "Search Marka listings for a product.",
+        "Draft a new listing and publish it.",
+        "Show my open orders and shipping status.",
+        "Which marketplaces are connected to my account?"
+      ],
+      "keywords": [
+        "marketplace listings",
+        "online selling",
+        "order management",
+        "shipping",
+        "resale"
+      ],
+      "categories": [
+        "Sales and marketing",
+        "Productivity"
+      ],
+      "accentColor": "#E00712",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "List the tools reachable from execute_typescript, as TypeScript declarations. Call this first (optionally with a query) before writing a program.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Optional case-insensitive substring matched against a tool's id and description. Omit to list every tool."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a TypeScript program in a sandbox (30s timeout). Call tools found via search_tools as `await external_<tool_id>(input)`.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program. Call tools as `await external_<tool_id>(input)`; `return` the value you want back."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "notifly",
+      "displayName": "Notifly",
+      "appId": "0ac682bf-31e0-5665-96c9-26b0db785c2a",
+      "mcpUrl": "https://api.notifly.io/mcp",
+      "productUrl": "https://notifly.io",
+      "privacyUrl": "https://notifly.io/privacy",
+      "termsUrl": "https://notifly.io/terms",
+      "supportUrl": "https://app.notifly.io/support",
+      "supportEmail": "support@notifly.io",
+      "shortDescription": "Manage notification workflows and subscribers and trigger email, SMS and push.",
+      "connectorDescription": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
+      "asks": [
+        "List my notification workflows.",
+        "Show the subscribers on this topic.",
+        "Trigger a notification to a topic across email, SMS, push, chat and in-app channels."
+      ],
+      "keywords": [
+        "notifications",
+        "email and SMS",
+        "push notifications",
+        "subscribers",
+        "workflows"
+      ],
+      "categories": [
+        "Communication",
+        "Developer tools"
+      ],
+      "accentColor": "#C03932",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Discover the tools reachable with your current authorization, as TypeScript function declarations (external_<name>) for use inside execute_typescript. Call with no arguments to list everything reachable, or a query to narrow it: a word of a tool name or description (\"subscriber\"), or a plain question in the user's words (\"send a push notification to my users\"), which returns the few tools that answer it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "A word of a tool name or description (case-insensitive substring), or a plain question in the user's words"
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a single TypeScript program in a sandboxed interpreter. The program may call any external_<name> function declared by search_tools, batching multiple tool calls into one program instead of one MCP round trip per call. Call search_tools first to see what is declared.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "TypeScript source. May call external_<name>(...) functions declared by search_tools."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "postify",
+      "displayName": "Postify",
+      "appId": "0b3416d7-377c-5a48-b67b-19576c86542a",
+      "mcpUrl": "https://app.usepostify.com/api/mcp",
+      "productUrl": "https://usepostify.com",
+      "privacyUrl": "https://usepostify.com/privacy",
+      "termsUrl": "https://usepostify.com/terms",
+      "supportUrl": "https://app.usepostify.com/support",
+      "supportEmail": "hello@devino.ca",
+      "shortDescription": "Draft, schedule and publish social posts and read analytics from Postify.",
+      "connectorDescription": "Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.",
+      "asks": [
+        "What is scheduled next week and where are the gaps in my calendar?",
+        "Draft a LinkedIn post about our launch.",
+        "Schedule this post for Tuesday at 9 am.",
+        "How did my posts perform last month?"
+      ],
+      "keywords": [
+        "social media scheduler",
+        "content calendar",
+        "schedule posts",
+        "LinkedIn",
+        "post analytics"
+      ],
+      "categories": [
+        "Marketing",
+        "Productivity"
+      ],
+      "accentColor": "#0470CB",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Postify is a social media scheduling and publishing app: the user's content calendar; scheduled, queued, draft and published posts; drafting and scheduling posts for LinkedIn, Instagram, Facebook, TikTok, YouTube, Pinterest and their other connected channels; post analytics and the best time to post; inbox comments and messages; and the media library. Call this first for any question about the user's social media posts, content calendar, schedule, channels or post performance - e.g. \"what's scheduled next week and where are the gaps in my calendar?\", \"draft a LinkedIn post about our launch\", \"how did last month go and when should I post on Instagram?\". It returns the Postify tools this connection can reach as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that calls Postify's tools (found via search_tools) in an isolated sandbox: read the content calendar and scheduled, queued or draft posts, find gaps in the posting schedule, save a drafted post for LinkedIn, Instagram, Facebook, TikTok or another connected channel, schedule or reschedule it, list connected channels, and read post analytics and the best time to post. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pubfly",
+      "displayName": "Pubfly",
+      "appId": "d599db43-86e3-539d-a729-b02f10537d49",
+      "mcpUrl": "https://app.pubfly.io/api/mcp",
+      "productUrl": "https://pubfly.io",
+      "privacyUrl": "https://pubfly.io/privacy",
+      "termsUrl": "https://pubfly.io/terms",
+      "supportUrl": "https://app.pubfly.io/support",
+      "supportEmail": "hello@devino.ca",
+      "shortDescription": "Check Google Play, App Store and Microsoft Store release status and listings.",
+      "connectorDescription": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.",
+      "asks": [
+        "What is the release status of my apps in each store?",
+        "Show my store listings and screenshots.",
+        "Give me the TestFlight overview for my iOS app.",
+        "Is App Review waiting on me for anything?"
+      ],
+      "keywords": [
+        "app store release",
+        "Google Play Console",
+        "App Store Connect",
+        "TestFlight",
+        "store listing"
+      ],
+      "categories": [
+        "Developer tools",
+        "Project management"
+      ],
+      "accentColor": "#0888F8",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the Pubfly tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Words matched against each tool's name, title and description (case-insensitive), or several tool names separated by spaces. Omit to return every tool this connection can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates Pubfly tools (found via search_tools) in an isolated sandbox: several reads in one round trip, or a preview of a store change. A program never applies a change it previewed itself. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "safemeet",
+      "displayName": "SafeMeet",
+      "appId": "1d72fa57-ae67-5fd2-942d-cc5b731612ec",
+      "mcpUrl": "https://app.safemeet.now/api/mcp",
+      "productUrl": "https://safemeet.now",
+      "privacyUrl": "https://safemeet.now/privacy",
+      "termsUrl": "https://safemeet.now/terms",
+      "supportUrl": "https://app.safemeet.now/support",
+      "supportEmail": "hello@safemeet.now",
+      "shortDescription": "Find an anonymous one-to-one text chat, read and reply, report or block.",
+      "connectorDescription": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+      "asks": [
+        "Find me a chat.",
+        "Show the new messages in my chat and reply.",
+        "Leave this chat and block the other person."
+      ],
+      "keywords": [
+        "anonymous chat",
+        "text chat",
+        "meet people",
+        "report and block"
+      ],
+      "categories": [
+        "Communication",
+        "Social"
+      ],
+      "accentColor": "#150C12",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Lists the SafeMeet operations this connection can call (find a chat, read and send messages, leave, report or block, manage the account), as TypeScript declarations for execute_typescript.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Runs a TypeScript program that calls the external_* functions search_tools declared, in one round trip.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sendly",
+      "displayName": "Sendly",
+      "appId": "f4d11475-dec8-5673-84fa-77de458f162f",
+      "mcpUrl": "https://app.sendly.now/api/mcp",
+      "productUrl": "https://sendly.now",
+      "privacyUrl": "https://sendly.now/privacy",
+      "termsUrl": "https://sendly.now/terms",
+      "supportUrl": "https://app.sendly.now/support",
+      "supportEmail": "support@sendly.now",
+      "shortDescription": "Send transactional email, run campaigns and manage contacts in Sendly.",
+      "connectorDescription": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
+      "asks": [
+        "Send a transactional email to this contact.",
+        "Run an email campaign to my newsletter list.",
+        "Add these people to a list and segment."
+      ],
+      "keywords": [
+        "transactional email",
+        "email campaigns",
+        "contacts and lists",
+        "segments",
+        "email marketing"
+      ],
+      "categories": [
+        "Marketing",
+        "Communication"
+      ],
+      "accentColor": "#C84828",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the Sendly MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates Sendly MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "shorty",
+      "displayName": "Shorty",
+      "appId": "580ed1f1-490a-51a4-a7b3-b9d54dea5ab4",
+      "mcpUrl": "https://aishorty.com/api/mcp",
+      "productUrl": "https://aishorty.com",
+      "privacyUrl": "https://aishorty.com/privacy",
+      "termsUrl": "https://aishorty.com/terms",
+      "supportUrl": "https://aishorty.com/support",
+      "supportEmail": null,
+      "shortDescription": "Summarize and transcribe videos, audio, documents and web pages with Shorty.",
+      "connectorDescription": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+      "asks": [
+        "Summarize this YouTube video.",
+        "Transcribe this podcast episode.",
+        "Add subtitles to this video.",
+        "Search my library of past summaries and transcripts."
+      ],
+      "keywords": [
+        "video summary",
+        "transcription",
+        "YouTube summarizer",
+        "podcast transcript",
+        "subtitles"
+      ],
+      "categories": [
+        "Productivity",
+        "Content"
+      ],
+      "accentColor": "#8744B3",
+      "build": true,
+      "toolsSource": "live: unauthenticated tools/list (POST, no token) read 2026-12-23; non-ASCII punctuation in descriptions replaced with ASCII",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the Shorty MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach.",
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates Shorty MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "snapvisor",
+      "displayName": "SnapVisor",
+      "appId": "a028005b-ac20-5ec4-9522-c38edc9f7fa9",
+      "mcpUrl": "https://mcp.snapvisor.io/",
+      "productUrl": "https://snapvisor.io",
+      "privacyUrl": "https://snapvisor.io/privacy",
+      "termsUrl": "https://snapvisor.io/terms",
+      "supportUrl": "https://snapvisor.io/support",
+      "supportEmail": "support@snapvisor.io",
+      "shortDescription": "Review visual regression builds and approve or reject screenshot changes.",
+      "connectorDescription": "Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+      "asks": [
+        "Which builds are waiting for my review?",
+        "Show the screenshot changes in this build.",
+        "Approve or reject these changes."
+      ],
+      "keywords": [
+        "visual testing",
+        "screenshot diffs",
+        "visual regression",
+        "build review",
+        "UI testing"
+      ],
+      "categories": [
+        "Developer tools",
+        "Quality assurance"
+      ],
+      "accentColor": "#1E2134",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Search the Snapvisor tools this connection can reach - projects, builds, screenshot diffs, reviews, tests, comments, media and team settings - and return their TypeScript declarations with a read-only or write label. Use it first, before execute_typescript, to find the operation that answers the user's request and its exact input and output types. Pass a query such as \"build\" or \"review\" to narrow the result; omit it to list every tool this connection's scopes allow (all 166 for a personal access token). Reads the catalog only: it never reads or changes account data.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program, in an isolated sandbox, that calls the Snapvisor operations declared by search_tools and returns their combined result. Use it to carry out the user's request once search_tools has shown the operations to call, including several calls in one round trip. Depending on the operations the program calls, it can change or delete data (approve or reject a build, delete a comment), email teammates, and call GitHub or GitLab - confirm destructive steps with the user first. Every call is checked against the connection's own scopes and plan, exactly as when called directly.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "statify",
+      "displayName": "Statify",
+      "appId": "8553600b-01e6-5974-a6d3-9ddd62fc8941",
+      "mcpUrl": "https://app.statify.now/api/mcp",
+      "productUrl": "https://statify.now",
+      "privacyUrl": "https://statify.now/privacy",
+      "termsUrl": "https://statify.now/terms",
+      "supportUrl": "https://statify.now/support",
+      "supportEmail": null,
+      "shortDescription": "Read App Store, Google Play and Microsoft Store analytics, reviews and ranks.",
+      "connectorDescription": "Read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
+      "asks": [
+        "How are my apps performing across the stores this month?",
+        "Which reviews are still unanswered?",
+        "How have my keyword ranks changed?"
+      ],
+      "keywords": [
+        "app store analytics",
+        "app reviews",
+        "keyword ranking",
+        "Google Play",
+        "App Store"
+      ],
+      "categories": [
+        "Analytics",
+        "Developer tools"
+      ],
+      "accentColor": "#111521",
+      "build": true,
+      "toolsSource": "documented: README says tools/list shows search_tools and execute_typescript; wording follows the verified Uptimely pair; not read live",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the Statify MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates Statify MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "superbooks",
+      "displayName": "SuperBooks",
+      "appId": "c0132284-3c19-55e5-8975-d22e00bff3e5",
+      "mcpUrl": "https://app.superbooks.io/mcp",
+      "productUrl": "https://superbooks.io",
+      "privacyUrl": "https://superbooks.io/privacy/",
+      "termsUrl": "https://superbooks.io/terms/",
+      "supportUrl": "https://app.superbooks.io/en/support",
+      "supportEmail": "support@superbooks.io",
+      "shortDescription": "Check transactions, invoices, customers and financial reports in SuperBooks.",
+      "connectorDescription": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+      "asks": [
+        "How much did I spend on software last month?",
+        "Who owes me money?",
+        "Draft an invoice for a customer.",
+        "What is my runway?"
+      ],
+      "keywords": [
+        "bookkeeping",
+        "invoices",
+        "business finances",
+        "expense tracking",
+        "financial reports"
+      ],
+      "categories": [
+        "Finance",
+        "Productivity"
+      ],
+      "accentColor": "#355D44",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the SuperBooks bookkeeping operations this connection can use (transactions, invoices, customers, reports, documents, inbox, tags, time tracking), as typed external_<id> TypeScript declarations for execute_typescript. Call it first for any question about the user's business finances. Optionally filter with { query }: a word or substring of the tool id and description ('invoice'), several tool ids separated by spaces, or a plain question in the user's words ('who owes me money'), which returns the few tools that answer it. When the matches are too many to declare at once it returns an index of ids and summaries; query the ids you need to get their declarations.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "A word or substring of the tool id and description, several tool ids separated by spaces, or a plain question in the user's words. Omit to list every tool this credential can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short program against the user's SuperBooks books with the tools search_tools declared: read transactions, invoices, customers, receipts and reports, total spending or revenue for a period, fix a transaction's category, or draft an invoice (never sent until the user says so). Execute a TypeScript program that orchestrates the available tools in a sandbox. Prefer this over calling tools one at a time when a task needs multiple tool calls, batching, aggregation, or arithmetic.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program that orchestrates the available external_* tools and returns a final value. Use Promise.all to batch calls; do arithmetic in JS. End with `return <value>`."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "unotes",
+      "displayName": "uNotes",
+      "appId": "bc20bb1a-8ecd-5d4b-9d91-a2c5fcf2516c",
+      "mcpUrl": "https://unotes.net/api/mcp",
+      "productUrl": "https://unotes.net",
+      "privacyUrl": "https://unotes.net/privacy",
+      "termsUrl": "https://unotes.net/terms",
+      "supportUrl": "https://unotes.net/support",
+      "supportEmail": null,
+      "shortDescription": "Search university course materials and your uNotes flashcards and quizzes.",
+      "connectorDescription": "Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.",
+      "asks": [
+        "Search for past exams for my course.",
+        "Show my flashcard sets and quizzes.",
+        "Find lecture notes on a topic."
+      ],
+      "keywords": [
+        "course materials",
+        "past exams",
+        "flashcards",
+        "study notes",
+        "university"
+      ],
+      "categories": [
+        "Education",
+        "Productivity"
+      ],
+      "accentColor": "#2F99D6",
+      "build": true,
+      "toolsSource": "documented: README says tools/list shows search_tools and execute_typescript; wording follows the verified Uptimely pair; not read live",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the uNotes MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates uNotes MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "upapi",
+      "displayName": "upAPI",
+      "appId": "c6ace4ee-9e32-5242-ae73-b5af5c54e731",
+      "mcpUrl": "https://app.upapi.io/api/mcp",
+      "productUrl": "https://upapi.io",
+      "privacyUrl": "https://upapi.io/privacy",
+      "termsUrl": "https://upapi.io/terms",
+      "supportUrl": "https://app.upapi.io/support",
+      "supportEmail": "support@upapi.io",
+      "shortDescription": "Call a catalog of ready-to-use APIs through one upAPI account and key.",
+      "connectorDescription": "Call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.",
+      "asks": [
+        "Find an API in the upAPI catalog for this task.",
+        "Call that API and return the result.",
+        "Show my upAPI usage."
+      ],
+      "keywords": [
+        "API catalog",
+        "API gateway",
+        "API key",
+        "developer APIs",
+        "integrations"
+      ],
+      "categories": [
+        "Developer tools",
+        "Productivity"
+      ],
+      "accentColor": "#C7D400",
+      "build": true,
+      "toolsSource": "documented: README says tools/list shows search_tools and execute_typescript; wording follows the verified Uptimely pair; not read live",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the upAPI MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates upAPI MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "uptimely",
+      "displayName": "Uptimely",
+      "appId": "d02a9dcf-c63d-5e11-b0fa-d98372bdee48",
+      "mcpUrl": "https://app.getuptimely.com/api/mcp",
+      "productUrl": "https://getuptimely.com",
+      "privacyUrl": "https://getuptimely.com/privacy",
+      "termsUrl": "https://getuptimely.com/terms",
+      "supportUrl": "https://app.getuptimely.com/support",
+      "supportEmail": "hello@getuptimely.com",
+      "shortDescription": "Manage uptime monitors, incidents and status pages, and read check results.",
+      "connectorDescription": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
+      "asks": [
+        "Which of my monitors are down right now?",
+        "Create an uptime monitor for my website.",
+        "Open an incident and update my status page.",
+        "Show the latest check results for this monitor."
+      ],
+      "keywords": [
+        "uptime monitoring",
+        "incident management",
+        "status page",
+        "website monitoring",
+        "alerts"
+      ],
+      "categories": [
+        "IT administration",
+        "Developer tools"
+      ],
+      "accentColor": "#0D1520",
+      "build": true,
+      "toolsSource": "live: tools/list as exposed to an authenticated client session (read through an already-connected MCP client, no sign-in made for this work)",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the Uptimely MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates Uptimely MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "videofy",
+      "displayName": "Videofy",
+      "appId": "bc9bd906-64a1-57d6-9a97-81caa376f28a",
+      "mcpUrl": "https://app.videofy.now/api/mcp",
+      "productUrl": "https://videofy.now",
+      "privacyUrl": "https://videofy.now/privacy",
+      "termsUrl": "https://videofy.now/terms",
+      "supportUrl": null,
+      "supportEmail": "support@videofy.now",
+      "shortDescription": "Describe a marketing video in one sentence and Videofy builds and edits it.",
+      "connectorDescription": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "asks": [
+        "Make a marketing video for my product from one sentence."
+      ],
+      "keywords": [
+        "marketing video",
+        "video generator"
+      ],
+      "categories": [
+        "Marketing",
+        "Content"
+      ],
+      "accentColor": "#7838E8",
+      "build": false,
+      "blocked": "tool file unavailable: Videofy lists one MCP tool per operation, tools/list needs a sign-in, and no unauthenticated source lists the tools and their input schemas",
+      "toolsSource": "none",
+      "tools": []
+    },
+    {
+      "slug": "voicelabs",
+      "displayName": "VoiceLabs",
+      "appId": "669d6f73-6a61-5b53-8037-2c116bb74159",
+      "mcpUrl": "https://app.voicelabs.now/api/mcp",
+      "productUrl": "https://voicelabs.now",
+      "privacyUrl": "https://voicelabs.now/privacy",
+      "termsUrl": "https://voicelabs.now/terms",
+      "supportUrl": "https://voicelabs.now/support",
+      "supportEmail": null,
+      "shortDescription": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+      "connectorDescription": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+      "asks": [
+        "Read this text aloud in my voice.",
+        "Transcribe this audio file.",
+        "List my saved voice profiles."
+      ],
+      "keywords": [
+        "text to speech",
+        "voice cloning",
+        "transcription",
+        "speech generation",
+        "voiceover"
+      ],
+      "categories": [
+        "Productivity",
+        "Content"
+      ],
+      "accentColor": "#039A30",
+      "build": true,
+      "toolsSource": "live: unauthenticated tools/list (POST, no token) read 2026-12-23; non-ASCII punctuation in descriptions replaced with ASCII",
+      "tools": [
+        {
+          "name": "list_voice_profiles",
+          "description": "List the user's VoiceLabs voice profiles  -  both cloned voices and presets  -  with language, engine, and usage counts. Read-only. A brand-new account has none yet: an empty list comes back with an `emptyState` explaining how to create a first voice, which is what to relay instead of reporting that the tool failed.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_captures",
+          "description": "List the user's recent VoiceLabs captures (dictations, recordings, uploads) with their transcripts, most-recent first. Paginated via limit (1-200) and offset. Read-only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "default": 50,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              },
+              "offset": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_generation",
+          "description": "Look up a VoiceLabs generation by id to poll its status. Returns status (generating | completed | failed) and, once completed, the audio URL; a failed one carries a short human-readable error and a failureKind. While VoiceLabs is restarting its voice engine (a deploy takes about 40 seconds) it answers generating with retryAfterSeconds: wait that long and poll again, the generation is not lost. Read-only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "generationId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "description": "The id returned by the speak tool."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "generationId"
+            ]
+          }
+        },
+        {
+          "name": "ensure_voice_profile",
+          "description": "Make sure a voice profile with the given name exists on the user's VoiceLabs account, creating it from one of VoiceLabs' built-in (preset) voices if it does not. Idempotent: calling it again with the same name returns the same profile with `created: false` and creates nothing. Use this when list_voice_profiles comes back empty, or when speak reports NOT_FOUND for a voice, then pass the returned id to speak. For the most natural voices, pass engine \"studio\" with one of the Studio voice ids: speak with that profile is Studio quality. It cannot clone a real person's voice  -  that is clone_voice_profile, which needs the voice:clone scope and a recording.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "description": "The profile name to ensure exists. Matched EXACTLY against the account's existing profiles  -  the same uniqueness key the engine enforces  -  so a differently-cased name is a different profile."
+              },
+              "engine": {
+                "description": "Which built-in voice catalogue to draw from. Defaults to \"kokoro\", VoiceLabs' fast general-purpose preset engine.",
+                "type": "string",
+                "enum": [
+                  "kokoro",
+                  "qwen_custom_voice",
+                  "studio"
+                ]
+              },
+              "builtinVoiceId": {
+                "description": "The built-in voice to use. Defaults to \"af_heart\", the engine's own default Kokoro voice. The ids VoiceLabs publishes (case-sensitive)  -  kokoro: af_alloy, af_aoede, af_bella, af_heart, af_jessica, af_kore, af_nicole, af_nova, af_river, af_sarah, af_sky, am_adam, am_echo, am_eric, am_fenrir, am_liam, am_michael, am_onyx, am_puck, am_santa, bf_alice, bf_emma, bf_isabella, bf_lily, bm_daniel, bm_fable, bm_george, bm_lewis, ef_dora, em_alex, em_santa, ff_siwis, hf_alpha, hf_beta, hm_omega, hm_psi, if_sara, im_nicola, jf_alpha, jf_gongitsune, jf_nezumi, jf_tebukuro, jm_kumo, pf_dora, pm_alex, pm_santa, zf_xiaobei, zf_xiaoni, zf_xiaoxiao, zf_xiaoyi. qwen_custom_voice: Vivian, Serena, Uncle_Fu, Dylan, Eric, Ryan, Aiden, Ono_Anna, Sohee. studio: studio_ava (Ava, warm and clear, made for narration), studio_noah (Noah, calm, informative explainer voice), studio_mia (Mia, bright and upbeat, great for ads), studio_leo (Leo, friendly and conversational), studio_iris (Iris, firm and confident presenter), studio_owen (Owen, smooth, late-night radio warmth), studio_nora (Nora, soft and gentle, for meditation and stories), studio_eli (Eli, upbeat and energetic). Any other id is refused with INVALID_REQUEST.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "language": {
+                "description": "ISO language code for the profile. Defaults to \"en\".",
+                "type": "string",
+                "enum": [
+                  "zh",
+                  "en",
+                  "ja",
+                  "ko",
+                  "de",
+                  "fr",
+                  "ru",
+                  "pt",
+                  "es",
+                  "it",
+                  "he",
+                  "ar",
+                  "da",
+                  "el",
+                  "fi",
+                  "hi",
+                  "ms",
+                  "nl",
+                  "no",
+                  "pl",
+                  "sv",
+                  "sw",
+                  "tr"
+                ]
+              },
+              "description": {
+                "description": "Optional human note stored on the profile. Ignored when the profile already exists.",
+                "type": "string",
+                "maxLength": 500
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ]
+          }
+        },
+        {
+          "name": "speak",
+          "description": "Text to speech: turn any text into spoken audio the user can play or download, such as a voiceover for a video, a narration, a podcast intro or an article read aloud. Generate speech from text in one of the user's VoiceLabs voice profiles. Returns a generationId with status \"generating\"; poll get_generation with that id to retrieve the audio URL once it completes. Pass profileId or profileName to choose the voice.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000,
+                "description": "The text to speak."
+              },
+              "profileId": {
+                "description": "Voice profile id (takes precedence).",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "profileName": {
+                "description": "Voice profile name.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "language": {
+                "description": "ISO language code (defaults to the profile/engine default).",
+                "type": "string",
+                "enum": [
+                  "zh",
+                  "en",
+                  "ja",
+                  "ko",
+                  "de",
+                  "fr",
+                  "ru",
+                  "pt",
+                  "es",
+                  "it",
+                  "he",
+                  "ar",
+                  "da",
+                  "el",
+                  "fi",
+                  "hi",
+                  "ms",
+                  "nl",
+                  "no",
+                  "pl",
+                  "sv",
+                  "sw",
+                  "tr"
+                ]
+              },
+              "temperature": {
+                "description": "Sampling temperature for this take, 0.3 to 1: lower is steadier, higher is livelier. Omit it to use the voice's own default. Only voices on the chatterbox and chatterbox_turbo engines accept one; any other voice refuses the call rather than ignoring the value.",
+                "type": "number",
+                "minimum": 0.3,
+                "maximum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "name": "cancel_generation",
+          "description": "Stop one of your takes that is still queued or being generated, so it no longer waits or uses your allowance; generationId is the id speak returned. A take that already finished is answered with cancelled: false and its status. Returns a confirmToken first: tell the user which take will be stopped, then call again with the token.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "generationId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "description": "The id returned by the speak tool."
+              },
+              "confirmToken": {
+                "description": "From the previous answer's next.args.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "generationId"
+            ]
+          }
+        },
+        {
+          "name": "transcribe",
+          "description": "Transcribe an audio file to text using VoiceLabs' Whisper. Give the audio exactly one way: audioFile, a file the user attached in this conversation (use it whenever they uploaded the recording here); audioUrl, a public https:// URL serving the file itself (wav, mp3, m4a, aac, ogg, flac, aiff or webm; up to 90 MiB), or audioBase64, the file's real bytes (<=10 MiB of base64 text). A payload that is not real audio  -  under 1 KiB, a bare header, or made-up placeholder bytes  -  is refused without being transcribed. If the user has an audio file you cannot read the bytes of, ask them for a public link, or to upload it on the Captures page of the VoiceLabs studio (https://app.voicelabs.now/studio). Returns the transcript and the created capture id. At most 2 transcriptions run at once per account: a third is refused as RATE_LIMITED with retryAfterSeconds (a refused call still counts toward the request ceiling), so keep at most 2 in flight and retry when one of your own finishes.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "audioBase64": {
+                "description": "The audio file's real bytes as base64 (<=10 MiB of base64 text; at least 1 KiB of audio). Only use this when you actually hold the file's bytes  -  a made-up or placeholder payload is refused. Give exactly one of audioBase64 or audioUrl.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10485760
+              },
+              "audioUrl": {
+                "description": "A public https:// URL that serves the audio file itself (wav, mp3, m4a, aac, ogg, flac, aiff or webm; no redirects, up to 90 MiB). Give exactly one of audioBase64 or audioUrl.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "audioFile": {
+                "description": "An audio file the user attached in this conversation, passed by the client as a file object (download_url + file_id). Use this whenever the user uploaded the recording here. Give exactly one of audioFile, audioUrl or audioBase64.",
+                "type": "object",
+                "properties": {
+                  "download_url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "file_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "mime_type": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "file_name": {
+                    "type": "string",
+                    "maxLength": 1024
+                  }
+                },
+                "required": [
+                  "download_url",
+                  "file_id"
+                ],
+                "additionalProperties": false
+              },
+              "language": {
+                "description": "ISO language code (auto-detected when omitted).",
+                "type": "string",
+                "enum": [
+                  "zh",
+                  "en",
+                  "ja",
+                  "ko",
+                  "de",
+                  "fr",
+                  "ru",
+                  "pt",
+                  "es",
+                  "it",
+                  "he",
+                  "ar",
+                  "da",
+                  "el",
+                  "fi",
+                  "hi",
+                  "ms",
+                  "nl",
+                  "no",
+                  "pl",
+                  "sv",
+                  "sw",
+                  "tr"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "clone_voice_profile",
+          "description": "Create a cloned voice on the user's VoiceLabs account from a recording the caller provides: a name, the language, the exact text spoken in the recording, and the audio either inline as base64 (audioBase64) or as an https:// URL (audioUrl). The recording must be 2-30 seconds of clear speech. Returns the new profile's id, name, voice type and engine; pass the id to speak. When advice is not null the voice is saved but its recording held little speech: tell the user the advice as it is. Not idempotent: a second call with the same name is refused, so check list_voice_profiles first. Only clone a voice whose owner has agreed to it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "description": "The name for the new cloned voice. Must not already exist on the account  -  call list_voice_profiles first if unsure; a duplicate is refused with INVALID_REQUEST."
+              },
+              "language": {
+                "description": "ISO language code of the recording and the voice. Defaults to \"en\".",
+                "type": "string",
+                "enum": [
+                  "zh",
+                  "en",
+                  "ja",
+                  "ko",
+                  "de",
+                  "fr",
+                  "ru",
+                  "pt",
+                  "es",
+                  "it",
+                  "he",
+                  "ar",
+                  "da",
+                  "el",
+                  "fi",
+                  "hi",
+                  "ms",
+                  "nl",
+                  "no",
+                  "pl",
+                  "sv",
+                  "sw",
+                  "tr"
+                ]
+              },
+              "referenceText": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "description": "The exact words spoken in the recording (up to 1000 characters). The engine aligns the clone against this transcript, so it must match what is said."
+              },
+              "audioBase64": {
+                "description": "The recording inline as base64 (WAV, or any of mp3/m4a/ogg/flac/aac/webm/opus; up to 10 MiB decoded). 2-30 seconds of clear speech. Give exactly one of audioBase64 or audioUrl.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 13981016
+              },
+              "audioUrl": {
+                "description": "An https:// URL the recording can be downloaded from (public host, no redirects, up to 10 MiB). Give exactly one of audioBase64 or audioUrl.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "referenceText"
+            ]
+          }
+        },
+        {
+          "name": "billing_status",
+          "description": "The account's plan, trial or renewal state and this month's generated-audio usage against its allowance. Read-only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_plans",
+          "description": "The plans VoiceLabs offers with list prices in USD cents (checkout shows the local price) and what each includes. Read-only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "upgrade_plan",
+          "description": "Start or change the VoiceLabs Pro subscription. Returns a one-time link (valid 15 minutes) where the user confirms and pays; the agent never handles card details. For an account that already subscribes, the link opens the billing portal, where plans are switched. Ask the user which plan (pro_monthly, pro_yearly, studio_monthly, studio_yearly, producer_monthly, producer_yearly, scale_monthly or scale_yearly) before calling.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "string",
+                "enum": [
+                  "pro_monthly",
+                  "pro_yearly",
+                  "studio_monthly",
+                  "studio_yearly",
+                  "producer_monthly",
+                  "producer_yearly",
+                  "scale_monthly",
+                  "scale_yearly"
+                ],
+                "description": "Ask the user - never choose for them. pro_monthly, pro_yearly, studio_monthly, studio_yearly, producer_monthly, producer_yearly, scale_monthly or scale_yearly."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "plan"
+            ]
+          }
+        },
+        {
+          "name": "manage_subscription",
+          "description": "cancel (stops renewal at period end), refund (refunds the latest payment and ends access now), resume or portal (a link to the billing portal). extend is not offered. cancel and refund return a confirmToken first: tell the user exactly what will happen, then call again with it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "cancel",
+                  "refund",
+                  "resume",
+                  "portal",
+                  "extend"
+                ]
+              },
+              "confirmToken": {
+                "description": "From the previous CONFIRMATION_REQUIRED answer's next.args.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "action"
+            ]
+          }
+        },
+        {
+          "name": "get_profile",
+          "description": "The signed-in account's name, email, avatar, creation date and plan status. Read-only. An account with no voice yet also gets a `firstStep` saying how to make one; offer it to the user, then speak.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_profile",
+          "description": "Change the account's display name and/or avatar (an https image URL, or null to remove it). Changing the sign-in email is not part of this tool.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "image": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_notification_prefs",
+          "description": "Switch Refer & Earn update emails (nudges and the monthly digest) on or off. Money notices about earnings are sent either way.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "referralUpdates": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "export_data",
+          "description": "Everything VoiceLabs holds for the account: profile, plan, voice profiles, captures (first 200), connected apps, API key metadata (never secrets), Slack links and preferences. Small exports come back inline; larger ones as a one-time download link.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "delete_account",
+          "description": "Permanently deletes the VoiceLabs account with every voice profile, capture and API key, and disconnects every app, this one included. Every Web Billing subscription is cancelled automatically as part of deletion; one bought from the App Store or Google Play is not, and the result says so. Returns a confirmToken first: tell the user exactly this, then call again with the token. Backups exist; contact support to restore by mistake.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "confirmToken": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "create_support_ticket",
+          "description": "Send a message to VoiceLabs support from the signed-in account. Replies go to the account's email. Give a one-line subject, the details in body, and up to five https attachment links (screenshots, logs). Pass an idempotencyKey (any unique string, one per message) so a retry after a failure is sent once; a key already used for a different message is refused. Limited to five tickets every 15 minutes.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 120
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "problem",
+                  "feature",
+                  "question",
+                  "other"
+                ]
+              },
+              "attachments": {
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "url": {
+                      "type": "string",
+                      "maxLength": 2000,
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "url"
+                  ]
+                }
+              },
+              "idempotencyKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255,
+                "pattern": "^[A-Za-z0-9._:-]+$"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "subject",
+              "body"
+            ]
+          }
+        },
+        {
+          "name": "list_support_tickets",
+          "description": "The support messages this account has sent (newest first, up to 50): id, type, subject, where it was sent from and when. Read-only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "report_content",
+          "description": "Report content on VoiceLabs to the Trust & Safety desk (abuse, impersonation, unlawful audio). Describe what you saw and give the link if there is one. The account's email is the contact unless contactEmail is set. Reviewed within 48 hours. Limited to five reports an hour.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              "contactEmail": {
+                "type": "string",
+                "maxLength": 320
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "description"
+            ]
+          }
+        },
+        {
+          "name": "list_connections",
+          "description": "Connected AI apps, Slack workspaces linked to this account and browser extensions, each with the id to pass to disconnect or reverify. Read-only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_connect_links",
+          "description": "One-time links (15 minutes, the user must be signed in) for connecting another service: slack (add the app to a workspace; needs a workspace admin), slack_account (link the user's Slack identity), chrome_extension, edge_extension. Omit provider for all that are available.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "slack",
+                  "slack_account",
+                  "chrome_extension",
+                  "edge_extension"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "disconnect",
+          "description": "Disconnect an AI app (provider ai_app, id = its client id), a Slack link (slack) or a browser extension (browser_extension, id chrome or edge). Disconnecting the app that is making this call ends this connection. Returns a confirmToken first; tell the user what will be disconnected, then call again with it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "ai_app",
+                  "slack",
+                  "browser_extension"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "confirmToken": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "provider",
+              "id"
+            ]
+          }
+        },
+        {
+          "name": "reverify",
+          "description": "Re-check that a connection still works: an AI app's grant, a Slack workspace's installation, or an extension's key. Returns connected or needs_reconnect.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "ai_app",
+                  "slack",
+                  "browser_extension"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "provider",
+              "id"
+            ]
+          }
+        },
+        {
+          "name": "list_api_keys",
+          "description": "The account's API keys: name, first characters, scopes, enabled, last use and monthly ceiling. Never the secret. Read-only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "create_api_key",
+          "description": "Create an API key for the REST API, the SDK and this MCP endpoint (x-api-key header). Ask the user what to call it and which permission tiers it needs; it can never hold more than the permissions of the connection creating it. The secret is returned once.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "tiers": {
+                "description": "Ask the user. Omit to give the key every tier this connection holds.",
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "write",
+                    "destructive",
+                    "billing",
+                    "account",
+                    "connections",
+                    "support",
+                    "keys"
+                  ]
+                }
+              },
+              "ceilingMinutes": {
+                "description": "Monthly generated-audio ceiling for this key, in minutes. Omit for none.",
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "rotate_api_key",
+          "description": "Replace a key with a new one holding the same name, scopes and ceiling; the old key stops working at once. Returns a confirmToken first; tell the user the old key will stop working, then call again with it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "keyId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "confirmToken": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "keyId"
+            ]
+          }
+        },
+        {
+          "name": "revoke_api_key",
+          "description": "Delete an API key; it stops authenticating on its next request. Returns a confirmToken first; tell the user which key, then call again with it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "keyId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "confirmToken": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "keyId"
+            ]
+          }
+        },
+        {
+          "name": "list_granted_scopes",
+          "description": "The permission tiers and scopes this connection holds, and the tiers it does not. Read-only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "request_scopes",
+          "description": "Get a one-time link where the user reconnects this app with more permission tiers pre-selected. After they approve, the app reconnects and the new tools appear. Ask the user which tiers first.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tiers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "write",
+                    "destructive",
+                    "billing",
+                    "account",
+                    "connections",
+                    "support",
+                    "keys"
+                  ]
+                },
+                "description": "Ask the user which permission tiers to add - never choose for them."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "tiers"
+            ]
+          }
+        },
+        {
+          "name": "delete_voice_profile",
+          "description": "Permanently delete one voice profile (cloned or preset) and its samples. profileId comes from list_voice_profiles. Returns a confirmToken first: tell the user which voice will be deleted, then call again with the token. Deleting a cloned voice also frees its cloned-voice slot on a plan that limits them.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "profileId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "description": "The voice profile id from list_voice_profiles."
+              },
+              "confirmToken": {
+                "description": "From the previous answer's next.args.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "profileId"
+            ]
+          }
+        },
+        {
+          "name": "delete_capture",
+          "description": "Permanently delete one capture (a dictation, recording or upload) and its transcript. captureId comes from list_captures. Returns a confirmToken first: tell the user which capture will be deleted, then call again with the token.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "captureId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "description": "The capture id from list_captures."
+              },
+              "confirmToken": {
+                "description": "From the previous answer's next.args.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "captureId"
+            ]
+          }
+        },
+        {
+          "name": "get_referral_summary",
+          "description": "The account's Refer & Earn link with its click, sign-up and paying-customer counts and its upcoming and paid earnings. offered is false when the program is not available on this deployment. Read-only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_api_key_ceiling",
+          "description": "Set an API key's monthly generated-audio ceiling in minutes, or null to remove it. It bounds that one key; the account's own plan allowance is unchanged. Ask the user for the number.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "keyId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "ceilingMinutes": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Ask the user for the number of minutes per month, or null to remove the ceiling."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "keyId",
+              "ceilingMinutes"
+            ]
+          }
+        },
+        {
+          "name": "search_tools",
+          "description": "Find the VoiceLabs MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach.",
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates VoiceLabs MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

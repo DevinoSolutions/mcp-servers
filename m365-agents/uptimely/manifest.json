@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "d02a9dcf-c63d-5e11-b0fa-d98372bdee48",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://getuptimely.com",
+    "privacyUrl": "https://getuptimely.com/privacy",
+    "termsOfUseUrl": "https://getuptimely.com/terms"
+  },
+  "name": {
+    "short": "Uptimely"
+  },
+  "description": {
+    "short": "Manage uptime monitors, incidents and status pages, and read check results.",
+    "full": "Work with Uptimely from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Which of my monitors are down right now?\n- Create an uptime monitor for my website.\n- Open an incident and update my status page.\n- Show the latest check results for this monitor.\n\n**What it does:** Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Uptimely remote MCP server over HTTPS.\n- You sign in to your own Uptimely account with OAuth and approve the access Copilot gets.\n- Uptimely is built and run by Devino Solutions.\n\nYou need an account with Uptimely to use it (https://getuptimely.com).\n\nSupport: https://app.getuptimely.com/support\nPrivacy policy: https://getuptimely.com/privacy\nTerms of use: https://getuptimely.com/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#0D1520",
+  "agentConnectors": [
+    {
+      "id": "uptimely",
+      "displayName": "Uptimely",
+      "description": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.getuptimely.com/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "620cb9e1-1d6f-59f3-86b9-ccf2495b6c3d",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://trycaly.com",
+    "privacyUrl": "https://trycaly.com/privacy/",
+    "termsOfUseUrl": "https://trycaly.com/terms/"
+  },
+  "name": {
+    "short": "Caly"
+  },
+  "description": {
+    "short": "Find open times, book, reschedule and cancel meetings in your Caly calendar.",
+    "full": "Work with Caly from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Find open meeting times for next week.\n- Book a 30-minute meeting with a new contact.\n- Reschedule or cancel a booking.\n- Show my event types and schedules.\n\n**What it does:** Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Caly remote MCP server over HTTPS.\n- You sign in to your own Caly account with OAuth and approve the access Copilot gets.\n- Caly is built and run by Devino Solutions.\n\nYou need an account with Caly to use it (https://trycaly.com).\n\nSupport: https://trycaly.com/support/\nPrivacy policy: https://trycaly.com/privacy/\nTerms of use: https://trycaly.com/terms/\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#171717",
+  "agentConnectors": [
+    {
+      "id": "caly",
+      "displayName": "Caly",
+      "description": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://mcp.trycaly.com/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

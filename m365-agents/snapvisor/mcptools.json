@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "Search the Snapvisor tools this connection can reach - projects, builds, screenshot diffs, reviews, tests, comments, media and team settings - and return their TypeScript declarations with a read-only or write label. Use it first, before execute_typescript, to find the operation that answers the user's request and its exact input and output types. Pass a query such as \"build\" or \"review\" to narrow the result; omit it to list every tool this connection's scopes allow (all 166 for a personal access token). Reads the catalog only: it never reads or changes account data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+          }
+        }
+      }
+    },
+    {
+      "name": "execute_typescript",
+      "description": "Run a short TypeScript program, in an isolated sandbox, that calls the Snapvisor operations declared by search_tools and returns their combined result. Use it to carry out the user's request once search_tools has shown the operations to call, including several calls in one round trip. Depending on the operations the program calls, it can change or delete data (approve or reject a build, delete a comment), email teammates, and call GitHub or GitLab - confirm destructive steps with the user first. Every call is checked against the connection's own scopes and plan, exactly as when called directly.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

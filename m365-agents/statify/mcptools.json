@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "Find the Statify MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach."
+          }
+        }
+      }
+    },
+    {
+      "name": "execute_typescript",
+      "description": "Run a short TypeScript program that orchestrates Statify MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}
