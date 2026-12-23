@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "f4d11475-dec8-5673-84fa-77de458f162f",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://sendly.now",
+    "privacyUrl": "https://sendly.now/privacy",
+    "termsOfUseUrl": "https://sendly.now/terms"
+  },
+  "name": {
+    "short": "Sendly"
+  },
+  "description": {
+    "short": "Send transactional email, run campaigns and manage contacts in Sendly.",
+    "full": "Work with Sendly from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Send a transactional email to this contact.\n- Run an email campaign to my newsletter list.\n- Add these people to a list and segment.\n\n**What it does:** Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Sendly remote MCP server over HTTPS.\n- You sign in to your own Sendly account with OAuth and approve the access Copilot gets.\n- Sendly is built and run by Devino Solutions.\n\nYou need an account with Sendly to use it (https://sendly.now).\n\nSupport: https://app.sendly.now/support\nPrivacy policy: https://sendly.now/privacy\nTerms of use: https://sendly.now/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#C84828",
+  "agentConnectors": [
+    {
+      "id": "sendly",
+      "displayName": "Sendly",
+      "description": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.sendly.now/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

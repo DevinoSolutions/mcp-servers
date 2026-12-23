@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "Find the SuperBooks bookkeeping operations this connection can use (transactions, invoices, customers, reports, documents, inbox, tags, time tracking), as typed external_<id> TypeScript declarations for execute_typescript. Call it first for any question about the user's business finances. Optionally filter with { query }: a word or substring of the tool id and description ('invoice'), several tool ids separated by spaces, or a plain question in the user's words ('who owes me money'), which returns the few tools that answer it. When the matches are too many to declare at once it returns an index of ids and summaries; query the ids you need to get their declarations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A word or substring of the tool id and description, several tool ids separated by spaces, or a plain question in the user's words. Omit to list every tool this credential can reach."
+          }
+        }
+      }
+    },
+    {
+      "name": "execute_typescript",
+      "description": "Run a short program against the user's SuperBooks books with the tools search_tools declared: read transactions, invoices, customers, receipts and reports, total spending or revenue for a period, fix a transaction's category, or draft an invoice (never sent until the user says so). Execute a TypeScript program that orchestrates the available tools in a sandbox. Prefer this over calling tools one at a time when a task needs multiple tool calls, batching, aggregation, or arithmetic.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A TypeScript program that orchestrates the available external_* tools and returns a final value. Use Promise.all to batch calls; do arithmetic in JS. End with `return <value>`."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

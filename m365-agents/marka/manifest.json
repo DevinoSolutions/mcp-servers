@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "636c8e1e-f6f3-5c26-bb92-832cff151455",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://joinmarka.com/en",
+    "privacyUrl": "https://joinmarka.com/en/privacy",
+    "termsOfUseUrl": "https://joinmarka.com/en/terms"
+  },
+  "name": {
+    "short": "Marka"
+  },
+  "description": {
+    "short": "Search, draft and publish Marka listings and run orders and shipping.",
+    "full": "Work with Marka from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Search Marka listings for a product.\n- Draft a new listing and publish it.\n- Show my open orders and shipping status.\n- Which marketplaces are connected to my account?\n\n**What it does:** Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Marka remote MCP server over HTTPS.\n- You sign in to your own Marka account with OAuth and approve the access Copilot gets.\n- Marka is built and run by Devino Solutions.\n\nYou need an account with Marka to use it (https://joinmarka.com/en).\n\nSupport: https://joinmarka.com/en/support\nPrivacy policy: https://joinmarka.com/en/privacy\nTerms of use: https://joinmarka.com/en/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#E00712",
+  "agentConnectors": [
+    {
+      "id": "marka",
+      "displayName": "Marka",
+      "description": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://joinmarka.com/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

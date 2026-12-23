@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "0b3416d7-377c-5a48-b67b-19576c86542a",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://usepostify.com",
+    "privacyUrl": "https://usepostify.com/privacy",
+    "termsOfUseUrl": "https://usepostify.com/terms"
+  },
+  "name": {
+    "short": "Postify"
+  },
+  "description": {
+    "short": "Draft, schedule and publish social posts and read analytics from Postify.",
+    "full": "Work with Postify from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- What is scheduled next week and where are the gaps in my calendar?\n- Draft a LinkedIn post about our launch.\n- Schedule this post for Tuesday at 9 am.\n- How did my posts perform last month?\n\n**What it does:** Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Postify remote MCP server over HTTPS.\n- You sign in to your own Postify account with OAuth and approve the access Copilot gets.\n- Postify is built and run by Devino Solutions.\n\nYou need an account with Postify to use it (https://usepostify.com).\n\nSupport: https://app.usepostify.com/support\nPrivacy policy: https://usepostify.com/privacy\nTerms of use: https://usepostify.com/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#0470CB",
+  "agentConnectors": [
+    {
+      "id": "postify",
+      "displayName": "Postify",
+      "description": "Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.usepostify.com/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "580ed1f1-490a-51a4-a7b3-b9d54dea5ab4",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://aishorty.com",
+    "privacyUrl": "https://aishorty.com/privacy",
+    "termsOfUseUrl": "https://aishorty.com/terms"
+  },
+  "name": {
+    "short": "Shorty"
+  },
+  "description": {
+    "short": "Summarize and transcribe videos, audio, documents and web pages with Shorty.",
+    "full": "Work with Shorty from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Summarize this YouTube video.\n- Transcribe this podcast episode.\n- Add subtitles to this video.\n- Search my library of past summaries and transcripts.\n\n**What it does:** Summarize and transcribe videos, audio files, documents and web pages with Shorty.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Shorty remote MCP server over HTTPS.\n- You sign in to your own Shorty account with OAuth and approve the access Copilot gets.\n- Shorty is built and run by Devino Solutions.\n\nYou need an account with Shorty to use it (https://aishorty.com).\n\nSupport: https://aishorty.com/support\nPrivacy policy: https://aishorty.com/privacy\nTerms of use: https://aishorty.com/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#8744B3",
+  "agentConnectors": [
+    {
+      "id": "shorty",
+      "displayName": "Shorty",
+      "description": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://aishorty.com/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

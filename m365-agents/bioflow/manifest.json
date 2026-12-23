@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "cd486261-2455-5468-bc3b-259d1ed74444",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://getbioflow.com",
+    "privacyUrl": "https://app.getbioflow.com/privacy",
+    "termsOfUseUrl": "https://app.getbioflow.com/terms"
+  },
+  "name": {
+    "short": "BioFlow"
+  },
+  "description": {
+    "short": "Edit and publish your link-in-bio page and read its analytics and signups.",
+    "full": "Work with BioFlow from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Add a new link to my bio page and move it to the top.\n- Schedule my page to publish on Friday morning.\n- How many people clicked my links last week?\n- Show my latest signups.\n\n**What it does:** Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.\n\n**How it works**\n- Microsoft 365 Copilot connects to the BioFlow remote MCP server over HTTPS.\n- You sign in to your own BioFlow account with OAuth and approve the access Copilot gets.\n- BioFlow is built and run by Devino Solutions.\n\nYou need an account with BioFlow to use it (https://getbioflow.com).\n\nSupport: https://app.getbioflow.com/support\nPrivacy policy: https://app.getbioflow.com/privacy\nTerms of use: https://app.getbioflow.com/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#F0A400",
+  "agentConnectors": [
+    {
+      "id": "bioflow",
+      "displayName": "BioFlow",
+      "description": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.getbioflow.com/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "Find the GetItDone tools this credential can reach. With tool names as the query (e.g. \"list_tasks get_task_details\") it returns their TypeScript function stubs for use inside execute_typescript; without a query, a one-line index of every tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "One or more tool names separated by spaces (e.g. \"list_tasks get_task_details\") to get exactly their TypeScript declarations, or a word to match tool names and titles (falling back to descriptions); more than a few matches answer with their one-line index. Omit it for a one-line index of every tool this credential can reach (no signatures)."
+          }
+        }
+      }
+    },
+    {
+      "name": "execute_typescript",
+      "description": "Run a TypeScript program in a sandbox that can call the external_<toolName> functions declared by search_tools. Use this to orchestrate multiple tool calls (looping, branching, combining results) in one round trip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A TypeScript program body. Call `external_<toolName>(args)` (from search_tools) to reach a tool; the value you `return` becomes the result."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

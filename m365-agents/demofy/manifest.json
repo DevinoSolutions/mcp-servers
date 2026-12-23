@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "ee4ac380-c670-5e7f-9954-dfbe9bfecbbc",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://demofy.io",
+    "privacyUrl": "https://demofy.io/privacy",
+    "termsOfUseUrl": "https://demofy.io/terms"
+  },
+  "name": {
+    "short": "Demofy"
+  },
+  "description": {
+    "short": "Turn a URL and one line of intent into a narrated product demo video.",
+    "full": "Work with Demofy from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Turn this product URL into a narrated demo video.\n- List my Demofy demos and projects.\n- Show the voices I can use for narration.\n\n**What it does:** Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Demofy remote MCP server over HTTPS.\n- You sign in to your own Demofy account with OAuth and approve the access Copilot gets.\n- Demofy is built and run by Devino Solutions.\n\nYou need an account with Demofy to use it (https://demofy.io).\n\nSupport: https://demofy.io/support\nPrivacy policy: https://demofy.io/privacy\nTerms of use: https://demofy.io/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#23C18B",
+  "agentConnectors": [
+    {
+      "id": "demofy",
+      "displayName": "Demofy",
+      "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.demofy.io/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

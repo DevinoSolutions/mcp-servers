@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "1d72fa57-ae67-5fd2-942d-cc5b731612ec",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://safemeet.now",
+    "privacyUrl": "https://safemeet.now/privacy",
+    "termsOfUseUrl": "https://safemeet.now/terms"
+  },
+  "name": {
+    "short": "SafeMeet"
+  },
+  "description": {
+    "short": "Find an anonymous one-to-one text chat, read and reply, report or block.",
+    "full": "Work with SafeMeet from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Find me a chat.\n- Show the new messages in my chat and reply.\n- Leave this chat and block the other person.\n\n**What it does:** Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.\n\n**How it works**\n- Microsoft 365 Copilot connects to the SafeMeet remote MCP server over HTTPS.\n- You sign in to your own SafeMeet account with OAuth and approve the access Copilot gets.\n- SafeMeet is built and run by Devino Solutions.\n\nYou need an account with SafeMeet to use it (https://safemeet.now).\n\nSupport: https://app.safemeet.now/support\nPrivacy policy: https://safemeet.now/privacy\nTerms of use: https://safemeet.now/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#150C12",
+  "agentConnectors": [
+    {
+      "id": "safemeet",
+      "displayName": "SafeMeet",
+      "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.safemeet.now/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

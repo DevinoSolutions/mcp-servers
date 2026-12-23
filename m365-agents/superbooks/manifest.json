@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "c0132284-3c19-55e5-8975-d22e00bff3e5",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://superbooks.io",
+    "privacyUrl": "https://superbooks.io/privacy/",
+    "termsOfUseUrl": "https://superbooks.io/terms/"
+  },
+  "name": {
+    "short": "SuperBooks"
+  },
+  "description": {
+    "short": "Check transactions, invoices, customers and financial reports in SuperBooks.",
+    "full": "Work with SuperBooks from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- How much did I spend on software last month?\n- Who owes me money?\n- Draft an invoice for a customer.\n- What is my runway?\n\n**What it does:** Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.\n\n**How it works**\n- Microsoft 365 Copilot connects to the SuperBooks remote MCP server over HTTPS.\n- You sign in to your own SuperBooks account with OAuth and approve the access Copilot gets.\n- SuperBooks is built and run by Devino Solutions.\n\nYou need an account with SuperBooks to use it (https://superbooks.io).\n\nSupport: https://app.superbooks.io/en/support\nPrivacy policy: https://superbooks.io/privacy/\nTerms of use: https://superbooks.io/terms/\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#355D44",
+  "agentConnectors": [
+    {
+      "id": "superbooks",
+      "displayName": "SuperBooks",
+      "description": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.superbooks.io/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

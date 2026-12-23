@@ -1,0 +1,957 @@
+{
+  "tools": [
+    {
+      "name": "list_voice_profiles",
+      "description": "List the user's VoiceLabs voice profiles  -  both cloned voices and presets  -  with language, engine, and usage counts. Read-only. A brand-new account has none yet: an empty list comes back with an `emptyState` explaining how to create a first voice, which is what to relay instead of reporting that the tool failed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_captures",
+      "description": "List the user's recent VoiceLabs captures (dictations, recordings, uploads) with their transcripts, most-recent first. Paginated via limit (1-200) and offset. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "default": 50,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_generation",
+      "description": "Look up a VoiceLabs generation by id to poll its status. Returns status (generating | completed | failed) and, once completed, the audio URL; a failed one carries a short human-readable error and a failureKind. While VoiceLabs is restarting its voice engine (a deploy takes about 40 seconds) it answers generating with retryAfterSeconds: wait that long and poll again, the generation is not lost. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "generationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The id returned by the speak tool."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "generationId"
+        ]
+      }
+    },
+    {
+      "name": "ensure_voice_profile",
+      "description": "Make sure a voice profile with the given name exists on the user's VoiceLabs account, creating it from one of VoiceLabs' built-in (preset) voices if it does not. Idempotent: calling it again with the same name returns the same profile with `created: false` and creates nothing. Use this when list_voice_profiles comes back empty, or when speak reports NOT_FOUND for a voice, then pass the returned id to speak. For the most natural voices, pass engine \"studio\" with one of the Studio voice ids: speak with that profile is Studio quality. It cannot clone a real person's voice  -  that is clone_voice_profile, which needs the voice:clone scope and a recording.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The profile name to ensure exists. Matched EXACTLY against the account's existing profiles  -  the same uniqueness key the engine enforces  -  so a differently-cased name is a different profile."
+          },
+          "engine": {
+            "description": "Which built-in voice catalogue to draw from. Defaults to \"kokoro\", VoiceLabs' fast general-purpose preset engine.",
+            "type": "string",
+            "enum": [
+              "kokoro",
+              "qwen_custom_voice",
+              "studio"
+            ]
+          },
+          "builtinVoiceId": {
+            "description": "The built-in voice to use. Defaults to \"af_heart\", the engine's own default Kokoro voice. The ids VoiceLabs publishes (case-sensitive)  -  kokoro: af_alloy, af_aoede, af_bella, af_heart, af_jessica, af_kore, af_nicole, af_nova, af_river, af_sarah, af_sky, am_adam, am_echo, am_eric, am_fenrir, am_liam, am_michael, am_onyx, am_puck, am_santa, bf_alice, bf_emma, bf_isabella, bf_lily, bm_daniel, bm_fable, bm_george, bm_lewis, ef_dora, em_alex, em_santa, ff_siwis, hf_alpha, hf_beta, hm_omega, hm_psi, if_sara, im_nicola, jf_alpha, jf_gongitsune, jf_nezumi, jf_tebukuro, jm_kumo, pf_dora, pm_alex, pm_santa, zf_xiaobei, zf_xiaoni, zf_xiaoxiao, zf_xiaoyi. qwen_custom_voice: Vivian, Serena, Uncle_Fu, Dylan, Eric, Ryan, Aiden, Ono_Anna, Sohee. studio: studio_ava (Ava, warm and clear, made for narration), studio_noah (Noah, calm, informative explainer voice), studio_mia (Mia, bright and upbeat, great for ads), studio_leo (Leo, friendly and conversational), studio_iris (Iris, firm and confident presenter), studio_owen (Owen, smooth, late-night radio warmth), studio_nora (Nora, soft and gentle, for meditation and stories), studio_eli (Eli, upbeat and energetic). Any other id is refused with INVALID_REQUEST.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "language": {
+            "description": "ISO language code for the profile. Defaults to \"en\".",
+            "type": "string",
+            "enum": [
+              "zh",
+              "en",
+              "ja",
+              "ko",
+              "de",
+              "fr",
+              "ru",
+              "pt",
+              "es",
+              "it",
+              "he",
+              "ar",
+              "da",
+              "el",
+              "fi",
+              "hi",
+              "ms",
+              "nl",
+              "no",
+              "pl",
+              "sv",
+              "sw",
+              "tr"
+            ]
+          },
+          "description": {
+            "description": "Optional human note stored on the profile. Ignored when the profile already exists.",
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "speak",
+      "description": "Text to speech: turn any text into spoken audio the user can play or download, such as a voiceover for a video, a narration, a podcast intro or an article read aloud. Generate speech from text in one of the user's VoiceLabs voice profiles. Returns a generationId with status \"generating\"; poll get_generation with that id to retrieve the audio URL once it completes. Pass profileId or profileName to choose the voice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000,
+            "description": "The text to speak."
+          },
+          "profileId": {
+            "description": "Voice profile id (takes precedence).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "profileName": {
+            "description": "Voice profile name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "language": {
+            "description": "ISO language code (defaults to the profile/engine default).",
+            "type": "string",
+            "enum": [
+              "zh",
+              "en",
+              "ja",
+              "ko",
+              "de",
+              "fr",
+              "ru",
+              "pt",
+              "es",
+              "it",
+              "he",
+              "ar",
+              "da",
+              "el",
+              "fi",
+              "hi",
+              "ms",
+              "nl",
+              "no",
+              "pl",
+              "sv",
+              "sw",
+              "tr"
+            ]
+          },
+          "temperature": {
+            "description": "Sampling temperature for this take, 0.3 to 1: lower is steadier, higher is livelier. Omit it to use the voice's own default. Only voices on the chatterbox and chatterbox_turbo engines accept one; any other voice refuses the call rather than ignoring the value.",
+            "type": "number",
+            "minimum": 0.3,
+            "maximum": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "cancel_generation",
+      "description": "Stop one of your takes that is still queued or being generated, so it no longer waits or uses your allowance; generationId is the id speak returned. A take that already finished is answered with cancelled: false and its status. Returns a confirmToken first: tell the user which take will be stopped, then call again with the token.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "generationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The id returned by the speak tool."
+          },
+          "confirmToken": {
+            "description": "From the previous answer's next.args.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "generationId"
+        ]
+      }
+    },
+    {
+      "name": "transcribe",
+      "description": "Transcribe an audio file to text using VoiceLabs' Whisper. Give the audio exactly one way: audioFile, a file the user attached in this conversation (use it whenever they uploaded the recording here); audioUrl, a public https:// URL serving the file itself (wav, mp3, m4a, aac, ogg, flac, aiff or webm; up to 90 MiB), or audioBase64, the file's real bytes (<=10 MiB of base64 text). A payload that is not real audio  -  under 1 KiB, a bare header, or made-up placeholder bytes  -  is refused without being transcribed. If the user has an audio file you cannot read the bytes of, ask them for a public link, or to upload it on the Captures page of the VoiceLabs studio (https://app.voicelabs.now/studio). Returns the transcript and the created capture id. At most 2 transcriptions run at once per account: a third is refused as RATE_LIMITED with retryAfterSeconds (a refused call still counts toward the request ceiling), so keep at most 2 in flight and retry when one of your own finishes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "audioBase64": {
+            "description": "The audio file's real bytes as base64 (<=10 MiB of base64 text; at least 1 KiB of audio). Only use this when you actually hold the file's bytes  -  a made-up or placeholder payload is refused. Give exactly one of audioBase64 or audioUrl.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10485760
+          },
+          "audioUrl": {
+            "description": "A public https:// URL that serves the audio file itself (wav, mp3, m4a, aac, ogg, flac, aiff or webm; no redirects, up to 90 MiB). Give exactly one of audioBase64 or audioUrl.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "audioFile": {
+            "description": "An audio file the user attached in this conversation, passed by the client as a file object (download_url + file_id). Use this whenever the user uploaded the recording here. Give exactly one of audioFile, audioUrl or audioBase64.",
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "file_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "mime_type": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "file_name": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ],
+            "additionalProperties": false
+          },
+          "language": {
+            "description": "ISO language code (auto-detected when omitted).",
+            "type": "string",
+            "enum": [
+              "zh",
+              "en",
+              "ja",
+              "ko",
+              "de",
+              "fr",
+              "ru",
+              "pt",
+              "es",
+              "it",
+              "he",
+              "ar",
+              "da",
+              "el",
+              "fi",
+              "hi",
+              "ms",
+              "nl",
+              "no",
+              "pl",
+              "sv",
+              "sw",
+              "tr"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "clone_voice_profile",
+      "description": "Create a cloned voice on the user's VoiceLabs account from a recording the caller provides: a name, the language, the exact text spoken in the recording, and the audio either inline as base64 (audioBase64) or as an https:// URL (audioUrl). The recording must be 2-30 seconds of clear speech. Returns the new profile's id, name, voice type and engine; pass the id to speak. When advice is not null the voice is saved but its recording held little speech: tell the user the advice as it is. Not idempotent: a second call with the same name is refused, so check list_voice_profiles first. Only clone a voice whose owner has agreed to it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The name for the new cloned voice. Must not already exist on the account  -  call list_voice_profiles first if unsure; a duplicate is refused with INVALID_REQUEST."
+          },
+          "language": {
+            "description": "ISO language code of the recording and the voice. Defaults to \"en\".",
+            "type": "string",
+            "enum": [
+              "zh",
+              "en",
+              "ja",
+              "ko",
+              "de",
+              "fr",
+              "ru",
+              "pt",
+              "es",
+              "it",
+              "he",
+              "ar",
+              "da",
+              "el",
+              "fi",
+              "hi",
+              "ms",
+              "nl",
+              "no",
+              "pl",
+              "sv",
+              "sw",
+              "tr"
+            ]
+          },
+          "referenceText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "The exact words spoken in the recording (up to 1000 characters). The engine aligns the clone against this transcript, so it must match what is said."
+          },
+          "audioBase64": {
+            "description": "The recording inline as base64 (WAV, or any of mp3/m4a/ogg/flac/aac/webm/opus; up to 10 MiB decoded). 2-30 seconds of clear speech. Give exactly one of audioBase64 or audioUrl.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 13981016
+          },
+          "audioUrl": {
+            "description": "An https:// URL the recording can be downloaded from (public host, no redirects, up to 10 MiB). Give exactly one of audioBase64 or audioUrl.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "referenceText"
+        ]
+      }
+    },
+    {
+      "name": "billing_status",
+      "description": "The account's plan, trial or renewal state and this month's generated-audio usage against its allowance. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_plans",
+      "description": "The plans VoiceLabs offers with list prices in USD cents (checkout shows the local price) and what each includes. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "upgrade_plan",
+      "description": "Start or change the VoiceLabs Pro subscription. Returns a one-time link (valid 15 minutes) where the user confirms and pays; the agent never handles card details. For an account that already subscribes, the link opens the billing portal, where plans are switched. Ask the user which plan (pro_monthly, pro_yearly, studio_monthly, studio_yearly, producer_monthly, producer_yearly, scale_monthly or scale_yearly) before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string",
+            "enum": [
+              "pro_monthly",
+              "pro_yearly",
+              "studio_monthly",
+              "studio_yearly",
+              "producer_monthly",
+              "producer_yearly",
+              "scale_monthly",
+              "scale_yearly"
+            ],
+            "description": "Ask the user - never choose for them. pro_monthly, pro_yearly, studio_monthly, studio_yearly, producer_monthly, producer_yearly, scale_monthly or scale_yearly."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "plan"
+        ]
+      }
+    },
+    {
+      "name": "manage_subscription",
+      "description": "cancel (stops renewal at period end), refund (refunds the latest payment and ends access now), resume or portal (a link to the billing portal). extend is not offered. cancel and refund return a confirmToken first: tell the user exactly what will happen, then call again with it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "cancel",
+              "refund",
+              "resume",
+              "portal",
+              "extend"
+            ]
+          },
+          "confirmToken": {
+            "description": "From the previous CONFIRMATION_REQUIRED answer's next.args.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "get_profile",
+      "description": "The signed-in account's name, email, avatar, creation date and plan status. Read-only. An account with no voice yet also gets a `firstStep` saying how to make one; offer it to the user, then speak.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_profile",
+      "description": "Change the account's display name and/or avatar (an https image URL, or null to remove it). Changing the sign-in email is not part of this tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_notification_prefs",
+      "description": "Switch Refer & Earn update emails (nudges and the monthly digest) on or off. Money notices about earnings are sent either way.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "referralUpdates": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "export_data",
+      "description": "Everything VoiceLabs holds for the account: profile, plan, voice profiles, captures (first 200), connected apps, API key metadata (never secrets), Slack links and preferences. Small exports come back inline; larger ones as a one-time download link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_account",
+      "description": "Permanently deletes the VoiceLabs account with every voice profile, capture and API key, and disconnects every app, this one included. Every Web Billing subscription is cancelled automatically as part of deletion; one bought from the App Store or Google Play is not, and the result says so. Returns a confirmToken first: tell the user exactly this, then call again with the token. Backups exist; contact support to restore by mistake.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_support_ticket",
+      "description": "Send a message to VoiceLabs support from the signed-in account. Replies go to the account's email. Give a one-line subject, the details in body, and up to five https attachment links (screenshots, logs). Pass an idempotencyKey (any unique string, one per message) so a retry after a failure is sent once; a key already used for a different message is refused. Limited to five tickets every 15 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "problem",
+              "feature",
+              "question",
+              "other"
+            ]
+          },
+          "attachments": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "name",
+                "url"
+              ]
+            }
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[A-Za-z0-9._:-]+$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "subject",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "list_support_tickets",
+      "description": "The support messages this account has sent (newest first, up to 50): id, type, subject, where it was sent from and when. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "report_content",
+      "description": "Report content on VoiceLabs to the Trust & Safety desk (abuse, impersonation, unlawful audio). Describe what you saw and give the link if there is one. The account's email is the contact unless contactEmail is set. Reviewed within 48 hours. Limited to five reports an hour.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "contactEmail": {
+            "type": "string",
+            "maxLength": 320
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "description"
+        ]
+      }
+    },
+    {
+      "name": "list_connections",
+      "description": "Connected AI apps, Slack workspaces linked to this account and browser extensions, each with the id to pass to disconnect or reverify. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_connect_links",
+      "description": "One-time links (15 minutes, the user must be signed in) for connecting another service: slack (add the app to a workspace; needs a workspace admin), slack_account (link the user's Slack identity), chrome_extension, edge_extension. Omit provider for all that are available.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "slack",
+              "slack_account",
+              "chrome_extension",
+              "edge_extension"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "disconnect",
+      "description": "Disconnect an AI app (provider ai_app, id = its client id), a Slack link (slack) or a browser extension (browser_extension, id chrome or edge). Disconnecting the app that is making this call ends this connection. Returns a confirmToken first; tell the user what will be disconnected, then call again with it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "ai_app",
+              "slack",
+              "browser_extension"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "provider",
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "reverify",
+      "description": "Re-check that a connection still works: an AI app's grant, a Slack workspace's installation, or an extension's key. Returns connected or needs_reconnect.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "ai_app",
+              "slack",
+              "browser_extension"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "provider",
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "list_api_keys",
+      "description": "The account's API keys: name, first characters, scopes, enabled, last use and monthly ceiling. Never the secret. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_api_key",
+      "description": "Create an API key for the REST API, the SDK and this MCP endpoint (x-api-key header). Ask the user what to call it and which permission tiers it needs; it can never hold more than the permissions of the connection creating it. The secret is returned once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "tiers": {
+            "description": "Ask the user. Omit to give the key every tier this connection holds.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write",
+                "destructive",
+                "billing",
+                "account",
+                "connections",
+                "support",
+                "keys"
+              ]
+            }
+          },
+          "ceilingMinutes": {
+            "description": "Monthly generated-audio ceiling for this key, in minutes. Omit for none.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rotate_api_key",
+      "description": "Replace a key with a new one holding the same name, scopes and ceiling; the old key stops working at once. Returns a confirmToken first; tell the user the old key will stop working, then call again with it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "keyId"
+        ]
+      }
+    },
+    {
+      "name": "revoke_api_key",
+      "description": "Delete an API key; it stops authenticating on its next request. Returns a confirmToken first; tell the user which key, then call again with it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "keyId"
+        ]
+      }
+    },
+    {
+      "name": "list_granted_scopes",
+      "description": "The permission tiers and scopes this connection holds, and the tiers it does not. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "request_scopes",
+      "description": "Get a one-time link where the user reconnects this app with more permission tiers pre-selected. After they approve, the app reconnects and the new tools appear. Ask the user which tiers first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tiers": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write",
+                "destructive",
+                "billing",
+                "account",
+                "connections",
+                "support",
+                "keys"
+              ]
+            },
+            "description": "Ask the user which permission tiers to add - never choose for them."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "tiers"
+        ]
+      }
+    },
+    {
+      "name": "delete_voice_profile",
+      "description": "Permanently delete one voice profile (cloned or preset) and its samples. profileId comes from list_voice_profiles. Returns a confirmToken first: tell the user which voice will be deleted, then call again with the token. Deleting a cloned voice also frees its cloned-voice slot on a plan that limits them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profileId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The voice profile id from list_voice_profiles."
+          },
+          "confirmToken": {
+            "description": "From the previous answer's next.args.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "profileId"
+        ]
+      }
+    },
+    {
+      "name": "delete_capture",
+      "description": "Permanently delete one capture (a dictation, recording or upload) and its transcript. captureId comes from list_captures. Returns a confirmToken first: tell the user which capture will be deleted, then call again with the token.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "captureId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The capture id from list_captures."
+          },
+          "confirmToken": {
+            "description": "From the previous answer's next.args.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "captureId"
+        ]
+      }
+    },
+    {
+      "name": "get_referral_summary",
+      "description": "The account's Refer & Earn link with its click, sign-up and paying-customer counts and its upcoming and paid earnings. offered is false when the program is not available on this deployment. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_api_key_ceiling",
+      "description": "Set an API key's monthly generated-audio ceiling in minutes, or null to remove it. It bounds that one key; the account's own plan allowance is unchanged. Ask the user for the number.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "ceilingMinutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Ask the user for the number of minutes per month, or null to remove the ceiling."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "keyId",
+          "ceilingMinutes"
+        ]
+      }
+    },
+    {
+      "name": "search_tools",
+      "description": "Find the VoiceLabs MCP tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Case-insensitive substring matched against each tool's name, title and description. Omit to return every tool this connection can reach.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "execute_typescript",
+      "description": "Run a short TypeScript program that orchestrates VoiceLabs MCP tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

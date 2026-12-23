@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "a028005b-ac20-5ec4-9522-c38edc9f7fa9",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://snapvisor.io",
+    "privacyUrl": "https://snapvisor.io/privacy",
+    "termsOfUseUrl": "https://snapvisor.io/terms"
+  },
+  "name": {
+    "short": "SnapVisor"
+  },
+  "description": {
+    "short": "Review visual regression builds and approve or reject screenshot changes.",
+    "full": "Work with SnapVisor from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Which builds are waiting for my review?\n- Show the screenshot changes in this build.\n- Approve or reject these changes.\n\n**What it does:** Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.\n\n**How it works**\n- Microsoft 365 Copilot connects to the SnapVisor remote MCP server over HTTPS.\n- You sign in to your own SnapVisor account with OAuth and approve the access Copilot gets.\n- SnapVisor is built and run by Devino Solutions.\n\nYou need an account with SnapVisor to use it (https://snapvisor.io).\n\nSupport: https://snapvisor.io/support\nPrivacy policy: https://snapvisor.io/privacy\nTerms of use: https://snapvisor.io/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#1E2134",
+  "agentConnectors": [
+    {
+      "id": "snapvisor",
+      "displayName": "SnapVisor",
+      "description": "Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://mcp.snapvisor.io/",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

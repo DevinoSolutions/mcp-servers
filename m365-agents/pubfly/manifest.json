@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "d599db43-86e3-539d-a729-b02f10537d49",
+  "developer": {
+    "name": "Devino Solutions",
+    "websiteUrl": "https://pubfly.io",
+    "privacyUrl": "https://pubfly.io/privacy",
+    "termsOfUseUrl": "https://pubfly.io/terms"
+  },
+  "name": {
+    "short": "Pubfly"
+  },
+  "description": {
+    "short": "Check Google Play, App Store and Microsoft Store release status and listings.",
+    "full": "Work with Pubfly from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- What is the release status of my apps in each store?\n- Show my store listings and screenshots.\n- Give me the TestFlight overview for my iOS app.\n- Is App Review waiting on me for anything?\n\n**What it does:** Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Pubfly remote MCP server over HTTPS.\n- You sign in to your own Pubfly account with OAuth and approve the access Copilot gets.\n- Pubfly is built and run by Devino Solutions.\n\nYou need an account with Pubfly to use it (https://pubfly.io).\n\nSupport: https://app.pubfly.io/support\nPrivacy policy: https://pubfly.io/privacy\nTerms of use: https://pubfly.io/terms\n"
+  },
+  "icons": {
+    "outline": "Outline.png",
+    "color": "Color.png"
+  },
+  "accentColor": "#0888F8",
+  "agentConnectors": [
+    {
+      "id": "pubfly",
+      "displayName": "Pubfly",
+      "description": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://app.pubfly.io/api/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "DCRBasedAuthorization"
+          }
+        }
+      }
+    }
+  ]
+}

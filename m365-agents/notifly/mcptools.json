@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "Discover the tools reachable with your current authorization, as TypeScript function declarations (external_<name>) for use inside execute_typescript. Call with no arguments to list everything reachable, or a query to narrow it: a word of a tool name or description (\"subscriber\"), or a plain question in the user's words (\"send a push notification to my users\"), which returns the few tools that answer it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A word of a tool name or description (case-insensitive substring), or a plain question in the user's words"
+          }
+        }
+      }
+    },
+    {
+      "name": "execute_typescript",
+      "description": "Run a single TypeScript program in a sandboxed interpreter. The program may call any external_<name> function declared by search_tools, batching multiple tool calls into one program instead of one MCP round trip per call. Call search_tools first to see what is declared.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "TypeScript source. May call external_<name>(...) functions declared by search_tools."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

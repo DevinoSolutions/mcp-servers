@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "List the tools reachable from execute_typescript, as TypeScript declarations. Call this first (optionally with a query) before writing a program.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional case-insensitive substring matched against a tool's id and description. Omit to list every tool."
+          }
+        }
+      }
+    },
+    {
+      "name": "execute_typescript",
+      "description": "Run a TypeScript program in a sandbox (30s timeout). Call tools found via search_tools as `await external_<tool_id>(input)`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A TypeScript program. Call tools as `await external_<tool_id>(input)`; `return` the value you want back."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}
