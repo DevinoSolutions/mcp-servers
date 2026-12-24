@@ -11,10 +11,11 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "videofy",
     "marketing-video",
+    "video-generator",
     "video-generation",
     "ugc",
+    "videofy",
     "mcp"
   ]
 }

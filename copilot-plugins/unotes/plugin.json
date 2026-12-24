@@ -11,10 +11,13 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "unotes",
-    "study",
+    "course-materials",
+    "past-exams",
+    "study-notes",
+    "flashcards",
+    "quizzes",
     "university",
-    "notes",
+    "unotes",
     "mcp"
   ]
 }

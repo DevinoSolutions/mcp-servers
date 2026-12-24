@@ -11,8 +11,11 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "safemeet",
     "anonymous-chat",
+    "text-chat",
+    "one-to-one-chat",
+    "report-and-block",
+    "safemeet",
     "mcp"
   ]
 }

@@ -1,6 +1,6 @@
 # SuperBooks
 
-Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.
+Bookkeeping and invoicing: work with your SuperBooks transactions and categories, invoices, customers, receipts, time tracking and financial reports.
 
 ## What you can ask Copilot
 

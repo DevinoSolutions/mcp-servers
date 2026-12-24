@@ -13,8 +13,8 @@
     "short": "Shorty"
   },
   "description": {
-    "short": "Summarize and transcribe videos, audio, documents and web pages with Shorty.",
-    "full": "Work with Shorty from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Summarize this YouTube video.\n- Transcribe this podcast episode.\n- Add subtitles to this video.\n- Search my library of past summaries and transcripts.\n\n**What it does:** Summarize and transcribe videos, audio files, documents and web pages with Shorty.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Shorty remote MCP server over HTTPS.\n- You sign in to your own Shorty account with OAuth and approve the access Copilot gets.\n- Shorty is built and run by Devino Solutions.\n\nYou need an account with Shorty to use it (https://aishorty.com).\n\nSupport: https://aishorty.com/support\nPrivacy policy: https://aishorty.com/privacy\nTerms of use: https://aishorty.com/terms\n"
+    "short": "Video summaries: summarize and transcribe videos, audio, documents, web pages.",
+    "full": "Video summaries: use Shorty in Microsoft 365 Copilot to summarize and transcribe videos, audio, documents and web pages.\n\n**Ask Copilot to:**\n- Summarize this YouTube video.\n- Transcribe this podcast episode.\n- Add subtitles to this video.\n- Search my library of past summaries and transcripts.\n\n**What it does:** Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Shorty remote MCP server over HTTPS.\n- You sign in to your own Shorty account with OAuth and approve the access Copilot gets.\n- Shorty is built and run by Devino Solutions.\n\nYou need an account with Shorty to use it (https://aishorty.com).\n\nSupport: https://aishorty.com/support\nPrivacy policy: https://aishorty.com/privacy\nTerms of use: https://aishorty.com/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "shorty",
       "displayName": "Shorty",
-      "description": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+      "description": "Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://aishorty.com/api/mcp",

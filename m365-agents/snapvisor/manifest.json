@@ -13,8 +13,8 @@
     "short": "SnapVisor"
   },
   "description": {
-    "short": "Review visual regression builds and approve or reject screenshot changes.",
-    "full": "Work with SnapVisor from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Which builds are waiting for my review?\n- Show the screenshot changes in this build.\n- Approve or reject these changes.\n\n**What it does:** Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.\n\n**How it works**\n- Microsoft 365 Copilot connects to the SnapVisor remote MCP server over HTTPS.\n- You sign in to your own SnapVisor account with OAuth and approve the access Copilot gets.\n- SnapVisor is built and run by Devino Solutions.\n\nYou need an account with SnapVisor to use it (https://snapvisor.io).\n\nSupport: https://snapvisor.io/support\nPrivacy policy: https://snapvisor.io/privacy\nTerms of use: https://snapvisor.io/terms\n"
+    "short": "Visual regression testing: review builds, approve or reject screenshot changes.",
+    "full": "Visual regression testing: use SnapVisor in Microsoft 365 Copilot to review builds and approve or reject screenshot changes.\n\n**Ask Copilot to:**\n- Which builds are waiting for my review?\n- Show the screenshot changes in this build.\n- Approve or reject these changes.\n\n**What it does:** Visual regression testing: review builds, approve or reject screenshot changes, and manage SnapVisor projects.\n\n**How it works**\n- Microsoft 365 Copilot connects to the SnapVisor remote MCP server over HTTPS.\n- You sign in to your own SnapVisor account with OAuth and approve the access Copilot gets.\n- SnapVisor is built and run by Devino Solutions.\n\nYou need an account with SnapVisor to use it (https://snapvisor.io).\n\nSupport: https://snapvisor.io/support\nPrivacy policy: https://snapvisor.io/privacy\nTerms of use: https://snapvisor.io/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "snapvisor",
       "displayName": "SnapVisor",
-      "description": "Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+      "description": "Visual regression testing: review builds, approve or reject screenshot changes, and manage SnapVisor projects.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://mcp.snapvisor.io/",

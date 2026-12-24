@@ -1,6 +1,7 @@
 {
   "name": "snapvisor",
-  "description": "Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+  "displayName": "SnapVisor",
+  "description": "Visual regression testing: review builds, approve or reject screenshot changes, and manage SnapVisor projects.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,11 +11,18 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
+    "visual-regression",
+    "visual-testing",
+    "screenshot-diffs",
+    "ui-testing",
     "snapvisor",
+    "mcp"
+  ],
+  "category": "devops",
+  "tags": [
     "testing",
     "visual-regression",
-    "ci",
-    "mcp"
+    "ci"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills"

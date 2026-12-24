@@ -1,6 +1,6 @@
 # Shorty
 
-Summarize and transcribe videos, audio files, documents and web pages with Shorty.
+Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.
 
 ## What you can ask Copilot
 

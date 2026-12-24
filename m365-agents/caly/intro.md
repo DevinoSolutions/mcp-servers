@@ -1,6 +1,6 @@
 # Caly
 
-Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.
+Meeting scheduling: find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.
 
 ## What you can ask Copilot
 

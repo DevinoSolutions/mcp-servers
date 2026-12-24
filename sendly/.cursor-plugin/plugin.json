@@ -1,6 +1,7 @@
 {
   "name": "sendly",
-  "description": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
+  "displayName": "Sendly",
+  "description": "Transactional email and campaigns: send email, run campaigns, and manage contacts, lists and segments in Sendly.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,11 +11,19 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
+    "transactional-email",
+    "email-campaigns",
+    "email-marketing",
+    "contacts",
+    "segments",
     "sendly",
+    "mcp"
+  ],
+  "category": "communication",
+  "tags": [
     "email",
     "campaigns",
-    "contacts",
-    "mcp"
+    "contacts"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills"

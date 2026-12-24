@@ -1,6 +1,7 @@
 {
   "name": "voicelabs",
-  "description": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+  "displayName": "VoiceLabs",
+  "description": "Text to speech: generate speech from text in your voices, clone voices and transcribe audio with VoiceLabs.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,11 +11,19 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
+    "text-to-speech",
+    "voice-cloning",
+    "transcription",
+    "speech-generation",
+    "voiceover",
     "voicelabs",
+    "mcp"
+  ],
+  "category": "design-and-media",
+  "tags": [
     "text-to-speech",
     "transcription",
-    "voice",
-    "mcp"
+    "voice"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills"

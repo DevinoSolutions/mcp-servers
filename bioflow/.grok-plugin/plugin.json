@@ -2,7 +2,7 @@
   "name": "bioflow",
   "displayName": "BioFlow",
   "version": "1.0.0",
-  "description": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+  "description": "Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,12 @@
   "privacyPolicyUrl": "https://app.getbioflow.com/privacy",
   "license": "MIT",
   "keywords": [
-    "bioflow",
     "link-in-bio",
-    "marketing",
-    "creator",
+    "bio-page",
+    "bio-link",
+    "page-analytics",
+    "signups",
+    "bioflow",
     "mcp"
   ],
   "logo": "assets/logo.png"

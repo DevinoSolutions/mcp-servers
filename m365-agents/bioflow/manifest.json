@@ -13,8 +13,8 @@
     "short": "BioFlow"
   },
   "description": {
-    "short": "Edit and publish your link-in-bio page and read its analytics and signups.",
-    "full": "Work with BioFlow from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Add a new link to my bio page and move it to the top.\n- Schedule my page to publish on Friday morning.\n- How many people clicked my links last week?\n- Show my latest signups.\n\n**What it does:** Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.\n\n**How it works**\n- Microsoft 365 Copilot connects to the BioFlow remote MCP server over HTTPS.\n- You sign in to your own BioFlow account with OAuth and approve the access Copilot gets.\n- BioFlow is built and run by Devino Solutions.\n\nYou need an account with BioFlow to use it (https://getbioflow.com).\n\nSupport: https://app.getbioflow.com/support\nPrivacy policy: https://app.getbioflow.com/privacy\nTerms of use: https://app.getbioflow.com/terms\n"
+    "short": "Link in bio: edit and publish your page, links and blocks, read analytics.",
+    "full": "Link in bio: use BioFlow in Microsoft 365 Copilot to edit and publish your page and read its analytics.\n\n**Ask Copilot to:**\n- Add a new link to my bio page and move it to the top.\n- Schedule my page to publish on Friday morning.\n- How many people clicked my links last week?\n- Show my latest signups.\n\n**What it does:** Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.\n\n**How it works**\n- Microsoft 365 Copilot connects to the BioFlow remote MCP server over HTTPS.\n- You sign in to your own BioFlow account with OAuth and approve the access Copilot gets.\n- BioFlow is built and run by Devino Solutions.\n\nYou need an account with BioFlow to use it (https://getbioflow.com).\n\nSupport: https://app.getbioflow.com/support\nPrivacy policy: https://app.getbioflow.com/privacy\nTerms of use: https://app.getbioflow.com/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "bioflow",
       "displayName": "BioFlow",
-      "description": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+      "description": "Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://app.getbioflow.com/api/mcp",

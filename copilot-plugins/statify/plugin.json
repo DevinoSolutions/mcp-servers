@@ -11,10 +11,12 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "statify",
+    "app-store-analytics",
+    "app-reviews",
+    "keyword-ranking",
+    "google-play",
     "app-store",
-    "analytics",
-    "reviews",
+    "statify",
     "mcp"
   ]
 }

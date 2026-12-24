@@ -11,10 +11,12 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "voicelabs",
     "text-to-speech",
+    "voice-cloning",
     "transcription",
-    "voice",
+    "speech-generation",
+    "voiceover",
+    "voicelabs",
     "mcp"
   ]
 }

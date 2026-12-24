@@ -1,6 +1,7 @@
 {
   "name": "caly",
-  "description": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+  "displayName": "Caly",
+  "description": "Meeting scheduling: find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,11 +11,20 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
+    "scheduling",
+    "meeting-scheduler",
+    "booking",
+    "calendar-availability",
+    "reschedule-meetings",
+    "event-types",
     "caly",
+    "mcp"
+  ],
+  "category": "productivity",
+  "tags": [
     "scheduling",
     "booking",
-    "calendar",
-    "mcp"
+    "calendar"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills"

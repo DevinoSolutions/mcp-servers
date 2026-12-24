@@ -1,0 +1,555 @@
+{
+  "$comment": "Registry copy. live = what registry.modelcontextprotocol.io served on 2026-12-24 (isLatest entry). proposed = copy to publish later with each product's own per-domain key; nothing here is published. Rendered into registry/REGISTRY_COPY.md by scripts/gen_registry_copy.py.",
+  "snapshotDate": "2026-12-24",
+  "entries": [
+    {
+      "slug": "bioflow",
+      "registryName": "com.getbioflow/bioflow",
+      "live": {
+        "title": "BioFlow",
+        "description": "Manage BioFlow link-in-bio pages, blocks, leads, and analytics from AI agents.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "BioFlow: Link in Bio",
+        "description": "Link-in-bio pages: edit blocks and links, publish, and read analytics and leads from AI agents."
+      }
+    },
+    {
+      "slug": "caly",
+      "registryName": "com.trycaly/caly",
+      "live": {
+        "title": "Caly",
+        "description": "Scheduling: event types, open slots, and booking, rescheduling or cancelling meetings in Caly.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "Caly: Meeting Scheduling",
+        "description": "Meeting scheduling: find open slots, book, reschedule or cancel meetings, and manage event types."
+      }
+    },
+    {
+      "slug": "demofy",
+      "registryName": "io.demofy/demofy",
+      "live": {
+        "title": "Demofy",
+        "description": "Turn a URL and one line of intent into a narrated product demo video, from any MCP client.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "Demofy: Product Demo Videos",
+        "description": "Product demo videos: turn a URL and one line of intent into a narrated demo, from any MCP client."
+      }
+    },
+    {
+      "slug": "dodomain",
+      "registryName": "io.dodomain/mcp",
+      "live": {
+        "title": "DoDomain",
+        "description": "Connect custom domains via AI agents: DNS pre-flight checks, hand-off connect sessions and checks.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "DoDomain: Custom Domains",
+        "description": "Custom domains: DNS pre-flight checks, hand-off connect sessions and verification checks."
+      }
+    },
+    {
+      "slug": "getitdone",
+      "registryName": "com.nowgetitdone/getitdone",
+      "live": {
+        "title": "GetItDone",
+        "description": "AI-native task management: list, create, update and archive tasks with rich context for AI agents",
+        "version": "1.0.2"
+      },
+      "proposed": {
+        "title": "GetItDone: Task Management",
+        "description": "Task management: list, create, update and archive tasks, with rich context for AI agents."
+      }
+    },
+    {
+      "slug": "marka",
+      "registryName": "com.joinmarka/marka",
+      "live": {
+        "title": "Marka",
+        "description": "Buy, sell and ship on Marka from your AI agent: listings, orders, billing and seller support.",
+        "version": "0.2.1"
+      },
+      "proposed": {
+        "title": "Marka: Online Marketplace",
+        "description": "Online marketplace: listings, orders, shipping, billing and seller support from your AI agent."
+      }
+    },
+    {
+      "slug": "notifly",
+      "registryName": "io.notifly/notifly",
+      "live": {
+        "title": "Notifly",
+        "description": "Notification workflows, subscribers, topics and delivery activity; trigger a workflow with consent.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "Notifly: Notification Workflows",
+        "description": "Notification workflows, subscribers, topics and delivery activity; trigger a workflow with consent."
+      }
+    },
+    {
+      "slug": "postify",
+      "registryName": "com.usepostify/postify",
+      "live": {
+        "title": "Postify",
+        "description": "Schedule, publish, and analyze social posts across 11 platforms from any MCP client.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "Postify: Social Media Scheduling",
+        "description": "Social media scheduling: draft, schedule and publish posts to your channels, and read analytics."
+      }
+    },
+    {
+      "slug": "pubfly",
+      "registryName": "io.pubfly/pubfly",
+      "live": {
+        "title": "Pubfly",
+        "description": "App Store, Google Play and Microsoft Store releases: status, listings, TestFlight, App Review watch",
+        "version": "0.1.1"
+      },
+      "proposed": {
+        "title": "Pubfly: App Store Releases",
+        "description": "App store releases: status, listings and TestFlight on App Store, Google Play and Microsoft Store."
+      }
+    },
+    {
+      "slug": "safemeet",
+      "registryNames": [],
+      "live": null,
+      "proposed": null
+    },
+    {
+      "slug": "sendly",
+      "registryName": "now.sendly/sendly",
+      "live": {
+        "title": "Sendly",
+        "description": "Send email, manage contacts, campaigns and workflows, and diagnose deliverability in Sendly.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "Sendly: Transactional Email",
+        "description": "Transactional email: send email, manage contacts, campaigns and workflows; diagnose deliverability."
+      }
+    },
+    {
+      "slug": "shorty",
+      "registryName": "com.aishorty/shorty",
+      "live": {
+        "title": "Shorty",
+        "description": "Summarize and transcribe videos, audio, documents and web pages; subtitles; search your library.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "Shorty: Video Summaries and Transcripts",
+        "description": "Video summaries: summarize and transcribe videos, audio, documents and web pages; add subtitles."
+      }
+    },
+    {
+      "slug": "snapvisor",
+      "registryName": "io.snapvisor/snapvisor",
+      "live": {
+        "title": "SnapVisor",
+        "description": "Visual regression testing over MCP: upload screenshots, review diffs, approve. No CI needed.",
+        "version": "1.0.2"
+      },
+      "proposed": {
+        "title": "SnapVisor: Visual Regression Testing",
+        "description": "Visual regression testing over MCP: upload screenshots, review diffs, approve. No CI needed."
+      }
+    },
+    {
+      "slug": "statify",
+      "registryName": "now.statify/statify",
+      "live": {
+        "title": "Statify",
+        "description": "App Store, Google Play and Microsoft Store analytics and reviews, every number quality-labelled.",
+        "version": "0.1.0"
+      },
+      "proposed": {
+        "title": "Statify: App Store Analytics",
+        "description": "App store analytics and reviews for App Store, Google Play and Microsoft Store, quality-labelled."
+      }
+    },
+    {
+      "slug": "superbooks",
+      "registryName": "io.superbooks/superbooks",
+      "live": {
+        "title": "SuperBooks",
+        "description": "Financial OS for small businesses: transactions, invoices, customers, time tracking and reports.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "SuperBooks: Bookkeeping and Invoicing",
+        "description": "Bookkeeping: transactions, invoices, customers, receipts, time tracking and financial reports."
+      }
+    },
+    {
+      "slug": "unotes",
+      "registryName": "net.unotes/unotes",
+      "live": {
+        "title": "uNotes",
+        "description": "Search university course materials, your flashcards, quizzes, streak and quota. All tools read-only.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "uNotes: University Course Materials",
+        "description": "University course materials: search past exams, notes, flashcards and quizzes. All tools read-only."
+      }
+    },
+    {
+      "slug": "upapi",
+      "registryName": "io.github.DevinoSolutions/upapi-mcp",
+      "live": {
+        "title": "upAPI",
+        "description": "All public upAPI operations as MCP tools: web scraping, search, screenshots, PDF, OCR and more.",
+        "version": "0.2.0"
+      },
+      "proposed": {
+        "title": "upAPI: API Gateway",
+        "description": "API gateway: public upAPI operations as MCP tools: web scraping, search, screenshots, PDF, OCR."
+      }
+    },
+    {
+      "slug": "upapi",
+      "registryName": "io.upapi/upapi",
+      "live": {
+        "title": "upAPI",
+        "description": "All public upAPI operations as MCP tools: web scraping, search, screenshots, PDF, OCR and more.",
+        "version": "1.0.0"
+      },
+      "proposed": {
+        "title": "upAPI: API Gateway",
+        "description": "API gateway: public upAPI operations as MCP tools: web scraping, search, screenshots, PDF, OCR."
+      }
+    },
+    {
+      "slug": "uptimely",
+      "registryName": "com.getuptimely/uptimely",
+      "live": {
+        "title": "Uptimely",
+        "description": "Uptime monitoring: monitors, incidents, alerts, maintenance, on-call, status pages and telemetry.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "Uptimely: Uptime Monitoring",
+        "description": "Uptime monitoring: monitors, incidents, alerts, maintenance, on-call, status pages and telemetry."
+      }
+    },
+    {
+      "slug": "videofy",
+      "registryName": "now.videofy/videofy",
+      "live": {
+        "title": "Videofy",
+        "description": "Marketing videos from one sentence: records your real product, narrates in your voice, edits.",
+        "version": "1.0.0"
+      },
+      "proposed": {
+        "title": "Videofy: Marketing Video",
+        "description": "Marketing videos from one sentence: records your real product, narrates in your voice, edits."
+      }
+    },
+    {
+      "slug": "voicelabs",
+      "registryName": "now.voicelabs/voicelabs",
+      "live": {
+        "title": "VoiceLabs",
+        "description": "AI voice generation: text-to-speech and voice cloning from any MCP client.",
+        "version": "1.0.1"
+      },
+      "proposed": {
+        "title": "VoiceLabs: Text to Speech",
+        "description": "Text to speech: generate speech in your voices, clone voices and transcribe audio via MCP."
+      }
+    }
+  ],
+  "topicRules": "GitHub topics: lowercase letters, numbers and hyphens, 50 characters or less, at most 20 per repository (docs.github.com, classifying-your-repository-with-topics).",
+  "commonTopics": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "remote-mcp"
+  ],
+  "products": {
+    "bioflow": {
+      "topics": [
+        "link-in-bio",
+        "bioflow",
+        "bio-page",
+        "page-analytics"
+      ],
+      "publicRepos": [
+        "bioflow-node",
+        "bioflow-python"
+      ]
+    },
+    "caly": {
+      "topics": [
+        "meeting-scheduling",
+        "scheduling",
+        "caly",
+        "booking",
+        "calendar"
+      ],
+      "publicRepos": [
+        "caly-node"
+      ]
+    },
+    "demofy": {
+      "topics": [
+        "product-demo-video",
+        "demo-video",
+        "demofy",
+        "screen-recording"
+      ],
+      "publicRepos": [
+        "demofy-action"
+      ]
+    },
+    "dodomain": {
+      "topics": [
+        "custom-domains",
+        "dns",
+        "dodomain",
+        "saas",
+        "domain-verification"
+      ],
+      "publicRepos": [
+        "dodomain-sdk",
+        "dodomain-python"
+      ]
+    },
+    "getitdone": {
+      "topics": [
+        "task-management",
+        "project-management",
+        "getitdone",
+        "tasks"
+      ],
+      "publicRepos": [
+        "getitdone-sdk",
+        "getitdone-python"
+      ]
+    },
+    "marka": {
+      "topics": [
+        "online-marketplace",
+        "marketplace",
+        "marka",
+        "ecommerce",
+        "shipping"
+      ],
+      "publicRepos": [
+        "marka-node"
+      ]
+    },
+    "notifly": {
+      "topics": [
+        "notification-workflows",
+        "notifications",
+        "notifly",
+        "push-notifications",
+        "sms",
+        "email"
+      ],
+      "publicRepos": [
+        "notifly-python",
+        "notifly-node"
+      ]
+    },
+    "postify": {
+      "topics": [
+        "social-media-scheduling",
+        "social-media",
+        "postify",
+        "content-calendar"
+      ],
+      "publicRepos": [
+        "postify-sdk",
+        "postify-python"
+      ]
+    },
+    "pubfly": {
+      "topics": [
+        "app-store-releases",
+        "app-store-connect",
+        "google-play-console",
+        "testflight",
+        "pubfly"
+      ],
+      "publicRepos": []
+    },
+    "safemeet": {
+      "topics": [
+        "anonymous-chat",
+        "text-chat",
+        "safemeet"
+      ],
+      "publicRepos": [
+        "safemeet-node"
+      ]
+    },
+    "sendly": {
+      "topics": [
+        "transactional-email",
+        "email-campaigns",
+        "sendly",
+        "email-marketing"
+      ],
+      "publicRepos": [
+        "sendly-js",
+        "sendly-python"
+      ]
+    },
+    "shorty": {
+      "topics": [
+        "video-summaries",
+        "transcription",
+        "youtube-summarizer",
+        "shorty",
+        "subtitles"
+      ],
+      "publicRepos": [
+        "shorty-sdk",
+        "shorty-python"
+      ]
+    },
+    "snapvisor": {
+      "topics": [
+        "visual-regression-testing",
+        "visual-testing",
+        "snapvisor",
+        "screenshot-diffs"
+      ],
+      "publicRepos": [
+        "snapvisor-js",
+        "snapvisor-python",
+        "snapvisor-action"
+      ]
+    },
+    "statify": {
+      "topics": [
+        "app-store-analytics",
+        "app-reviews",
+        "statify",
+        "google-play",
+        "keyword-ranking"
+      ],
+      "publicRepos": [
+        "statify-sdk"
+      ]
+    },
+    "superbooks": {
+      "topics": [
+        "bookkeeping",
+        "invoicing",
+        "accounting",
+        "superbooks",
+        "financial-reports"
+      ],
+      "publicRepos": [
+        "superbooks-node",
+        "superbooks-python"
+      ]
+    },
+    "unotes": {
+      "topics": [
+        "course-materials",
+        "study-notes",
+        "flashcards",
+        "unotes",
+        "university"
+      ],
+      "publicRepos": []
+    },
+    "upapi": {
+      "topics": [
+        "api-gateway",
+        "api-catalog",
+        "upapi",
+        "web-scraping",
+        "ocr"
+      ],
+      "publicRepos": [
+        "upapi-mcp",
+        "upapi-node"
+      ]
+    },
+    "uptimely": {
+      "topics": [
+        "uptime-monitoring",
+        "status-page",
+        "incident-management",
+        "uptimely",
+        "website-monitoring"
+      ],
+      "publicRepos": [
+        "uptimely-sdk",
+        "uptimely-action"
+      ]
+    },
+    "videofy": {
+      "topics": [
+        "marketing-video",
+        "video-generation",
+        "videofy",
+        "ugc"
+      ],
+      "publicRepos": []
+    },
+    "voicelabs": {
+      "topics": [
+        "text-to-speech",
+        "voice-cloning",
+        "transcription",
+        "voicelabs"
+      ],
+      "publicRepos": [
+        "voicelabs-python"
+      ]
+    }
+  },
+  "thisRepo": {
+    "repo": "DevinoSolutions/mcp-servers",
+    "liveAbout": "Hosted remote MCP servers (OAuth 2.1) for Devino products: Postify, Sendly, Notifly, upAPI, SuperBooks, VoiceLabs and more. Cursor plugins + Cline/VS Code/Claude setup.",
+    "proposedAbout": "Remote MCP servers (OAuth 2.1) for Devino products: uptime monitoring, meeting scheduling, link in bio, transactional email, social media scheduling, bookkeeping, text to speech and more. Cursor, Microsoft 365 Copilot, Cline, VS Code and Claude setup.",
+    "liveTopics": [
+      "cline",
+      "cursor-plugin",
+      "gemini-cli-extension",
+      "mcp",
+      "mcp-server",
+      "model-context-protocol",
+      "oauth",
+      "remote-mcp"
+    ],
+    "proposedTopics": [
+      "cline",
+      "cursor-plugin",
+      "gemini-cli-extension",
+      "mcp",
+      "mcp-server",
+      "model-context-protocol",
+      "oauth",
+      "remote-mcp",
+      "ai-agents",
+      "claude-code",
+      "github-copilot",
+      "microsoft-365-copilot",
+      "vscode",
+      "uptime-monitoring",
+      "meeting-scheduling",
+      "link-in-bio",
+      "social-media-scheduling",
+      "bookkeeping",
+      "text-to-speech",
+      "transactional-email"
+    ]
+  }
+}

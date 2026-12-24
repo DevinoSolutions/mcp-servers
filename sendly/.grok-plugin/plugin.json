@@ -2,7 +2,7 @@
   "name": "sendly",
   "displayName": "Sendly",
   "version": "1.0.0",
-  "description": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
+  "description": "Transactional email and campaigns: send email, run campaigns, and manage contacts, lists and segments in Sendly.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,12 @@
   "privacyPolicyUrl": "https://sendly.now/privacy",
   "license": "MIT",
   "keywords": [
-    "sendly",
-    "email",
-    "campaigns",
+    "transactional-email",
+    "email-campaigns",
+    "email-marketing",
     "contacts",
+    "segments",
+    "sendly",
     "mcp"
   ],
   "logo": "assets/logo.png"

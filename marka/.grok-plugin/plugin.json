@@ -2,7 +2,7 @@
   "name": "marka",
   "displayName": "Marka",
   "version": "1.0.0",
-  "description": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+  "description": "Online marketplace: search, draft and publish Marka listings, run orders and shipping, manage billing and connected marketplaces, and contact support.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,9 +12,12 @@
   "privacyPolicyUrl": "https://joinmarka.com/en/privacy",
   "license": "MIT",
   "keywords": [
+    "online-marketplace",
+    "marketplace-listings",
+    "online-selling",
+    "order-management",
+    "shipping",
     "marka",
-    "marketplace",
-    "listings",
     "mcp"
   ],
   "logo": "assets/logo.png"

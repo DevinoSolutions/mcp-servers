@@ -1,6 +1,6 @@
 # doDomain
 
-Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.
+Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.
 
 ## What you can ask Copilot
 

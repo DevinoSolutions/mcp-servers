@@ -1,6 +1,7 @@
 {
   "name": "marka",
-  "description": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+  "displayName": "Marka",
+  "description": "Online marketplace: search, draft and publish Marka listings, run orders and shipping, manage billing and connected marketplaces, and contact support.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,10 +11,19 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
+    "online-marketplace",
+    "marketplace-listings",
+    "online-selling",
+    "order-management",
+    "shipping",
     "marka",
-    "marketplace",
-    "listings",
     "mcp"
+  ],
+  "category": "marketing",
+  "tags": [
+    "marketplace",
+    "ecommerce",
+    "shipping"
   ],
   "logo": "assets/logo.png"
 }

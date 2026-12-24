@@ -1,6 +1,6 @@
 # GetItDone
 
-Create, update and track tasks and projects across your GetItDone team workspaces.
+Task management: create, update and track tasks and projects across your GetItDone team workspaces.
 
 ## What you can ask Copilot
 

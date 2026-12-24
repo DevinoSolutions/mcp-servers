@@ -2,7 +2,7 @@
   "name": "superbooks",
   "displayName": "SuperBooks",
   "version": "1.0.0",
-  "description": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+  "description": "Bookkeeping and invoicing: work with your SuperBooks transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,12 @@
   "privacyPolicyUrl": "https://superbooks.io/privacy/",
   "license": "MIT",
   "keywords": [
-    "superbooks",
     "bookkeeping",
     "invoices",
     "accounting",
+    "expense-tracking",
+    "financial-reports",
+    "superbooks",
     "mcp"
   ],
   "logo": "assets/logo.png"

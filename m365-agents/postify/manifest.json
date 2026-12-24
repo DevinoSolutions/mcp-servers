@@ -13,8 +13,8 @@
     "short": "Postify"
   },
   "description": {
-    "short": "Draft, schedule and publish social posts and read analytics from Postify.",
-    "full": "Work with Postify from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- What is scheduled next week and where are the gaps in my calendar?\n- Draft a LinkedIn post about our launch.\n- Schedule this post for Tuesday at 9 am.\n- How did my posts perform last month?\n\n**What it does:** Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Postify remote MCP server over HTTPS.\n- You sign in to your own Postify account with OAuth and approve the access Copilot gets.\n- Postify is built and run by Devino Solutions.\n\nYou need an account with Postify to use it (https://usepostify.com).\n\nSupport: https://app.usepostify.com/support\nPrivacy policy: https://usepostify.com/privacy\nTerms of use: https://usepostify.com/terms\n"
+    "short": "Social media scheduling: draft, schedule and publish posts, read analytics.",
+    "full": "Social media scheduling: use Postify in Microsoft 365 Copilot to draft, schedule and publish posts and read analytics.\n\n**Ask Copilot to:**\n- What is scheduled next week and where are the gaps in my calendar?\n- Draft a LinkedIn post about our launch.\n- Schedule this post for Tuesday at 9 am.\n- How did my posts perform last month?\n\n**What it does:** Social media scheduling: draft, schedule and publish posts to your connected channels, and read post analytics, from your Postify calendar.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Postify remote MCP server over HTTPS.\n- You sign in to your own Postify account with OAuth and approve the access Copilot gets.\n- Postify is built and run by Devino Solutions.\n\nYou need an account with Postify to use it (https://usepostify.com).\n\nSupport: https://app.usepostify.com/support\nPrivacy policy: https://usepostify.com/privacy\nTerms of use: https://usepostify.com/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "postify",
       "displayName": "Postify",
-      "description": "Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.",
+      "description": "Social media scheduling: draft, schedule and publish posts to your connected channels, and read post analytics, from your Postify calendar.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://app.usepostify.com/api/mcp",

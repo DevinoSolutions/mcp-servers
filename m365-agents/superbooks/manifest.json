@@ -13,8 +13,8 @@
     "short": "SuperBooks"
   },
   "description": {
-    "short": "Check transactions, invoices, customers and financial reports in SuperBooks.",
-    "full": "Work with SuperBooks from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- How much did I spend on software last month?\n- Who owes me money?\n- Draft an invoice for a customer.\n- What is my runway?\n\n**What it does:** Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.\n\n**How it works**\n- Microsoft 365 Copilot connects to the SuperBooks remote MCP server over HTTPS.\n- You sign in to your own SuperBooks account with OAuth and approve the access Copilot gets.\n- SuperBooks is built and run by Devino Solutions.\n\nYou need an account with SuperBooks to use it (https://superbooks.io).\n\nSupport: https://app.superbooks.io/en/support\nPrivacy policy: https://superbooks.io/privacy/\nTerms of use: https://superbooks.io/terms/\n"
+    "short": "Bookkeeping: check transactions, invoices, customers and financial reports.",
+    "full": "Bookkeeping: use SuperBooks in Microsoft 365 Copilot to check transactions, invoices, customers and financial reports.\n\n**Ask Copilot to:**\n- How much did I spend on software last month?\n- Who owes me money?\n- Draft an invoice for a customer.\n- What is my runway?\n\n**What it does:** Bookkeeping and invoicing: work with your SuperBooks transactions and categories, invoices, customers, receipts, time tracking and financial reports.\n\n**How it works**\n- Microsoft 365 Copilot connects to the SuperBooks remote MCP server over HTTPS.\n- You sign in to your own SuperBooks account with OAuth and approve the access Copilot gets.\n- SuperBooks is built and run by Devino Solutions.\n\nYou need an account with SuperBooks to use it (https://superbooks.io).\n\nSupport: https://app.superbooks.io/en/support\nPrivacy policy: https://superbooks.io/privacy/\nTerms of use: https://superbooks.io/terms/\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "superbooks",
       "displayName": "SuperBooks",
-      "description": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+      "description": "Bookkeeping and invoicing: work with your SuperBooks transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://app.superbooks.io/mcp",

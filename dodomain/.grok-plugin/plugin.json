@@ -2,7 +2,7 @@
   "name": "dodomain",
   "displayName": "doDomain",
   "version": "1.0.0",
-  "description": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.",
+  "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,11 +12,12 @@
   "privacyPolicyUrl": "https://dodomain.io/privacy",
   "license": "MIT",
   "keywords": [
-    "dodomain",
-    "domains",
-    "dns",
-    "ssl",
+    "custom-domain",
+    "dns-setup",
+    "domain-verification",
+    "ssl-certificates",
     "saas",
+    "dodomain",
     "mcp"
   ],
   "logo": "assets/logo.png"

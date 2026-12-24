@@ -13,8 +13,8 @@
     "short": "Sendly"
   },
   "description": {
-    "short": "Send transactional email, run campaigns and manage contacts in Sendly.",
-    "full": "Work with Sendly from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Send a transactional email to this contact.\n- Run an email campaign to my newsletter list.\n- Add these people to a list and segment.\n\n**What it does:** Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Sendly remote MCP server over HTTPS.\n- You sign in to your own Sendly account with OAuth and approve the access Copilot gets.\n- Sendly is built and run by Devino Solutions.\n\nYou need an account with Sendly to use it (https://sendly.now).\n\nSupport: https://app.sendly.now/support\nPrivacy policy: https://sendly.now/privacy\nTerms of use: https://sendly.now/terms\n"
+    "short": "Transactional email: send email, run campaigns and manage contacts.",
+    "full": "Transactional email: use Sendly in Microsoft 365 Copilot to send email, run campaigns and manage contacts.\n\n**Ask Copilot to:**\n- Send a transactional email to this contact.\n- Run an email campaign to my newsletter list.\n- Add these people to a list and segment.\n\n**What it does:** Transactional email and campaigns: send email, run campaigns, and manage contacts, lists and segments in Sendly.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Sendly remote MCP server over HTTPS.\n- You sign in to your own Sendly account with OAuth and approve the access Copilot gets.\n- Sendly is built and run by Devino Solutions.\n\nYou need an account with Sendly to use it (https://sendly.now).\n\nSupport: https://app.sendly.now/support\nPrivacy policy: https://sendly.now/privacy\nTerms of use: https://sendly.now/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "sendly",
       "displayName": "Sendly",
-      "description": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
+      "description": "Transactional email and campaigns: send email, run campaigns, and manage contacts, lists and segments in Sendly.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://app.sendly.now/api/mcp",

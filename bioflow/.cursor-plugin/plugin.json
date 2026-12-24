@@ -1,6 +1,7 @@
 {
   "name": "bioflow",
-  "description": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+  "displayName": "BioFlow",
+  "description": "Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,11 +11,19 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
+    "link-in-bio",
+    "bio-page",
+    "bio-link",
+    "page-analytics",
+    "signups",
     "bioflow",
+    "mcp"
+  ],
+  "category": "marketing",
+  "tags": [
     "link-in-bio",
     "marketing",
-    "creator",
-    "mcp"
+    "creator"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills"
