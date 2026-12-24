@@ -6,7 +6,7 @@
     {
       "name": "bioflow",
       "displayName": "BioFlow",
-      "description": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+      "description": "Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.",
       "mcpUrl": "https://app.getbioflow.com/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/bioflow",
       "homepage": "https://getbioflow.com/mcp",
@@ -36,7 +36,7 @@
     {
       "name": "caly",
       "displayName": "Caly",
-      "description": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+      "description": "Meeting scheduling: find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
       "mcpUrl": "https://mcp.trycaly.com/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/caly",
       "homepage": "https://trycaly.com/docs/",
@@ -66,7 +66,7 @@
     {
       "name": "demofy",
       "displayName": "Demofy",
-      "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+      "description": "Product demo videos: turn a URL and one line of intent into a narrated demo video, and manage your Demofy demos, projects and voices.",
       "mcpUrl": "https://app.demofy.io/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/demofy",
       "homepage": "https://demofy.io/docs/mcp",
@@ -97,7 +97,7 @@
     {
       "name": "dodomain",
       "displayName": "doDomain",
-      "description": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.",
+      "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.",
       "mcpUrl": "https://app.dodomain.io/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain",
       "homepage": "https://dodomain.io/docs/connecting-ai-assistants",
@@ -126,7 +126,7 @@
     {
       "name": "getitdone",
       "displayName": "GetItDone",
-      "description": "Create, update and track tasks and projects across your GetItDone team workspaces.",
+      "description": "Task management: create, update and track tasks and projects across your GetItDone team workspaces.",
       "mcpUrl": "https://app.nowgetitdone.com/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/getitdone",
       "homepage": "https://nowgetitdone.com/docs/connecting-ai-assistants",
@@ -186,7 +186,7 @@
     {
       "name": "notifly",
       "displayName": "Notifly",
-      "description": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
+      "description": "Notification workflows: manage workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
       "mcpUrl": "https://api.notifly.io/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/notifly",
       "homepage": "https://notifly.io/developers",
@@ -216,7 +216,7 @@
     {
       "name": "postify",
       "displayName": "Postify",
-      "description": "Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.",
+      "description": "Social media scheduling: draft, schedule and publish posts to your connected channels, and read post analytics, from your Postify calendar.",
       "mcpUrl": "https://app.usepostify.com/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/postify",
       "homepage": "https://usepostify.com/developers",
@@ -307,7 +307,7 @@
     {
       "name": "sendly",
       "displayName": "Sendly",
-      "description": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
+      "description": "Transactional email and campaigns: send email, run campaigns, and manage contacts, lists and segments in Sendly.",
       "mcpUrl": "https://app.sendly.now/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/sendly",
       "homepage": "https://docs.sendly.now/guides/mcp",
@@ -336,7 +336,7 @@
     {
       "name": "shorty",
       "displayName": "Shorty",
-      "description": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+      "description": "Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.",
       "mcpUrl": "https://aishorty.com/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/shorty",
       "homepage": "https://aishorty.com/docs/connecting-ai-assistants",
@@ -366,7 +366,7 @@
     {
       "name": "snapvisor",
       "displayName": "SnapVisor",
-      "description": "Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+      "description": "Visual regression testing: review builds, approve or reject screenshot changes, and manage SnapVisor projects.",
       "mcpUrl": "https://mcp.snapvisor.io/",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/snapvisor",
       "homepage": "https://snapvisor.io/docs",
@@ -396,7 +396,7 @@
     {
       "name": "statify",
       "displayName": "Statify",
-      "description": "Read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
+      "description": "App store analytics: read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
       "mcpUrl": "https://app.statify.now/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/statify",
       "homepage": "https://statify.now/docs/mcp",
@@ -427,7 +427,7 @@
     {
       "name": "superbooks",
       "displayName": "SuperBooks",
-      "description": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+      "description": "Bookkeeping and invoicing: work with your SuperBooks transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
       "mcpUrl": "https://app.superbooks.io/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/superbooks",
       "homepage": "https://docs.superbooks.io/mcp",
@@ -456,7 +456,7 @@
     {
       "name": "unotes",
       "displayName": "uNotes",
-      "description": "Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.",
+      "description": "University course materials: search past exams, assignments, lab reports and lecture notes, plus your uNotes flashcards and quizzes.",
       "mcpUrl": "https://unotes.net/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/unotes",
       "homepage": "https://unotes.net/docs",
@@ -486,7 +486,7 @@
     {
       "name": "upapi",
       "displayName": "upAPI",
-      "description": "Call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.",
+      "description": "API gateway: call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.",
       "mcpUrl": "https://app.upapi.io/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/upapi",
       "homepage": "https://upapi.io/docs/mcp",
@@ -517,7 +517,7 @@
     {
       "name": "uptimely",
       "displayName": "Uptimely",
-      "description": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
+      "description": "Uptime monitoring: manage monitors, incidents, alerts and status pages, and read check results, in Uptimely.",
       "mcpUrl": "https://app.getuptimely.com/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/uptimely",
       "homepage": "https://getuptimely.com/integrations",
@@ -546,7 +546,7 @@
     {
       "name": "videofy",
       "displayName": "Videofy",
-      "description": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "description": "Marketing video: describe a video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
       "mcpUrl": "https://app.videofy.now/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/videofy",
       "homepage": "https://videofy.now/llms.txt",
@@ -577,7 +577,7 @@
     {
       "name": "voicelabs",
       "displayName": "VoiceLabs",
-      "description": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+      "description": "Text to speech: generate speech from text in your voices, clone voices and transcribe audio with VoiceLabs.",
       "mcpUrl": "https://app.voicelabs.now/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/voicelabs",
       "homepage": "https://voicelabs.now/mcp",

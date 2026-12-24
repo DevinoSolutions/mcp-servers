@@ -1,6 +1,6 @@
 # Postify
 
-Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.
+Social media scheduling: draft, schedule and publish posts to your connected channels, and read post analytics, from your Postify calendar.
 
 ## What you can ask Copilot
 

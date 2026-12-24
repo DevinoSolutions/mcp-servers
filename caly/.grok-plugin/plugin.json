@@ -2,7 +2,7 @@
   "name": "caly",
   "displayName": "Caly",
   "version": "1.0.0",
-  "description": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+  "description": "Meeting scheduling: find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,13 @@
   "privacyPolicyUrl": "https://trycaly.com/privacy",
   "license": "MIT",
   "keywords": [
-    "caly",
     "scheduling",
+    "meeting-scheduler",
     "booking",
-    "calendar",
+    "calendar-availability",
+    "reschedule-meetings",
+    "event-types",
+    "caly",
     "mcp"
   ],
   "logo": "assets/logo.png"

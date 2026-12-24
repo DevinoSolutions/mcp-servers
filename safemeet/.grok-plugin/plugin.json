@@ -2,7 +2,7 @@
   "name": "safemeet",
   "displayName": "SafeMeet",
   "version": "1.0.0",
-  "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+  "description": "Anonymous text chat: find a one-to-one chat with strangers, read and reply, leave, report or block, and manage your account in SafeMeet.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,8 +12,11 @@
   "privacyPolicyUrl": "https://safemeet.now/privacy",
   "license": "MIT",
   "keywords": [
-    "safemeet",
     "anonymous-chat",
+    "text-chat",
+    "one-to-one-chat",
+    "report-and-block",
+    "safemeet",
     "mcp"
   ],
   "logo": "assets/logo.png"

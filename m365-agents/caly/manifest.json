@@ -13,8 +13,8 @@
     "short": "Caly"
   },
   "description": {
-    "short": "Find open times, book, reschedule and cancel meetings in your Caly calendar.",
-    "full": "Work with Caly from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Find open meeting times for next week.\n- Book a 30-minute meeting with a new contact.\n- Reschedule or cancel a booking.\n- Show my event types and schedules.\n\n**What it does:** Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Caly remote MCP server over HTTPS.\n- You sign in to your own Caly account with OAuth and approve the access Copilot gets.\n- Caly is built and run by Devino Solutions.\n\nYou need an account with Caly to use it (https://trycaly.com).\n\nSupport: https://trycaly.com/support/\nPrivacy policy: https://trycaly.com/privacy/\nTerms of use: https://trycaly.com/terms/\n"
+    "short": "Meeting scheduling: find open times, book, reschedule and cancel meetings.",
+    "full": "Meeting scheduling: use Caly in Microsoft 365 Copilot to find open times and book, reschedule or cancel meetings.\n\n**Ask Copilot to:**\n- Find open meeting times for next week.\n- Book a 30-minute meeting with a new contact.\n- Reschedule or cancel a booking.\n- Show my event types and schedules.\n\n**What it does:** Meeting scheduling: find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Caly remote MCP server over HTTPS.\n- You sign in to your own Caly account with OAuth and approve the access Copilot gets.\n- Caly is built and run by Devino Solutions.\n\nYou need an account with Caly to use it (https://trycaly.com).\n\nSupport: https://trycaly.com/support/\nPrivacy policy: https://trycaly.com/privacy/\nTerms of use: https://trycaly.com/terms/\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "caly",
       "displayName": "Caly",
-      "description": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+      "description": "Meeting scheduling: find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://mcp.trycaly.com/mcp",

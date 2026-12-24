@@ -2,7 +2,7 @@
   "name": "notifly",
   "displayName": "Notifly",
   "version": "1.0.0",
-  "description": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
+  "description": "Notification workflows: manage workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,11 +12,13 @@
   "privacyPolicyUrl": "https://notifly.io/privacy",
   "license": "MIT",
   "keywords": [
-    "notifly",
     "notifications",
+    "notification-workflows",
     "email",
     "sms",
-    "push",
+    "push-notifications",
+    "subscribers",
+    "notifly",
     "mcp"
   ],
   "logo": "assets/logo.png"

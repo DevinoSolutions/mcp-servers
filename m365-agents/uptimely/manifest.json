@@ -13,8 +13,8 @@
     "short": "Uptimely"
   },
   "description": {
-    "short": "Manage uptime monitors, incidents and status pages, and read check results.",
-    "full": "Work with Uptimely from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Which of my monitors are down right now?\n- Create an uptime monitor for my website.\n- Open an incident and update my status page.\n- Show the latest check results for this monitor.\n\n**What it does:** Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Uptimely remote MCP server over HTTPS.\n- You sign in to your own Uptimely account with OAuth and approve the access Copilot gets.\n- Uptimely is built and run by Devino Solutions.\n\nYou need an account with Uptimely to use it (https://getuptimely.com).\n\nSupport: https://app.getuptimely.com/support\nPrivacy policy: https://getuptimely.com/privacy\nTerms of use: https://getuptimely.com/terms\n"
+    "short": "Uptime monitoring: manage monitors, incidents and status pages, read checks.",
+    "full": "Uptime monitoring: use Uptimely in Microsoft 365 Copilot to manage monitors, incidents and status pages and read check results.\n\n**Ask Copilot to:**\n- Which of my monitors are down right now?\n- Create an uptime monitor for my website.\n- Open an incident and update my status page.\n- Show the latest check results for this monitor.\n\n**What it does:** Uptime monitoring: manage monitors, incidents, alerts and status pages, and read check results, in Uptimely.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Uptimely remote MCP server over HTTPS.\n- You sign in to your own Uptimely account with OAuth and approve the access Copilot gets.\n- Uptimely is built and run by Devino Solutions.\n\nYou need an account with Uptimely to use it (https://getuptimely.com).\n\nSupport: https://app.getuptimely.com/support\nPrivacy policy: https://getuptimely.com/privacy\nTerms of use: https://getuptimely.com/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "uptimely",
       "displayName": "Uptimely",
-      "description": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
+      "description": "Uptime monitoring: manage monitors, incidents, alerts and status pages, and read check results, in Uptimely.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://app.getuptimely.com/api/mcp",

@@ -13,8 +13,8 @@
     "short": "Notifly"
   },
   "description": {
-    "short": "Manage notification workflows and subscribers and trigger email, SMS and push.",
-    "full": "Work with Notifly from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- List my notification workflows.\n- Show the subscribers on this topic.\n- Trigger a notification to a topic across email, SMS, push, chat and in-app channels.\n\n**What it does:** Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Notifly remote MCP server over HTTPS.\n- You sign in to your own Notifly account with OAuth and approve the access Copilot gets.\n- Notifly is built and run by Devino Solutions.\n\nYou need an account with Notifly to use it (https://notifly.io).\n\nSupport: https://app.notifly.io/support\nPrivacy policy: https://notifly.io/privacy\nTerms of use: https://notifly.io/terms\n"
+    "short": "Notification workflows: manage subscribers, trigger email, SMS and push.",
+    "full": "Notification workflows: use Notifly in Microsoft 365 Copilot to manage workflows and subscribers and trigger email, SMS and push.\n\n**Ask Copilot to:**\n- List my notification workflows.\n- Show the subscribers on this topic.\n- Trigger a notification to a topic across email, SMS, push, chat and in-app channels.\n\n**What it does:** Notification workflows: manage workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Notifly remote MCP server over HTTPS.\n- You sign in to your own Notifly account with OAuth and approve the access Copilot gets.\n- Notifly is built and run by Devino Solutions.\n\nYou need an account with Notifly to use it (https://notifly.io).\n\nSupport: https://app.notifly.io/support\nPrivacy policy: https://notifly.io/privacy\nTerms of use: https://notifly.io/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "notifly",
       "displayName": "Notifly",
-      "description": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
+      "description": "Notification workflows: manage workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://api.notifly.io/mcp",

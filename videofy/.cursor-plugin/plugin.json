@@ -1,6 +1,7 @@
 {
   "name": "videofy",
-  "description": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+  "displayName": "Videofy",
+  "description": "Marketing video: describe a video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,11 +11,18 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "videofy",
     "marketing-video",
+    "video-generator",
     "video-generation",
     "ugc",
+    "videofy",
     "mcp"
+  ],
+  "category": "marketing",
+  "tags": [
+    "marketing-video",
+    "video-generation",
+    "ugc"
   ],
   "logo": "assets/logo.png"
 }

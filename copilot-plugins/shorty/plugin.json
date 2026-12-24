@@ -11,10 +11,13 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "shorty",
-    "summaries",
+    "video-summary",
+    "summarizer",
     "transcription",
-    "video",
+    "youtube-summarizer",
+    "podcast-transcript",
+    "subtitles",
+    "shorty",
     "mcp"
   ]
 }

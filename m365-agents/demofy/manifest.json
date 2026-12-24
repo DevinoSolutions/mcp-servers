@@ -13,8 +13,8 @@
     "short": "Demofy"
   },
   "description": {
-    "short": "Turn a URL and one line of intent into a narrated product demo video.",
-    "full": "Work with Demofy from Microsoft 365 Copilot.\n\n**Ask Copilot to:**\n- Turn this product URL into a narrated demo video.\n- List my Demofy demos and projects.\n- Show the voices I can use for narration.\n\n**What it does:** Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Demofy remote MCP server over HTTPS.\n- You sign in to your own Demofy account with OAuth and approve the access Copilot gets.\n- Demofy is built and run by Devino Solutions.\n\nYou need an account with Demofy to use it (https://demofy.io).\n\nSupport: https://demofy.io/support\nPrivacy policy: https://demofy.io/privacy\nTerms of use: https://demofy.io/terms\n"
+    "short": "Product demo videos: turn a URL and one line of intent into a narrated demo.",
+    "full": "Product demo videos: use Demofy in Microsoft 365 Copilot to turn a URL and one line of intent into a narrated demo video.\n\n**Ask Copilot to:**\n- Turn this product URL into a narrated demo video.\n- List my Demofy demos and projects.\n- Show the voices I can use for narration.\n\n**What it does:** Product demo videos: turn a URL and one line of intent into a narrated demo video, and manage your Demofy demos, projects and voices.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Demofy remote MCP server over HTTPS.\n- You sign in to your own Demofy account with OAuth and approve the access Copilot gets.\n- Demofy is built and run by Devino Solutions.\n\nYou need an account with Demofy to use it (https://demofy.io).\n\nSupport: https://demofy.io/support\nPrivacy policy: https://demofy.io/privacy\nTerms of use: https://demofy.io/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "demofy",
       "displayName": "Demofy",
-      "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+      "description": "Product demo videos: turn a URL and one line of intent into a narrated demo video, and manage your Demofy demos, projects and voices.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://app.demofy.io/api/mcp",

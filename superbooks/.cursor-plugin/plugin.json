@@ -1,6 +1,7 @@
 {
   "name": "superbooks",
-  "description": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+  "displayName": "SuperBooks",
+  "description": "Bookkeeping and invoicing: work with your SuperBooks transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,11 +11,19 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "superbooks",
     "bookkeeping",
     "invoices",
     "accounting",
+    "expense-tracking",
+    "financial-reports",
+    "superbooks",
     "mcp"
+  ],
+  "category": "finance",
+  "tags": [
+    "bookkeeping",
+    "invoices",
+    "accounting"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills"

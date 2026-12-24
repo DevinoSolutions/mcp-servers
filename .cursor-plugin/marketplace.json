@@ -12,7 +12,16 @@
     {
       "name": "bioflow",
       "source": "bioflow",
-      "description": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+      "description": "Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.",
+      "keywords": [
+        "link-in-bio",
+        "bio-page",
+        "bio-link",
+        "page-analytics",
+        "signups",
+        "bioflow",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -22,7 +31,7 @@
       "repository": "https://github.com/DevinoSolutions/mcp-servers",
       "license": "MIT",
       "logo": "bioflow/assets/logo.png",
-      "category": "productivity",
+      "category": "marketing",
       "tags": [
         "link-in-bio",
         "marketing",
@@ -32,7 +41,17 @@
     {
       "name": "caly",
       "source": "caly",
-      "description": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+      "description": "Meeting scheduling: find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+      "keywords": [
+        "scheduling",
+        "meeting-scheduler",
+        "booking",
+        "calendar-availability",
+        "reschedule-meetings",
+        "event-types",
+        "caly",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -52,7 +71,15 @@
     {
       "name": "demofy",
       "source": "demofy",
-      "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+      "description": "Product demo videos: turn a URL and one line of intent into a narrated demo video, and manage your Demofy demos, projects and voices.",
+      "keywords": [
+        "product-demo",
+        "demo-video",
+        "narrated-demo",
+        "screen-recording",
+        "demofy",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -62,7 +89,7 @@
       "repository": "https://github.com/DevinoSolutions/mcp-servers",
       "license": "MIT",
       "logo": "demofy/assets/logo.png",
-      "category": "productivity",
+      "category": "marketing",
       "tags": [
         "demo-video",
         "screen-recording",
@@ -72,7 +99,16 @@
     {
       "name": "dodomain",
       "source": "dodomain",
-      "description": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.",
+      "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.",
+      "keywords": [
+        "custom-domain",
+        "dns-setup",
+        "domain-verification",
+        "ssl-certificates",
+        "saas",
+        "dodomain",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -93,7 +129,16 @@
     {
       "name": "getitdone",
       "source": "getitdone",
-      "description": "Create, update and track tasks and projects across your GetItDone team workspaces.",
+      "description": "Task management: create, update and track tasks and projects across your GetItDone team workspaces.",
+      "keywords": [
+        "task-management",
+        "tasks",
+        "project-management",
+        "to-do-list",
+        "team-workspaces",
+        "getitdone",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -113,7 +158,17 @@
     {
       "name": "notifly",
       "source": "notifly",
-      "description": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
+      "description": "Notification workflows: manage workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
+      "keywords": [
+        "notifications",
+        "notification-workflows",
+        "email",
+        "sms",
+        "push-notifications",
+        "subscribers",
+        "notifly",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -134,7 +189,16 @@
     {
       "name": "postify",
       "source": "postify",
-      "description": "Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.",
+      "description": "Social media scheduling: draft, schedule and publish posts to your connected channels, and read post analytics, from your Postify calendar.",
+      "keywords": [
+        "social-media",
+        "social-media-scheduler",
+        "content-calendar",
+        "schedule-posts",
+        "post-analytics",
+        "postify",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -144,7 +208,7 @@
       "repository": "https://github.com/DevinoSolutions/mcp-servers",
       "license": "MIT",
       "logo": "postify/assets/logo.png",
-      "category": "productivity",
+      "category": "marketing",
       "tags": [
         "social-media",
         "scheduling",
@@ -154,7 +218,16 @@
     {
       "name": "sendly",
       "source": "sendly",
-      "description": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
+      "description": "Transactional email and campaigns: send email, run campaigns, and manage contacts, lists and segments in Sendly.",
+      "keywords": [
+        "transactional-email",
+        "email-campaigns",
+        "email-marketing",
+        "contacts",
+        "segments",
+        "sendly",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -174,7 +247,17 @@
     {
       "name": "shorty",
       "source": "shorty",
-      "description": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+      "description": "Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+      "keywords": [
+        "video-summary",
+        "summarizer",
+        "transcription",
+        "youtube-summarizer",
+        "podcast-transcript",
+        "subtitles",
+        "shorty",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -194,7 +277,15 @@
     {
       "name": "snapvisor",
       "source": "snapvisor",
-      "description": "Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+      "description": "Visual regression testing: review builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+      "keywords": [
+        "visual-regression",
+        "visual-testing",
+        "screenshot-diffs",
+        "ui-testing",
+        "snapvisor",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -214,7 +305,16 @@
     {
       "name": "statify",
       "source": "statify",
-      "description": "Read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
+      "description": "App store analytics: read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
+      "keywords": [
+        "app-store-analytics",
+        "app-reviews",
+        "keyword-ranking",
+        "google-play",
+        "app-store",
+        "statify",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -224,7 +324,7 @@
       "repository": "https://github.com/DevinoSolutions/mcp-servers",
       "license": "MIT",
       "logo": "statify/assets/logo.png",
-      "category": "productivity",
+      "category": "data-analytics",
       "tags": [
         "app-store",
         "analytics",
@@ -234,7 +334,16 @@
     {
       "name": "superbooks",
       "source": "superbooks",
-      "description": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+      "description": "Bookkeeping and invoicing: work with your SuperBooks transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+      "keywords": [
+        "bookkeeping",
+        "invoices",
+        "accounting",
+        "expense-tracking",
+        "financial-reports",
+        "superbooks",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -254,7 +363,17 @@
     {
       "name": "unotes",
       "source": "unotes",
-      "description": "Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.",
+      "description": "University course materials: search past exams, assignments, lab reports and lecture notes, plus your uNotes flashcards and quizzes.",
+      "keywords": [
+        "course-materials",
+        "past-exams",
+        "study-notes",
+        "flashcards",
+        "quizzes",
+        "university",
+        "unotes",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -264,7 +383,7 @@
       "repository": "https://github.com/DevinoSolutions/mcp-servers",
       "license": "MIT",
       "logo": "unotes/assets/logo.png",
-      "category": "education",
+      "category": "research",
       "tags": [
         "study",
         "university",
@@ -274,7 +393,15 @@
     {
       "name": "upapi",
       "source": "upapi",
-      "description": "Call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.",
+      "description": "API gateway: call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.",
+      "keywords": [
+        "api-gateway",
+        "api-catalog",
+        "api-key",
+        "integrations",
+        "upapi",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -284,7 +411,7 @@
       "repository": "https://github.com/DevinoSolutions/mcp-servers",
       "license": "MIT",
       "logo": "upapi/assets/logo.png",
-      "category": "devops",
+      "category": "developer-tools",
       "tags": [
         "api",
         "gateway",
@@ -294,7 +421,16 @@
     {
       "name": "uptimely",
       "source": "uptimely",
-      "description": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
+      "description": "Uptime monitoring: manage monitors, incidents, alerts and status pages, and read check results, in Uptimely.",
+      "keywords": [
+        "uptime-monitoring",
+        "website-monitoring",
+        "incident-management",
+        "status-page",
+        "alerts",
+        "uptimely",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -304,7 +440,7 @@
       "repository": "https://github.com/DevinoSolutions/mcp-servers",
       "license": "MIT",
       "logo": "uptimely/assets/logo.png",
-      "category": "monitoring",
+      "category": "observability",
       "tags": [
         "uptime",
         "incidents",
@@ -314,7 +450,15 @@
     {
       "name": "videofy",
       "source": "videofy",
-      "description": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "description": "Marketing video: describe a video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "keywords": [
+        "marketing-video",
+        "video-generator",
+        "video-generation",
+        "ugc",
+        "videofy",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -324,7 +468,7 @@
       "repository": "https://github.com/DevinoSolutions/mcp-servers",
       "license": "MIT",
       "logo": "videofy/assets/logo.png",
-      "category": "productivity",
+      "category": "marketing",
       "tags": [
         "marketing-video",
         "video-generation",
@@ -334,7 +478,16 @@
     {
       "name": "voicelabs",
       "source": "voicelabs",
-      "description": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+      "description": "Text to speech: generate speech from text in your voices, clone voices and transcribe audio with VoiceLabs.",
+      "keywords": [
+        "text-to-speech",
+        "voice-cloning",
+        "transcription",
+        "speech-generation",
+        "voiceover",
+        "voicelabs",
+        "mcp"
+      ],
       "version": "1.0.0",
       "author": {
         "name": "Devino Solutions",
@@ -344,7 +497,7 @@
       "repository": "https://github.com/DevinoSolutions/mcp-servers",
       "license": "MIT",
       "logo": "voicelabs/assets/logo.png",
-      "category": "ai",
+      "category": "design-and-media",
       "tags": [
         "text-to-speech",
         "transcription",

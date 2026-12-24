@@ -1,6 +1,6 @@
 # Uptimely
 
-Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.
+Uptime monitoring: manage monitors, incidents, alerts and status pages, and read check results, in Uptimely.
 
 ## What you can ask Copilot
 

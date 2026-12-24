@@ -11,9 +11,12 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
+    "online-marketplace",
+    "marketplace-listings",
+    "online-selling",
+    "order-management",
+    "shipping",
     "marka",
-    "marketplace",
-    "listings",
     "mcp"
   ]
 }

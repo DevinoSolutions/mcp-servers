@@ -1,6 +1,7 @@
 {
   "name": "notifly",
-  "description": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
+  "displayName": "Notifly",
+  "description": "Notification workflows: manage workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,12 +11,21 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
+    "notifications",
+    "notification-workflows",
+    "email",
+    "sms",
+    "push-notifications",
+    "subscribers",
     "notifly",
+    "mcp"
+  ],
+  "category": "communication",
+  "tags": [
     "notifications",
     "email",
     "sms",
-    "push",
-    "mcp"
+    "push"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills"

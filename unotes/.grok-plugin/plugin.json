@@ -2,7 +2,7 @@
   "name": "unotes",
   "displayName": "uNotes",
   "version": "1.0.0",
-  "description": "Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.",
+  "description": "University course materials: search past exams, assignments, lab reports and lecture notes, plus your uNotes flashcards and quizzes.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,13 @@
   "privacyPolicyUrl": "https://unotes.net/privacy",
   "license": "MIT",
   "keywords": [
-    "unotes",
-    "study",
+    "course-materials",
+    "past-exams",
+    "study-notes",
+    "flashcards",
+    "quizzes",
     "university",
-    "notes",
+    "unotes",
     "mcp"
   ],
   "logo": "assets/logo.png"

@@ -1,6 +1,6 @@
 # Notifly
 
-Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.
+Notification workflows: manage workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.
 
 ## What you can ask Copilot
 

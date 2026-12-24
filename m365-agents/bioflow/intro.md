@@ -1,6 +1,6 @@
 # BioFlow
 
-Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.
+Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.
 
 ## What you can ask Copilot
 

@@ -1,6 +1,7 @@
 {
   "name": "uptimely",
-  "description": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
+  "displayName": "Uptimely",
+  "description": "Uptime monitoring: manage monitors, incidents, alerts and status pages, and read check results, in Uptimely.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,11 +11,19 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
+    "uptime-monitoring",
+    "website-monitoring",
+    "incident-management",
+    "status-page",
+    "alerts",
     "uptimely",
+    "mcp"
+  ],
+  "category": "observability",
+  "tags": [
     "uptime",
     "incidents",
-    "status-pages",
-    "mcp"
+    "status-pages"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills"

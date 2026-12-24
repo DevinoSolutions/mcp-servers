@@ -2,7 +2,7 @@
   "name": "demofy",
   "displayName": "Demofy",
   "version": "1.0.0",
-  "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+  "description": "Product demo videos: turn a URL and one line of intent into a narrated demo video, and manage your Demofy demos, projects and voices.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,11 @@
   "privacyPolicyUrl": "https://demofy.io/privacy",
   "license": "MIT",
   "keywords": [
-    "demofy",
-    "demo-video",
-    "screen-recording",
     "product-demo",
+    "demo-video",
+    "narrated-demo",
+    "screen-recording",
+    "demofy",
     "mcp"
   ],
   "logo": "assets/logo.png"

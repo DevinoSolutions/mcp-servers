@@ -2,7 +2,7 @@
   "name": "postify",
   "displayName": "Postify",
   "version": "1.0.0",
-  "description": "Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.",
+  "description": "Social media scheduling: draft, schedule and publish posts to your connected channels, and read post analytics, from your Postify calendar.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,12 @@
   "privacyPolicyUrl": "https://usepostify.com/privacy",
   "license": "MIT",
   "keywords": [
-    "postify",
     "social-media",
-    "scheduling",
-    "marketing",
+    "social-media-scheduler",
+    "content-calendar",
+    "schedule-posts",
+    "post-analytics",
+    "postify",
     "mcp"
   ],
   "logo": "assets/logo.png"

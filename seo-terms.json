@@ -1,0 +1,212 @@
+{
+  "$comment": "Primary search term per product. Every surface's first line (Cursor description, Microsoft 365 short description and long description, registry description) must lead with it. Checked by scripts/test_marketplace_seo.py. See SEO.md.",
+  "bioflow": {
+    "primary": "link in bio",
+    "terms": [
+      "link in bio",
+      "bio page",
+      "bio link",
+      "page analytics",
+      "signups"
+    ]
+  },
+  "caly": {
+    "primary": "meeting scheduling",
+    "terms": [
+      "meeting scheduling",
+      "scheduling",
+      "meeting scheduler",
+      "booking",
+      "calendar availability",
+      "book meetings"
+    ]
+  },
+  "demofy": {
+    "primary": "product demo video",
+    "terms": [
+      "product demo video",
+      "product demo",
+      "demo video",
+      "narrated demo",
+      "screen recording",
+      "sales demo"
+    ]
+  },
+  "dodomain": {
+    "primary": "custom domain",
+    "terms": [
+      "custom domain",
+      "dns setup",
+      "domain verification",
+      "ssl certificates",
+      "SSL certificate"
+    ]
+  },
+  "getitdone": {
+    "primary": "task management",
+    "terms": [
+      "task management",
+      "tasks",
+      "project management",
+      "to do list",
+      "project tracking",
+      "team tasks"
+    ]
+  },
+  "marka": {
+    "primary": "online marketplace",
+    "terms": [
+      "online marketplace",
+      "marketplace listings",
+      "online selling",
+      "order management",
+      "shipping",
+      "resale"
+    ]
+  },
+  "notifly": {
+    "primary": "notification workflows",
+    "terms": [
+      "notification workflows",
+      "notifications",
+      "email",
+      "sms",
+      "email and SMS",
+      "push notifications"
+    ]
+  },
+  "postify": {
+    "primary": "social media scheduling",
+    "terms": [
+      "social media scheduling",
+      "social media",
+      "social media scheduler",
+      "content calendar",
+      "schedule posts",
+      "LinkedIn"
+    ]
+  },
+  "pubfly": {
+    "primary": "app store releases",
+    "terms": [
+      "app store releases",
+      "app store release",
+      "Google Play Console",
+      "App Store Connect",
+      "TestFlight",
+      "store listing"
+    ]
+  },
+  "safemeet": {
+    "primary": "anonymous text chat",
+    "terms": [
+      "anonymous text chat",
+      "anonymous chat",
+      "text chat",
+      "one to one chat",
+      "report and block",
+      "meet people"
+    ]
+  },
+  "sendly": {
+    "primary": "transactional email",
+    "terms": [
+      "transactional email",
+      "email campaigns",
+      "email marketing",
+      "contacts",
+      "contacts and lists",
+      "segments"
+    ]
+  },
+  "shorty": {
+    "primary": "video summaries",
+    "terms": [
+      "video summaries",
+      "video summary",
+      "summarizer",
+      "transcription",
+      "youtube summarizer"
+    ]
+  },
+  "snapvisor": {
+    "primary": "visual regression testing",
+    "terms": [
+      "visual regression testing",
+      "visual regression",
+      "visual testing",
+      "screenshot diffs",
+      "ui testing",
+      "build review"
+    ]
+  },
+  "statify": {
+    "primary": "app store analytics",
+    "terms": [
+      "app store analytics",
+      "app reviews",
+      "keyword ranking",
+      "google play",
+      "App Store"
+    ]
+  },
+  "superbooks": {
+    "primary": "bookkeeping",
+    "terms": [
+      "bookkeeping",
+      "invoices",
+      "accounting",
+      "expense tracking",
+      "business finances",
+      "financial reports"
+    ]
+  },
+  "unotes": {
+    "primary": "course materials",
+    "terms": [
+      "course materials",
+      "past exams",
+      "study notes",
+      "flashcards",
+      "university"
+    ]
+  },
+  "upapi": {
+    "primary": "api gateway",
+    "terms": [
+      "api gateway",
+      "api catalog",
+      "api key",
+      "integrations"
+    ]
+  },
+  "uptimely": {
+    "primary": "uptime monitoring",
+    "terms": [
+      "uptime monitoring",
+      "website monitoring",
+      "incident management",
+      "status page",
+      "alerts"
+    ]
+  },
+  "videofy": {
+    "primary": "marketing video",
+    "terms": [
+      "marketing video",
+      "video generator",
+      "video generation",
+      "ugc"
+    ]
+  },
+  "voicelabs": {
+    "primary": "text to speech",
+    "terms": [
+      "text to speech",
+      "voice cloning",
+      "transcription",
+      "speech generation",
+      "voiceover"
+    ]
+  }
+}

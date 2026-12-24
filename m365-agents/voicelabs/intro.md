@@ -1,6 +1,6 @@
 # VoiceLabs
 
-Generate speech from text in your voices and transcribe audio with VoiceLabs.
+Text to speech: generate speech from text in your voices, clone voices and transcribe audio with VoiceLabs.
 
 ## What you can ask Copilot
 

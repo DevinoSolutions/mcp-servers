@@ -1,6 +1,7 @@
 {
   "name": "getitdone",
-  "description": "Create, update and track tasks and projects across your GetItDone team workspaces.",
+  "displayName": "GetItDone",
+  "description": "Task management: create, update and track tasks and projects across your GetItDone team workspaces.",
   "version": "1.0.0",
   "author": {
     "name": "Devino Solutions",
@@ -10,11 +11,19 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "getitdone",
+    "task-management",
     "tasks",
     "project-management",
-    "teams",
+    "to-do-list",
+    "team-workspaces",
+    "getitdone",
     "mcp"
+  ],
+  "category": "productivity",
+  "tags": [
+    "tasks",
+    "project-management",
+    "teams"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills"

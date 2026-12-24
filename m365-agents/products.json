@@ -21,8 +21,10 @@
       "termsUrl": "https://app.getbioflow.com/terms",
       "supportUrl": "https://app.getbioflow.com/support",
       "supportEmail": "hello@devino.ca",
-      "shortDescription": "Edit and publish your link-in-bio page and read its analytics and signups.",
-      "connectorDescription": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+      "shortDescription": "Link in bio: edit and publish your page, links and blocks, read analytics.",
+      "leadTerm": "Link in bio",
+      "leadAction": "edit and publish your page and read its analytics",
+      "connectorDescription": "Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.",
       "asks": [
         "Add a new link to my bio page and move it to the top.",
         "Schedule my page to publish on Friday morning.",
@@ -32,9 +34,9 @@
       "keywords": [
         "link in bio",
         "bio page",
+        "bio link",
         "page analytics",
-        "signups",
-        "landing page"
+        "signups"
       ],
       "categories": [
         "Marketing",
@@ -73,6 +75,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Page editor with three content blocks, a live preview and an Ask AI side panel.",
+        "Published link-in-bio page with three link buttons: My Portfolio, Newsletter and Contact Us.",
+        "Your Pages list with one published page of 3 blocks, with Edit and View buttons."
       ]
     },
     {
@@ -85,8 +92,10 @@
       "termsUrl": "https://trycaly.com/terms/",
       "supportUrl": "https://trycaly.com/support/",
       "supportEmail": "hello@devino.ca",
-      "shortDescription": "Find open times, book, reschedule and cancel meetings in your Caly calendar.",
-      "connectorDescription": "Find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
+      "shortDescription": "Meeting scheduling: find open times, book, reschedule and cancel meetings.",
+      "leadTerm": "Meeting scheduling",
+      "leadAction": "find open times and book, reschedule or cancel meetings",
+      "connectorDescription": "Meeting scheduling: find open meeting times, book, reschedule and cancel meetings, and read your event types, bookings and schedules in Caly.",
       "asks": [
         "Find open meeting times for next week.",
         "Book a 30-minute meeting with a new contact.",
@@ -95,10 +104,10 @@
       ],
       "keywords": [
         "meeting scheduler",
-        "book meetings",
         "calendar availability",
-        "reschedule",
-        "bookings"
+        "book meetings",
+        "reschedule meetings",
+        "event types"
       ],
       "categories": [
         "Productivity",
@@ -137,6 +146,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Event types page listing one 30 min meeting event type with a toggle and link buttons.",
+        "Bookings page with one upcoming 30 min meeting and Upcoming, Past and Canceled tabs.",
+        "Availability page with a default Working hours schedule, Mon - Fri, 9:00 AM - 5:00 PM."
       ]
     },
     {
@@ -149,8 +163,10 @@
       "termsUrl": "https://demofy.io/terms",
       "supportUrl": "https://demofy.io/support",
       "supportEmail": null,
-      "shortDescription": "Turn a URL and one line of intent into a narrated product demo video.",
-      "connectorDescription": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+      "shortDescription": "Product demo videos: turn a URL and one line of intent into a narrated demo.",
+      "leadTerm": "Product demo videos",
+      "leadAction": "turn a URL and one line of intent into a narrated demo video",
+      "connectorDescription": "Product demo videos: turn a URL and one line of intent into a narrated demo video, and manage your Demofy demos, projects and voices.",
       "asks": [
         "Turn this product URL into a narrated demo video.",
         "List my Demofy demos and projects.",
@@ -202,6 +218,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "My videos page with one 1080p demo video, 0:10 long, and a New demo button.",
+        "Demo video page with player, a Needs your review list and the Script tab.",
+        "Projects page with one project containing 1 video, and a New project button."
       ]
     },
     {
@@ -214,8 +235,10 @@
       "termsUrl": "https://dodomain.io/terms",
       "supportUrl": "https://app.dodomain.io/support",
       "supportEmail": "support@dodomain.io",
-      "shortDescription": "Connect customer domains to your product with guided DNS setup and verification.",
-      "connectorDescription": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.",
+      "shortDescription": "Custom domains: guided DNS setup and verification for your customers.",
+      "leadTerm": "Custom domains",
+      "leadAction": "connect your customers' domains with guided DNS setup and verification",
+      "connectorDescription": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.",
       "asks": [
         "Start connecting my customer's custom domain to my product.",
         "Check whether the DNS records for this domain are verified.",
@@ -265,6 +288,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Sessions page listing one live connect session for the test domain verified.test.",
+        "Domain preflight result for example.com showing provider, detection and nameserver lookup.",
+        "App overview with connect session count and a cURL example for the test domain."
       ]
     },
     {
@@ -277,8 +305,10 @@
       "termsUrl": "https://nowgetitdone.com/terms",
       "supportUrl": "https://app.nowgetitdone.com/support",
       "supportEmail": null,
-      "shortDescription": "Create, update and track tasks and projects across your GetItDone workspaces.",
-      "connectorDescription": "Create, update and track tasks and projects across your GetItDone team workspaces.",
+      "shortDescription": "Task management: create, update and track tasks and projects in workspaces.",
+      "leadTerm": "Task management",
+      "leadAction": "create, update and track tasks and projects",
+      "connectorDescription": "Task management: create, update and track tasks and projects across your GetItDone team workspaces.",
       "asks": [
         "Create a task called 'Prepare the quarterly review' in my project.",
         "What tasks are still open in my workspace?",
@@ -328,6 +358,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Daily Progress and Planning page with a Today's Progress list of three To Do tasks.",
+        "Tasks Overview table with three tasks showing due date, priority and To Do status.",
+        "Workspace Tasks Overview with search, Quick add and Capture tasks buttons."
       ]
     },
     {
@@ -340,7 +375,9 @@
       "termsUrl": "https://joinmarka.com/en/terms",
       "supportUrl": "https://joinmarka.com/en/support",
       "supportEmail": null,
-      "shortDescription": "Search, draft and publish Marka listings and run orders and shipping.",
+      "shortDescription": "Online marketplace: search, draft and publish listings, run orders, shipping.",
+      "leadTerm": "Online marketplace",
+      "leadAction": "search, draft and publish listings and run orders and shipping",
       "connectorDescription": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
       "asks": [
         "Search Marka listings for a product.",
@@ -392,6 +429,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Seller dashboard with Active, Drafts, Total and Open orders counts and Create listing.",
+        "Manage listing page for a draft listing with Publish listing and a photo upload area.",
+        "Inventory list of three draft listings, and an Orders section with no orders yet."
       ]
     },
     {
@@ -404,19 +446,21 @@
       "termsUrl": "https://notifly.io/terms",
       "supportUrl": "https://app.notifly.io/support",
       "supportEmail": "support@notifly.io",
-      "shortDescription": "Manage notification workflows and subscribers and trigger email, SMS and push.",
-      "connectorDescription": "Manage notification workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
+      "shortDescription": "Notification workflows: manage subscribers, trigger email, SMS and push.",
+      "leadTerm": "Notification workflows",
+      "leadAction": "manage workflows and subscribers and trigger email, SMS and push",
+      "connectorDescription": "Notification workflows: manage workflows, subscribers and topics, and trigger delivery across email, SMS, push, chat and in-app channels with Notifly.",
       "asks": [
         "List my notification workflows.",
         "Show the subscribers on this topic.",
         "Trigger a notification to a topic across email, SMS, push, chat and in-app channels."
       ],
       "keywords": [
-        "notifications",
+        "notification workflows",
         "email and SMS",
         "push notifications",
         "subscribers",
-        "workflows"
+        "topics"
       ],
       "categories": [
         "Communication",
@@ -455,6 +499,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Subscribers page listing three subscribers with email addresses and an Add subscriber button.",
+        "Workflows page listing one active workflow named Welcome Message.",
+        "Workflow editor for Welcome Message with a trigger step and a Configure workflow panel."
       ]
     },
     {
@@ -467,8 +516,10 @@
       "termsUrl": "https://usepostify.com/terms",
       "supportUrl": "https://app.usepostify.com/support",
       "supportEmail": "hello@devino.ca",
-      "shortDescription": "Draft, schedule and publish social posts and read analytics from Postify.",
-      "connectorDescription": "Draft, schedule and publish social media posts to your connected channels, and read post analytics, from your Postify calendar.",
+      "shortDescription": "Social media scheduling: draft, schedule and publish posts, read analytics.",
+      "leadTerm": "Social media scheduling",
+      "leadAction": "draft, schedule and publish posts and read analytics",
+      "connectorDescription": "Social media scheduling: draft, schedule and publish posts to your connected channels, and read post analytics, from your Postify calendar.",
       "asks": [
         "What is scheduled next week and where are the gaps in my calendar?",
         "Draft a LinkedIn post about our launch.",
@@ -519,6 +570,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Posts page listing draft posts, with All, Drafts, Scheduled, Published and Failed filters.",
+        "Compose step of a draft post with a live preview area and Postify Copilot suggestions.",
+        "Queue home with Get started steps, a list of three drafts and a Channels panel."
       ]
     },
     {
@@ -531,7 +587,9 @@
       "termsUrl": "https://pubfly.io/terms",
       "supportUrl": "https://app.pubfly.io/support",
       "supportEmail": "hello@devino.ca",
-      "shortDescription": "Check Google Play, App Store and Microsoft Store release status and listings.",
+      "shortDescription": "App store releases: check Google Play, App Store and Microsoft Store status.",
+      "leadTerm": "App store releases",
+      "leadAction": "check Google Play, App Store and Microsoft Store release status",
       "connectorDescription": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.",
       "asks": [
         "What is the release status of my apps in each store?",
@@ -583,6 +641,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Pubfly workspace setup checklist with the MCP address and API key step.",
+        "Listings page with the three demo apps in the app selector.",
+        "Connections page listing three demo apps added by store id."
       ]
     },
     {
@@ -595,7 +658,9 @@
       "termsUrl": "https://safemeet.now/terms",
       "supportUrl": "https://app.safemeet.now/support",
       "supportEmail": "hello@safemeet.now",
-      "shortDescription": "Find an anonymous one-to-one text chat, read and reply, report or block.",
+      "shortDescription": "Anonymous text chat: find a one-to-one chat, read and reply, report or block.",
+      "leadTerm": "Anonymous text chat",
+      "leadAction": "find a one-to-one chat, read and reply, report or block",
       "connectorDescription": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
       "asks": [
         "Find me a chat.",
@@ -643,6 +708,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "SafeMeet inbox in guest mode with the New Chat button and empty chat list.",
+        "SafeMeet sign-in page with Google, Apple, email and guest options.",
+        "SafeMeet Edit profile dialog with display name, languages and optional birthday."
       ]
     },
     {
@@ -655,8 +725,10 @@
       "termsUrl": "https://sendly.now/terms",
       "supportUrl": "https://app.sendly.now/support",
       "supportEmail": "support@sendly.now",
-      "shortDescription": "Send transactional email, run campaigns and manage contacts in Sendly.",
-      "connectorDescription": "Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.",
+      "shortDescription": "Transactional email: send email, run campaigns and manage contacts.",
+      "leadTerm": "Transactional email",
+      "leadAction": "send email, run campaigns and manage contacts",
+      "connectorDescription": "Transactional email and campaigns: send email, run campaigns, and manage contacts, lists and segments in Sendly.",
       "asks": [
         "Send a transactional email to this contact.",
         "Run an email campaign to my newsletter list.",
@@ -706,6 +778,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Contacts page listing three subscribed demo contacts on example.com.",
+        "Lists page showing the Product updates list with double opt-in off.",
+        "Templates page showing the Monthly product update marketing template."
       ]
     },
     {
@@ -718,8 +795,10 @@
       "termsUrl": "https://aishorty.com/terms",
       "supportUrl": "https://aishorty.com/support",
       "supportEmail": null,
-      "shortDescription": "Summarize and transcribe videos, audio, documents and web pages with Shorty.",
-      "connectorDescription": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+      "shortDescription": "Video summaries: summarize and transcribe videos, audio, documents, web pages.",
+      "leadTerm": "Video summaries",
+      "leadAction": "summarize and transcribe videos, audio, documents and web pages",
+      "connectorDescription": "Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.",
       "asks": [
         "Summarize this YouTube video.",
         "Transcribe this podcast episode.",
@@ -770,6 +849,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Shorty summary page for a pasted study-guide text, with its short summary.",
+        "Shorty summary page for a pasted weekly team update, with its short summary.",
+        "Shorty summary page for pasted product planning meeting notes."
       ]
     },
     {
@@ -782,8 +866,10 @@
       "termsUrl": "https://snapvisor.io/terms",
       "supportUrl": "https://snapvisor.io/support",
       "supportEmail": "support@snapvisor.io",
-      "shortDescription": "Review visual regression builds and approve or reject screenshot changes.",
-      "connectorDescription": "Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+      "shortDescription": "Visual regression testing: review builds, approve or reject screenshot changes.",
+      "leadTerm": "Visual regression testing",
+      "leadAction": "review builds and approve or reject screenshot changes",
+      "connectorDescription": "Visual regression testing: review builds, approve or reject screenshot changes, and manage SnapVisor projects.",
       "asks": [
         "Which builds are waiting for my review?",
         "Show the screenshot changes in this build.",
@@ -833,6 +919,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Build 1 overview with two new snapshots added as the baseline.",
+        "Pages to watch settings listing two public pages to capture.",
+        "Snapshot review view showing a new screenshot with no baseline yet."
       ]
     },
     {
@@ -845,8 +936,10 @@
       "termsUrl": "https://statify.now/terms",
       "supportUrl": "https://statify.now/support",
       "supportEmail": null,
-      "shortDescription": "Read App Store, Google Play and Microsoft Store analytics, reviews and ranks.",
-      "connectorDescription": "Read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
+      "shortDescription": "App store analytics: read store analytics, reviews and keyword ranks.",
+      "leadTerm": "App store analytics",
+      "leadAction": "read store analytics, reviews and keyword ranks",
+      "connectorDescription": "App store analytics: read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
       "asks": [
         "How are my apps performing across the stores this month?",
         "Which reviews are still unanswered?",
@@ -879,8 +972,10 @@
       "termsUrl": "https://superbooks.io/terms/",
       "supportUrl": "https://app.superbooks.io/en/support",
       "supportEmail": "support@superbooks.io",
-      "shortDescription": "Check transactions, invoices, customers and financial reports in SuperBooks.",
-      "connectorDescription": "Work with your SuperBooks books: transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
+      "shortDescription": "Bookkeeping: check transactions, invoices, customers and financial reports.",
+      "leadTerm": "Bookkeeping",
+      "leadAction": "check transactions, invoices, customers and financial reports",
+      "connectorDescription": "Bookkeeping and invoicing: work with your SuperBooks transactions and categories, invoices, customers, receipts, time tracking and financial reports.",
       "asks": [
         "How much did I spend on software last month?",
         "Who owes me money?",
@@ -931,6 +1026,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Transactions list with two expenses and one income entry in CAD.",
+        "Customers list with two demo customers.",
+        "Transaction categories page listing the built-in category groups."
       ]
     },
     {
@@ -943,8 +1043,10 @@
       "termsUrl": "https://unotes.net/terms",
       "supportUrl": "https://unotes.net/support",
       "supportEmail": null,
-      "shortDescription": "Search university course materials and your uNotes flashcards and quizzes.",
-      "connectorDescription": "Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.",
+      "shortDescription": "Course materials: search past exams, notes, and your flashcards and quizzes.",
+      "leadTerm": "Course materials",
+      "leadAction": "search past exams, notes, flashcards and quizzes",
+      "connectorDescription": "University course materials: search past exams, assignments, lab reports and lecture notes, plus your uNotes flashcards and quizzes.",
       "asks": [
         "Search for past exams for my course.",
         "Show my flashcard sets and quizzes.",
@@ -977,8 +1079,10 @@
       "termsUrl": "https://upapi.io/terms",
       "supportUrl": "https://app.upapi.io/support",
       "supportEmail": "support@upapi.io",
-      "shortDescription": "Call a catalog of ready-to-use APIs through one upAPI account and key.",
-      "connectorDescription": "Call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.",
+      "shortDescription": "API gateway: call a catalog of ready-to-use APIs with one account and key.",
+      "leadTerm": "API gateway",
+      "leadAction": "call a catalog of ready-to-use APIs with one account and key",
+      "connectorDescription": "API gateway: call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service.",
       "asks": [
         "Find an API in the upAPI catalog for this task.",
         "Call that API and return the result.",
@@ -1011,8 +1115,10 @@
       "termsUrl": "https://getuptimely.com/terms",
       "supportUrl": "https://app.getuptimely.com/support",
       "supportEmail": "hello@getuptimely.com",
-      "shortDescription": "Manage uptime monitors, incidents and status pages, and read check results.",
-      "connectorDescription": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
+      "shortDescription": "Uptime monitoring: manage monitors, incidents and status pages, read checks.",
+      "leadTerm": "Uptime monitoring",
+      "leadAction": "manage monitors, incidents and status pages and read check results",
+      "connectorDescription": "Uptime monitoring: manage monitors, incidents, alerts and status pages, and read check results, in Uptimely.",
       "asks": [
         "Which of my monitors are down right now?",
         "Create an uptime monitor for my website.",
@@ -1063,6 +1169,11 @@
             ]
           }
         }
+      ],
+      "screenshotCaptions": [
+        "Monitors list with three website monitors, all showing Operational.",
+        "Monitor detail page for a website monitor with target, interval and last check.",
+        "Project home with counts of monitors up, down, disabled and total."
       ]
     },
     {
@@ -1075,8 +1186,10 @@
       "termsUrl": "https://videofy.now/terms",
       "supportUrl": null,
       "supportEmail": "support@videofy.now",
-      "shortDescription": "Describe a marketing video in one sentence and Videofy builds and edits it.",
-      "connectorDescription": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "shortDescription": "Marketing video: describe it in one sentence, then it is planned and edited.",
+      "leadTerm": "Marketing video",
+      "leadAction": "describe a video in one sentence and have it planned and edited",
+      "connectorDescription": "Marketing video: describe a video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
       "asks": [
         "Make a marketing video for my product from one sentence."
       ],
@@ -1104,8 +1217,10 @@
       "termsUrl": "https://voicelabs.now/terms",
       "supportUrl": "https://voicelabs.now/support",
       "supportEmail": null,
-      "shortDescription": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
-      "connectorDescription": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+      "shortDescription": "Text to speech: generate speech from text in your voices, transcribe audio.",
+      "leadTerm": "Text to speech",
+      "leadAction": "generate speech from text in your voices and transcribe audio",
+      "connectorDescription": "Text to speech: generate speech from text in your voices, clone voices and transcribe audio with VoiceLabs.",
       "asks": [
         "Read this text aloud in my voice.",
         "Transcribe this audio file.",

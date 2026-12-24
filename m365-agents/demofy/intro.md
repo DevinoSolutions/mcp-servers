@@ -1,6 +1,6 @@
 # Demofy
 
-Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.
+Product demo videos: turn a URL and one line of intent into a narrated demo video, and manage your Demofy demos, projects and voices.
 
 ## What you can ask Copilot
 

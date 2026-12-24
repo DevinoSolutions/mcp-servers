@@ -2,7 +2,7 @@
   "name": "voicelabs",
   "displayName": "VoiceLabs",
   "version": "1.0.0",
-  "description": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+  "description": "Text to speech: generate speech from text in your voices, clone voices and transcribe audio with VoiceLabs.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,12 @@
   "privacyPolicyUrl": "https://voicelabs.now/privacy",
   "license": "MIT",
   "keywords": [
-    "voicelabs",
     "text-to-speech",
+    "voice-cloning",
     "transcription",
-    "voice",
+    "speech-generation",
+    "voiceover",
+    "voicelabs",
     "mcp"
   ],
   "logo": "assets/logo.png"

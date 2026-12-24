@@ -2,7 +2,7 @@
   "name": "shorty",
   "displayName": "Shorty",
   "version": "1.0.0",
-  "description": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+  "description": "Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,13 @@
   "privacyPolicyUrl": "https://aishorty.com/privacy",
   "license": "MIT",
   "keywords": [
-    "shorty",
-    "summaries",
+    "video-summary",
+    "summarizer",
     "transcription",
-    "video",
+    "youtube-summarizer",
+    "podcast-transcript",
+    "subtitles",
+    "shorty",
     "mcp"
   ],
   "logo": "assets/logo.png"

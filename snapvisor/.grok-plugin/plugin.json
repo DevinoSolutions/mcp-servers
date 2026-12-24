@@ -2,7 +2,7 @@
   "name": "snapvisor",
   "displayName": "SnapVisor",
   "version": "1.0.0",
-  "description": "Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.",
+  "description": "Visual regression testing: review builds, approve or reject screenshot changes, and manage SnapVisor projects.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,11 @@
   "privacyPolicyUrl": "https://snapvisor.io/privacy",
   "license": "MIT",
   "keywords": [
-    "snapvisor",
-    "testing",
     "visual-regression",
-    "ci",
+    "visual-testing",
+    "screenshot-diffs",
+    "ui-testing",
+    "snapvisor",
     "mcp"
   ],
   "logo": "assets/logo.png"

@@ -1,6 +1,6 @@
 # SnapVisor
 
-Review visual regression builds, approve or reject screenshot changes, and manage SnapVisor projects.
+Visual regression testing: review builds, approve or reject screenshot changes, and manage SnapVisor projects.
 
 ## What you can ask Copilot
 

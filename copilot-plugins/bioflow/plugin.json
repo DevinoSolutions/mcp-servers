@@ -11,10 +11,12 @@
   "repository": "https://github.com/DevinoSolutions/mcp-servers",
   "license": "MIT",
   "keywords": [
-    "bioflow",
     "link-in-bio",
-    "marketing",
-    "creator",
+    "bio-page",
+    "bio-link",
+    "page-analytics",
+    "signups",
+    "bioflow",
     "mcp"
   ]
 }

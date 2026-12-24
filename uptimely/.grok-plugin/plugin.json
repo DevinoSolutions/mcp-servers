@@ -2,7 +2,7 @@
   "name": "uptimely",
   "displayName": "Uptimely",
   "version": "1.0.0",
-  "description": "Manage uptime monitors, incidents and status pages, and read check results, in Uptimely.",
+  "description": "Uptime monitoring: manage monitors, incidents, alerts and status pages, and read check results, in Uptimely.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"
@@ -12,10 +12,12 @@
   "privacyPolicyUrl": "https://getuptimely.com/privacy",
   "license": "MIT",
   "keywords": [
+    "uptime-monitoring",
+    "website-monitoring",
+    "incident-management",
+    "status-page",
+    "alerts",
     "uptimely",
-    "uptime",
-    "incidents",
-    "status-pages",
     "mcp"
   ],
   "logo": "assets/logo.png"

@@ -1,6 +1,6 @@
 # Sendly
 
-Send transactional email, run campaigns, and manage contacts, lists and segments in Sendly.
+Transactional email and campaigns: send email, run campaigns, and manage contacts, lists and segments in Sendly.
 
 ## What you can ask Copilot
 
