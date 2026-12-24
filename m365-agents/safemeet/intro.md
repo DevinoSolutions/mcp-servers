@@ -1,6 +1,6 @@
 # SafeMeet
 
-Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.
+Anonymous text chat: find a one-to-one chat with strangers, read and reply, leave, report or block, and manage your account in SafeMeet.
 
 ## What you can ask Copilot
 

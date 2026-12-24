@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "voicelabs",
   "version": "1.0.0",
-  "description": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+  "description": "Text to speech: generate speech from text in your voices, clone voices and transcribe audio with VoiceLabs.",
   "author": {
     "name": "Devino Solutions",
     "url": "https://devino.ca"

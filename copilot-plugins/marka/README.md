@@ -1,6 +1,6 @@
 # Marka plugin for GitHub Copilot CLI
 
-Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.
+Online marketplace: search, draft and publish Marka listings, run orders and shipping, manage billing and connected marketplaces, and contact support.
 
 The plugin adds the hosted Marka MCP server (`https://joinmarka.com/api/mcp`, Streamable HTTP) to Copilot CLI, plus 3 skills for common tasks. Nothing runs locally and there is no API key to configure.
 

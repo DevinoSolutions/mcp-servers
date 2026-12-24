@@ -1,8 +1,8 @@
 {
   "name": "dodomain",
-  "displayName": "doDomain",
+  "displayName": "DoDomain",
   "version": "1.0.0",
-  "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.",
+  "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from DoDomain.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca"

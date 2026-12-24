@@ -3,17 +3,18 @@
 `copilot-plugins/<server>` is a Copilot CLI plugin (the format is described at
 https://docs.github.com/en/copilot/reference/plugin-and-marketplace-reference) and
 `.github/plugin/marketplace.json` (marketplace name `devino`) lists them. The packages for GetItDone,
-Caly, SuperBooks, Postify, SnapVisor, Uptimely, upAPI, Notifly, Sendly and doDomain were written by hand;
+Caly, SuperBooks, Postify, SnapVisor, Uptimely, upAPI, Notifly, Sendly and DoDomain were written by hand;
 this script writes the packages for the other ten products from files that already exist in the repo, so
 the wording is never re-typed:
 
   <server>/mcp.json                          -> copilot-plugins/<server>/mcp.json (same URL, with
                                                 "type": "streamable-http", the shape the hand-written
                                                 packages use)
-  <server>/README.md                         -> description (first paragraph), product URL ("- Product:"),
-                                                "How the tools appear" and "Links" sections, copied unchanged
-  <server>/.cursor-plugin/plugin.json        -> version and keywords (a server without a Cursor plugin, such
-     or antigravity-plugins/<server>/plugin.json    as Pubfly, falls back to its Antigravity manifest; the
+  <server>/README.md                         -> product URL ("- Product:"), "How the tools appear" and
+                                                "Links" sections, copied unchanged
+  <server>/.cursor-plugin/plugin.json        -> description, version and keywords, so the Cursor, Grok and
+     or antigravity-plugins/<server>/plugin.json    Copilot CLI listings carry the same copy (a server without a
+                                                Cursor plugin falls back to its Antigravity manifest; the
                                                 "antigravity" keyword is dropped)
   <server>/skills/*/SKILL.md                 -> copilot-plugins/<server>/skills/*/SKILL.md (a server without
      or antigravity-plugins/<server>/skills/...     its own skills folder, such as SafeMeet and Marka, uses its
@@ -74,9 +75,6 @@ for slug in SERVERS:
     url = mcp[slug]["url"]
 
     # README pieces
-    head = readme.split("\n## ", 1)[0]
-    paragraphs = [p.strip() for p in head.split("\n\n")[1:] if p.strip() and not p.startswith(("![", "- "))]
-    description = paragraphs[0]
     product = re.search(r"^- Product:\s*(\S+)", readme, re.M).group(1)
     how = readme.split("## How the tools appear", 1)[1].split("\n## ", 1)[0].strip()
     links = readme.split("## Links", 1)[1].strip().split("\n\n")[0].strip()
@@ -85,6 +83,7 @@ for slug in SERVERS:
     cursor_manifest = ROOT / slug / ".cursor-plugin" / "plugin.json"
     antigravity_manifest = ROOT / "antigravity-plugins" / slug / "plugin.json"
     manifest = load(cursor_manifest if cursor_manifest.exists() else antigravity_manifest)
+    description = manifest["description"]
     keywords = [k for k in manifest["keywords"] if k != "antigravity"]
     version = manifest["version"]
 

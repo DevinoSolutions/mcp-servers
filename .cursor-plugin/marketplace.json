@@ -99,7 +99,7 @@
     {
       "name": "dodomain",
       "source": "dodomain",
-      "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.",
+      "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from DoDomain.",
       "keywords": [
         "custom-domain",
         "dns-setup",
@@ -153,6 +153,35 @@
         "tasks",
         "project-management",
         "teams"
+      ]
+    },
+    {
+      "name": "marka",
+      "source": "marka",
+      "description": "Online marketplace: search, draft and publish Marka listings, run orders and shipping, manage billing and connected marketplaces, and contact support.",
+      "keywords": [
+        "online-marketplace",
+        "marketplace-listings",
+        "online-selling",
+        "order-management",
+        "shipping",
+        "marka",
+        "mcp"
+      ],
+      "version": "1.0.0",
+      "author": {
+        "name": "Devino Solutions",
+        "email": "support@devino.ca"
+      },
+      "homepage": "https://docs.joinmarka.com/docs/mcp",
+      "repository": "https://github.com/DevinoSolutions/mcp-servers",
+      "license": "MIT",
+      "logo": "marka/assets/logo.png",
+      "category": "marketing",
+      "tags": [
+        "marketplace",
+        "ecommerce",
+        "shipping"
       ]
     },
     {
@@ -213,6 +242,64 @@
         "social-media",
         "scheduling",
         "marketing"
+      ]
+    },
+    {
+      "name": "pubfly",
+      "source": "pubfly",
+      "description": "App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.",
+      "keywords": [
+        "app-store-releases",
+        "app-store-release",
+        "google-play-console",
+        "app-store-connect",
+        "testflight",
+        "store-listing",
+        "pubfly",
+        "mcp"
+      ],
+      "version": "1.0.0",
+      "author": {
+        "name": "Devino Solutions",
+        "email": "support@devino.ca"
+      },
+      "homepage": "https://pubfly.io/docs/mcp",
+      "repository": "https://github.com/DevinoSolutions/mcp-servers",
+      "license": "MIT",
+      "logo": "pubfly/assets/logo.png",
+      "category": "developer-tools",
+      "tags": [
+        "app-store",
+        "google-play",
+        "releases"
+      ]
+    },
+    {
+      "name": "safemeet",
+      "source": "safemeet",
+      "description": "Anonymous text chat: find a one-to-one chat with strangers, read and reply, leave, report or block, and manage your account in SafeMeet.",
+      "keywords": [
+        "anonymous-chat",
+        "text-chat",
+        "one-to-one-chat",
+        "report-and-block",
+        "safemeet",
+        "mcp"
+      ],
+      "version": "1.0.0",
+      "author": {
+        "name": "Devino Solutions",
+        "email": "support@devino.ca"
+      },
+      "homepage": "https://safemeet.now/docs/agents",
+      "repository": "https://github.com/DevinoSolutions/mcp-servers",
+      "license": "MIT",
+      "logo": "safemeet/assets/logo.png",
+      "category": "communication",
+      "tags": [
+        "chat",
+        "anonymous",
+        "social"
       ]
     },
     {

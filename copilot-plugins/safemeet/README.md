@@ -1,6 +1,6 @@
 # SafeMeet plugin for GitHub Copilot CLI
 
-Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.
+Anonymous text chat: find a one-to-one chat with strangers, read and reply, leave, report or block, and manage your account in SafeMeet.
 
 The plugin adds the hosted SafeMeet MCP server (`https://app.safemeet.now/api/mcp`, Streamable HTTP) to Copilot CLI, plus 2 skills for common tasks. Nothing runs locally and there is no API key to configure.
 

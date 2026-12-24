@@ -1,6 +1,6 @@
 # Marka
 
-Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.
+Online marketplace: search, draft and publish Marka listings, run orders and shipping, manage billing and connected marketplaces, and contact support.
 
 ## What you can ask Copilot
 

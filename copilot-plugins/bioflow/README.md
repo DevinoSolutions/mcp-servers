@@ -1,6 +1,6 @@
 # BioFlow plugin for GitHub Copilot CLI
 
-Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.
+Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.
 
 The plugin adds the hosted BioFlow MCP server (`https://app.getbioflow.com/api/mcp`, Streamable HTTP) to Copilot CLI, plus 3 skills for common tasks. Nothing runs locally and there is no API key to configure.
 

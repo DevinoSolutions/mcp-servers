@@ -1,0 +1,149 @@
+{
+  "$comment": "Pinned legal wording of every built Microsoft 365 Copilot package: the manifest developer block and the long-description text from '**How it works**' to the end (product name written as {name}). scripts/test_marketplace_seo.py fails when either changes. Edit this file only when the legal wording is meant to change, in a commit that says so.",
+  "packages": {
+    "bioflow": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://getbioflow.com",
+        "privacyUrl": "https://app.getbioflow.com/privacy",
+        "termsOfUseUrl": "https://app.getbioflow.com/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://getbioflow.com).\n\nSupport: https://app.getbioflow.com/support\nPrivacy policy: https://app.getbioflow.com/privacy\nTerms of use: https://app.getbioflow.com/terms\n"
+    },
+    "caly": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://trycaly.com",
+        "privacyUrl": "https://trycaly.com/privacy/",
+        "termsOfUseUrl": "https://trycaly.com/terms/"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://trycaly.com).\n\nSupport: https://trycaly.com/support/\nPrivacy policy: https://trycaly.com/privacy/\nTerms of use: https://trycaly.com/terms/\n"
+    },
+    "demofy": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://demofy.io",
+        "privacyUrl": "https://demofy.io/privacy",
+        "termsOfUseUrl": "https://demofy.io/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://demofy.io).\n\nSupport: https://demofy.io/support\nPrivacy policy: https://demofy.io/privacy\nTerms of use: https://demofy.io/terms\n"
+    },
+    "dodomain": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://dodomain.io",
+        "privacyUrl": "https://dodomain.io/privacy",
+        "termsOfUseUrl": "https://dodomain.io/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://dodomain.io).\n\nSupport: https://app.dodomain.io/support\nPrivacy policy: https://dodomain.io/privacy\nTerms of use: https://dodomain.io/terms\n"
+    },
+    "getitdone": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://nowgetitdone.com",
+        "privacyUrl": "https://nowgetitdone.com/privacy",
+        "termsOfUseUrl": "https://nowgetitdone.com/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://nowgetitdone.com).\n\nSupport: https://app.nowgetitdone.com/support\nPrivacy policy: https://nowgetitdone.com/privacy\nTerms of use: https://nowgetitdone.com/terms\n"
+    },
+    "marka": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://joinmarka.com/en",
+        "privacyUrl": "https://joinmarka.com/en/privacy",
+        "termsOfUseUrl": "https://joinmarka.com/en/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://joinmarka.com/en).\n\nSupport: https://joinmarka.com/en/support\nPrivacy policy: https://joinmarka.com/en/privacy\nTerms of use: https://joinmarka.com/en/terms\n"
+    },
+    "notifly": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://notifly.io",
+        "privacyUrl": "https://notifly.io/privacy",
+        "termsOfUseUrl": "https://notifly.io/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://notifly.io).\n\nSupport: https://app.notifly.io/support\nPrivacy policy: https://notifly.io/privacy\nTerms of use: https://notifly.io/terms\n"
+    },
+    "postify": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://usepostify.com",
+        "privacyUrl": "https://usepostify.com/privacy",
+        "termsOfUseUrl": "https://usepostify.com/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://usepostify.com).\n\nSupport: https://app.usepostify.com/support\nPrivacy policy: https://usepostify.com/privacy\nTerms of use: https://usepostify.com/terms\n"
+    },
+    "pubfly": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://pubfly.io",
+        "privacyUrl": "https://pubfly.io/privacy",
+        "termsOfUseUrl": "https://pubfly.io/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://pubfly.io).\n\nSupport: https://app.pubfly.io/support\nPrivacy policy: https://pubfly.io/privacy\nTerms of use: https://pubfly.io/terms\n"
+    },
+    "safemeet": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://safemeet.now",
+        "privacyUrl": "https://safemeet.now/privacy",
+        "termsOfUseUrl": "https://safemeet.now/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://safemeet.now).\n\nSupport: https://app.safemeet.now/support\nPrivacy policy: https://safemeet.now/privacy\nTerms of use: https://safemeet.now/terms\n"
+    },
+    "sendly": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://sendly.now",
+        "privacyUrl": "https://sendly.now/privacy",
+        "termsOfUseUrl": "https://sendly.now/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://sendly.now).\n\nSupport: https://app.sendly.now/support\nPrivacy policy: https://sendly.now/privacy\nTerms of use: https://sendly.now/terms\n"
+    },
+    "shorty": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://aishorty.com",
+        "privacyUrl": "https://aishorty.com/privacy",
+        "termsOfUseUrl": "https://aishorty.com/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://aishorty.com).\n\nSupport: https://aishorty.com/support\nPrivacy policy: https://aishorty.com/privacy\nTerms of use: https://aishorty.com/terms\n"
+    },
+    "snapvisor": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://snapvisor.io",
+        "privacyUrl": "https://snapvisor.io/privacy",
+        "termsOfUseUrl": "https://snapvisor.io/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://snapvisor.io).\n\nSupport: https://snapvisor.io/support\nPrivacy policy: https://snapvisor.io/privacy\nTerms of use: https://snapvisor.io/terms\n"
+    },
+    "superbooks": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://superbooks.io",
+        "privacyUrl": "https://superbooks.io/privacy/",
+        "termsOfUseUrl": "https://superbooks.io/terms/"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://superbooks.io).\n\nSupport: https://app.superbooks.io/en/support\nPrivacy policy: https://superbooks.io/privacy/\nTerms of use: https://superbooks.io/terms/\n"
+    },
+    "uptimely": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://getuptimely.com",
+        "privacyUrl": "https://getuptimely.com/privacy",
+        "termsOfUseUrl": "https://getuptimely.com/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://getuptimely.com).\n\nSupport: https://app.getuptimely.com/support\nPrivacy policy: https://getuptimely.com/privacy\nTerms of use: https://getuptimely.com/terms\n"
+    },
+    "voicelabs": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://voicelabs.now",
+        "privacyUrl": "https://voicelabs.now/privacy",
+        "termsOfUseUrl": "https://voicelabs.now/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://voicelabs.now).\n\nSupport: https://voicelabs.now/support\nPrivacy policy: https://voicelabs.now/privacy\nTerms of use: https://voicelabs.now/terms\n"
+    }
+  }
+}

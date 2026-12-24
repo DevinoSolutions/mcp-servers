@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unotes",
   "version": "1.0.0",
-  "description": "Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.",
+  "description": "University course materials: search past exams, assignments, lab reports and lecture notes, plus your uNotes flashcards and quizzes.",
   "author": {
     "name": "Devino Solutions",
     "url": "https://devino.ca"

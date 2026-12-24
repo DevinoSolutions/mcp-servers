@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shorty",
   "version": "1.0.0",
-  "description": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+  "description": "Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.",
   "author": {
     "name": "Devino Solutions",
     "url": "https://devino.ca"

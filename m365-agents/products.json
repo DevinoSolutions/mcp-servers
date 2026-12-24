@@ -227,7 +227,7 @@
     },
     {
       "slug": "dodomain",
-      "displayName": "doDomain",
+      "displayName": "DoDomain",
       "appId": "b3a9c2d3-7c01-511d-98ae-ccda231c1cc3",
       "mcpUrl": "https://app.dodomain.io/api/mcp",
       "productUrl": "https://dodomain.io",
@@ -238,7 +238,7 @@
       "shortDescription": "Custom domains: guided DNS setup and verification for your customers.",
       "leadTerm": "Custom domains",
       "leadAction": "connect your customers' domains with guided DNS setup and verification",
-      "connectorDescription": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.",
+      "connectorDescription": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from DoDomain.",
       "asks": [
         "Start connecting my customer's custom domain to my product.",
         "Check whether the DNS records for this domain are verified.",
@@ -378,7 +378,7 @@
       "shortDescription": "Online marketplace: search, draft and publish listings, run orders, shipping.",
       "leadTerm": "Online marketplace",
       "leadAction": "search, draft and publish listings and run orders and shipping",
-      "connectorDescription": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+      "connectorDescription": "Online marketplace: search, draft and publish Marka listings, run orders and shipping, manage billing and connected marketplaces, and contact support.",
       "asks": [
         "Search Marka listings for a product.",
         "Draft a new listing and publish it.",
@@ -587,10 +587,10 @@
       "termsUrl": "https://pubfly.io/terms",
       "supportUrl": "https://app.pubfly.io/support",
       "supportEmail": "hello@devino.ca",
-      "shortDescription": "App store releases: check Google Play, App Store and Microsoft Store status.",
+      "shortDescription": "Store releases: check status on Google Play, Apple and Microsoft stores.",
       "leadTerm": "App store releases",
       "leadAction": "check Google Play, App Store and Microsoft Store release status",
-      "connectorDescription": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.",
+      "connectorDescription": "App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.",
       "asks": [
         "What is the release status of my apps in each store?",
         "Show my store listings and screenshots.",
@@ -661,7 +661,7 @@
       "shortDescription": "Anonymous text chat: find a one-to-one chat, read and reply, report or block.",
       "leadTerm": "Anonymous text chat",
       "leadAction": "find a one-to-one chat, read and reply, report or block",
-      "connectorDescription": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+      "connectorDescription": "Anonymous text chat: find a one-to-one chat with strangers, read and reply, leave, report or block, and manage your account in SafeMeet.",
       "asks": [
         "Find me a chat.",
         "Show the new messages in my chat and reply.",

@@ -1,6 +1,6 @@
 # uNotes plugin for GitHub Copilot CLI
 
-Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.
+University course materials: search past exams, assignments, lab reports and lecture notes, plus your uNotes flashcards and quizzes.
 
 The plugin adds the hosted uNotes MCP server (`https://unotes.net/api/mcp`, Streamable HTTP) to Copilot CLI, plus 3 skills for common tasks. Nothing runs locally and there is no API key to configure.
 

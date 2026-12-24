@@ -1,6 +1,6 @@
 # VoiceLabs plugin for GitHub Copilot CLI
 
-Generate speech from text in your voices and transcribe audio with VoiceLabs.
+Text to speech: generate speech from text in your voices, clone voices and transcribe audio with VoiceLabs.
 
 The plugin adds the hosted VoiceLabs MCP server (`https://app.voicelabs.now/api/mcp`, Streamable HTTP) to Copilot CLI, plus 3 skills for common tasks. Nothing runs locally and there is no API key to configure.
 

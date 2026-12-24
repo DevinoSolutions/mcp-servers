@@ -1,20 +1,20 @@
 ---
 name: preflighting-domains
-description: "Pre-flights a domain in doDomain before anyone touches DNS: finds who runs DNS, the DNS provider and registrable zone, and whether the domain qualifies for one-click connect. Use when the user asks 'who runs DNS for shop.acme.com', 'can this domain do one-click connect', 'which DNS provider does this domain use', 'check this domain', 'how hard is it to connect this custom domain', or wants a DNS lookup before onboarding a customer domain. Read-only."
+description: "Pre-flights a domain in DoDomain before anyone touches DNS: finds who runs DNS, the DNS provider and registrable zone, and whether the domain qualifies for one-click connect. Use when the user asks 'who runs DNS for shop.acme.com', 'can this domain do one-click connect', 'which DNS provider does this domain use', 'check this domain', 'how hard is it to connect this custom domain', or wants a DNS lookup before onboarding a customer domain. Read-only."
 ---
 
-# doDomain domain pre-flight
+# DoDomain domain pre-flight
 
 Tell the user what connecting a domain will involve before a connect session is created. This skill only reads public DNS and team state; it creates nothing and uses no quota.
 
 ## Connecting and calling the tools
 
-Every tool in this skill comes from the `dodomain` MCP server, the doDomain connector, and is written here as `dodomain:<tool>`.
+Every tool in this skill comes from the `dodomain` MCP server, the DoDomain connector, and is written here as `dodomain:<tool>`.
 
 - **Tools listed by name:** call them directly, for example `dodomain:check_domain`.
 - **Only `dodomain:search_tools` and `dodomain:execute_typescript` listed (Code Mode, the default):** call `dodomain:search_tools` first, then call each tool inside `dodomain:execute_typescript` as `external_<tool>` (for example `external_check_domain`); the program must `return` its result. Scopes, confirmations and gates are identical on both surfaces.
-- **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `dodomain:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects doDomain and approves that scope.
-- **No `dodomain` tools at all:** doDomain is not connected yet. Add the server as shown in https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain#install; it signs in with OAuth on first use.
+- **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `dodomain:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects DoDomain and approves that scope.
+- **No `dodomain` tools at all:** DoDomain is not connected yet. Add the server as shown in https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain#install; it signs in with OAuth on first use.
 
 ## Tools you will use
 

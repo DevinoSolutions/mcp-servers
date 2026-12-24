@@ -13,8 +13,8 @@
     "short": "Pubfly"
   },
   "description": {
-    "short": "App store releases: check Google Play, App Store and Microsoft Store status.",
-    "full": "App store releases: use Pubfly in Microsoft 365 Copilot to check Google Play, App Store and Microsoft Store release status.\n\n**Ask Copilot to:**\n- What is the release status of my apps in each store?\n- Show my store listings and screenshots.\n- Give me the TestFlight overview for my iOS app.\n- Is App Review waiting on me for anything?\n\n**What it does:** Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Pubfly remote MCP server over HTTPS.\n- You sign in to your own Pubfly account with OAuth and approve the access Copilot gets.\n- Pubfly is built and run by Devino Solutions.\n\nYou need an account with Pubfly to use it (https://pubfly.io).\n\nSupport: https://app.pubfly.io/support\nPrivacy policy: https://pubfly.io/privacy\nTerms of use: https://pubfly.io/terms\n"
+    "short": "Store releases: check status on Google Play, Apple and Microsoft stores.",
+    "full": "App store releases: use Pubfly in Microsoft 365 Copilot to check Google Play, App Store and Microsoft Store release status.\n\n**Ask Copilot to:**\n- What is the release status of my apps in each store?\n- Show my store listings and screenshots.\n- Give me the TestFlight overview for my iOS app.\n- Is App Review waiting on me for anything?\n\n**What it does:** App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.\n\n**How it works**\n- Microsoft 365 Copilot connects to the Pubfly remote MCP server over HTTPS.\n- You sign in to your own Pubfly account with OAuth and approve the access Copilot gets.\n- Pubfly is built and run by Devino Solutions.\n\nYou need an account with Pubfly to use it (https://pubfly.io).\n\nSupport: https://app.pubfly.io/support\nPrivacy policy: https://pubfly.io/privacy\nTerms of use: https://pubfly.io/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -25,7 +25,7 @@
     {
       "id": "pubfly",
       "displayName": "Pubfly",
-      "description": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.",
+      "description": "App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://app.pubfly.io/api/mcp",

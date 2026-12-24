@@ -1,8 +1,8 @@
-# doDomain MCP server
+# DoDomain MCP server
 
-Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.
+Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from DoDomain.
 
-![doDomain](assets/logo.png)
+![DoDomain](assets/logo.png)
 
 - Endpoint: `https://app.dodomain.io/api/mcp` (Streamable HTTP, OAuth 2.1)
 - Product: https://dodomain.io
@@ -10,7 +10,7 @@ Connect customers' custom domains to your product: guided DNS setup, verificatio
 
 ## Install
 
-The server is remote, so there is nothing to run locally. It signs you in with OAuth 2.1 (PKCE, dynamic client registration, RFC 9728 metadata): the first time your client calls it, a browser window opens on the doDomain sign-in and consent screen, where you choose what the assistant may do.
+The server is remote, so there is nothing to run locally. It signs you in with OAuth 2.1 (PKCE, dynamic client registration, RFC 9728 metadata): the first time your client calls it, a browser window opens on the DoDomain sign-in and consent screen, where you choose what the assistant may do.
 
 **Cursor:** install the `dodomain` plugin from the Cursor Marketplace, or [add the server in one click](https://cursor.com/install-mcp?name=dodomain&config=eyJ1cmwiOiJodHRwczovL2FwcC5kb2RvbWFpbi5pby9hcGkvbWNwIn0%3D), or put this in `~/.cursor/mcp.json`:
 
@@ -24,7 +24,7 @@ The server is remote, so there is nothing to run locally. It signs you in with O
 }
 ```
 
-**Cline:** ask Cline to "install the doDomain MCP server from https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain" (it follows [llms-install.md](llms-install.md)), or add this to `cline_mcp_settings.json`:
+**Cline:** ask Cline to "install the DoDomain MCP server from https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain" (it follows [llms-install.md](llms-install.md)), or add this to `cline_mcp_settings.json`:
 
 ```json
 {
@@ -59,7 +59,7 @@ The server is remote, so there is nothing to run locally. It signs you in with O
 
 ## How the tools appear
 
-The server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typescript`. The assistant calls `search_tools` to see the doDomain operations your sign-in reached, then runs them inside `execute_typescript` as `external_<name>` functions. Every call keeps the same scopes, confirmations and audit log as a direct call. An operation whose scope you did not grant is never declared.
+The server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typescript`. The assistant calls `search_tools` to see the DoDomain operations your sign-in reached, then runs them inside `execute_typescript` as `external_<name>` functions. Every call keeps the same scopes, confirmations and audit log as a direct call. An operation whose scope you did not grant is never declared.
 
 ## Skills (Cursor plugin)
 
