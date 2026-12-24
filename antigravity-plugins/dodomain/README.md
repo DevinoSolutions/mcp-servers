@@ -1,8 +1,8 @@
-# doDomain for Antigravity
+# DoDomain for Antigravity
 
-Connect your customers' custom domains to your product with doDomain: preflight a domain, start a guided DNS connect session, verify records and check health.
+Connect your customers' custom domains to your product with DoDomain: preflight a domain, start a guided DNS connect session, verify records and check health.
 
-This plugin connects [Google Antigravity](https://antigravity.google) to the hosted doDomain MCP server at `https://app.dodomain.io/api/mcp` (Streamable HTTP). There is nothing to run locally and no API key: the first time the agent calls the server, a browser window opens on the doDomain sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. You need an account at https://dodomain.io.
+This plugin connects [Google Antigravity](https://antigravity.google) to the hosted DoDomain MCP server at `https://app.dodomain.io/api/mcp` (Streamable HTTP). There is nothing to run locally and no API key: the first time the agent calls the server, a browser window opens on the DoDomain sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. You need an account at https://dodomain.io.
 
 Skills included: `checking-domain-connections`, `connecting-customer-domains`, `preflighting-domains`.
 
@@ -24,7 +24,7 @@ Or clone the repository and run `agy plugin install ./antigravity-plugins/dodoma
 
 ## How the tools appear
 
-The server runs in Code Mode: it exposes `search_tools` and `execute_typescript`. The agent calls `search_tools` to see the doDomain operations your sign-in reached, then runs them inside `execute_typescript` as `external_<name>` functions, with the same scopes, confirmations and audit log as a direct call.
+The server runs in Code Mode: it exposes `search_tools` and `execute_typescript`. The agent calls `search_tools` to see the DoDomain operations your sign-in reached, then runs them inside `execute_typescript` as `external_<name>` functions, with the same scopes, confirmations and audit log as a direct call.
 
 ## Support
 

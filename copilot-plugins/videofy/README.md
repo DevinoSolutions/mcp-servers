@@ -1,6 +1,6 @@
 # Videofy plugin for GitHub Copilot CLI
 
-Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.
+Marketing video: describe a video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.
 
 The plugin adds the hosted Videofy MCP server (`https://app.videofy.now/api/mcp`, Streamable HTTP) to Copilot CLI. Nothing runs locally and there is no API key to configure.
 

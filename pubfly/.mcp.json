@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pubfly": {
+      "type": "http",
+      "url": "https://app.pubfly.io/api/mcp"
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bioflow",
   "version": "1.0.0",
-  "description": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+  "description": "Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.",
   "author": {
     "name": "Devino Solutions",
     "url": "https://devino.ca"

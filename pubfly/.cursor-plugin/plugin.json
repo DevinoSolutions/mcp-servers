@@ -1,0 +1,30 @@
+{
+  "name": "pubfly",
+  "displayName": "Pubfly",
+  "description": "App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca"
+  },
+  "homepage": "https://pubfly.io/docs/mcp",
+  "repository": "https://github.com/DevinoSolutions/mcp-servers",
+  "license": "MIT",
+  "keywords": [
+    "app-store-releases",
+    "app-store-release",
+    "google-play-console",
+    "app-store-connect",
+    "testflight",
+    "store-listing",
+    "pubfly",
+    "mcp"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "app-store",
+    "google-play",
+    "releases"
+  ],
+  "logo": "assets/logo.png"
+}

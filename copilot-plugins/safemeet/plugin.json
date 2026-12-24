@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "safemeet",
   "version": "1.0.0",
-  "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+  "description": "Anonymous text chat: find a one-to-one chat with strangers, read and reply, leave, report or block, and manage your account in SafeMeet.",
   "author": {
     "name": "Devino Solutions",
     "url": "https://devino.ca"

@@ -96,8 +96,8 @@
     },
     {
       "name": "dodomain",
-      "displayName": "doDomain",
-      "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.",
+      "displayName": "DoDomain",
+      "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from DoDomain.",
       "mcpUrl": "https://app.dodomain.io/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain",
       "homepage": "https://dodomain.io/docs/connecting-ai-assistants",
@@ -107,7 +107,7 @@
         "vscode": "https://insiders.vscode.dev/redirect/mcp/install?name=dodomain&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.dodomain.io%2Fapi%2Fmcp%22%7D",
         "vscodeDeeplink": "vscode:mcp/install?%7B%22name%22%3A%22dodomain%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.dodomain.io%2Fapi%2Fmcp%22%7D",
         "kiro": "https://kiro.dev/launch/mcp/add?name=dodomain&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.dodomain.io%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D",
-        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6ImRvRG9tYWluIiwiYmFzZVVybCI6Imh0dHBzOi8vYXBwLmRvZG9tYWluLmlvL2FwaS9tY3AifQ%3D%3D",
+        "replit": "https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IkRvRG9tYWluIiwiYmFzZVVybCI6Imh0dHBzOi8vYXBwLmRvZG9tYWluLmlvL2FwaS9tY3AifQ%3D%3D",
         "claudeDirectory": {
           "url": "https://claude.ai/directory/dodomain",
           "verified": true
@@ -155,7 +155,7 @@
     {
       "name": "marka",
       "displayName": "Marka",
-      "description": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+      "description": "Online marketplace: search, draft and publish Marka listings, run orders and shipping, manage billing and connected marketplaces, and contact support.",
       "mcpUrl": "https://joinmarka.com/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/marka",
       "homepage": "https://docs.joinmarka.com/docs/mcp",
@@ -245,7 +245,7 @@
     {
       "name": "pubfly",
       "displayName": "Pubfly",
-      "description": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.",
+      "description": "App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.",
       "mcpUrl": "https://app.pubfly.io/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/pubfly",
       "homepage": "https://pubfly.io/docs/mcp",
@@ -276,7 +276,7 @@
     {
       "name": "safemeet",
       "displayName": "SafeMeet",
-      "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+      "description": "Anonymous text chat: find a one-to-one chat with strangers, read and reply, leave, report or block, and manage your account in SafeMeet.",
       "mcpUrl": "https://app.safemeet.now/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/safemeet",
       "homepage": "https://safemeet.now/docs/agents",

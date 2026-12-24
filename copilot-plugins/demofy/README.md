@@ -1,6 +1,6 @@
 # Demofy plugin for GitHub Copilot CLI
 
-Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.
+Product demo videos: turn a URL and one line of intent into a narrated demo video, and manage your Demofy demos, projects and voices.
 
 The plugin adds the hosted Demofy MCP server (`https://app.demofy.io/api/mcp`, Streamable HTTP) to Copilot CLI, plus 3 skills for common tasks. Nothing runs locally and there is no API key to configure.
 

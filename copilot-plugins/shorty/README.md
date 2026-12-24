@@ -1,6 +1,6 @@
 # Shorty plugin for GitHub Copilot CLI
 
-Summarize and transcribe videos, audio files, documents and web pages with Shorty.
+Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.
 
 The plugin adds the hosted Shorty MCP server (`https://aishorty.com/api/mcp`, Streamable HTTP) to Copilot CLI, plus 3 skills for common tasks. Nothing runs locally and there is no API key to configure.
 

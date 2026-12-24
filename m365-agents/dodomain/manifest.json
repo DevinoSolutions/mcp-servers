@@ -10,11 +10,11 @@
     "termsOfUseUrl": "https://dodomain.io/terms"
   },
   "name": {
-    "short": "doDomain"
+    "short": "DoDomain"
   },
   "description": {
     "short": "Custom domains: guided DNS setup and verification for your customers.",
-    "full": "Custom domains: use doDomain in Microsoft 365 Copilot to connect your customers' domains with guided DNS setup and verification.\n\n**Ask Copilot to:**\n- Start connecting my customer's custom domain to my product.\n- Check whether the DNS records for this domain are verified.\n- Show the certificate status for my connected domains.\n\n**What it does:** Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.\n\n**How it works**\n- Microsoft 365 Copilot connects to the doDomain remote MCP server over HTTPS.\n- You sign in to your own doDomain account with OAuth and approve the access Copilot gets.\n- doDomain is built and run by Devino Solutions.\n\nYou need an account with doDomain to use it (https://dodomain.io).\n\nSupport: https://app.dodomain.io/support\nPrivacy policy: https://dodomain.io/privacy\nTerms of use: https://dodomain.io/terms\n"
+    "full": "Custom domains: use DoDomain in Microsoft 365 Copilot to connect your customers' domains with guided DNS setup and verification.\n\n**Ask Copilot to:**\n- Start connecting my customer's custom domain to my product.\n- Check whether the DNS records for this domain are verified.\n- Show the certificate status for my connected domains.\n\n**What it does:** Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from DoDomain.\n\n**How it works**\n- Microsoft 365 Copilot connects to the DoDomain remote MCP server over HTTPS.\n- You sign in to your own DoDomain account with OAuth and approve the access Copilot gets.\n- DoDomain is built and run by Devino Solutions.\n\nYou need an account with DoDomain to use it (https://dodomain.io).\n\nSupport: https://app.dodomain.io/support\nPrivacy policy: https://dodomain.io/privacy\nTerms of use: https://dodomain.io/terms\n"
   },
   "icons": {
     "outline": "Outline.png",
@@ -24,8 +24,8 @@
   "agentConnectors": [
     {
       "id": "dodomain",
-      "displayName": "doDomain",
-      "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.",
+      "displayName": "DoDomain",
+      "description": "Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from DoDomain.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://app.dodomain.io/api/mcp",

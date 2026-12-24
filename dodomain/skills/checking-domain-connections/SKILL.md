@@ -1,20 +1,20 @@
 ---
 name: checking-domain-connections
-description: "Reviews the DNS health of existing doDomain connections and queues rechecks after confirmation. Use when the user asks 'which of my connected domains are broken', 'is this customer's domain still connected', 'when was this connection last checked', 'recheck the DNS on this connection', 'find domains with DNS drift', or wants a custom domain health report."
+description: "Reviews the DNS health of existing DoDomain connections and queues rechecks after confirmation. Use when the user asks 'which of my connected domains are broken', 'is this customer's domain still connected', 'when was this connection last checked', 'recheck the DNS on this connection', 'find domains with DNS drift', or wants a custom domain health report."
 ---
 
-# doDomain connection health
+# DoDomain connection health
 
 Report which of the team's domain connections are healthy, which are broken, and queue a DNS recheck where the user asks for one.
 
 ## Connecting and calling the tools
 
-Every tool in this skill comes from the `dodomain` MCP server, the doDomain connector, and is written here as `dodomain:<tool>`.
+Every tool in this skill comes from the `dodomain` MCP server, the DoDomain connector, and is written here as `dodomain:<tool>`.
 
 - **Tools listed by name:** call them directly, for example `dodomain:check_domain`.
 - **Only `dodomain:search_tools` and `dodomain:execute_typescript` listed (Code Mode, the default):** call `dodomain:search_tools` first, then call each tool inside `dodomain:execute_typescript` as `external_<tool>` (for example `external_check_domain`); the program must `return` its result. Scopes, confirmations and gates are identical on both surfaces.
-- **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `dodomain:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects doDomain and approves that scope.
-- **No `dodomain` tools at all:** doDomain is not connected yet. Add the server as shown in https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain#install; it signs in with OAuth on first use.
+- **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `dodomain:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects DoDomain and approves that scope.
+- **No `dodomain` tools at all:** DoDomain is not connected yet. Add the server as shown in https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain#install; it signs in with OAuth on first use.
 
 ## Tools you will use
 

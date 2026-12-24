@@ -1,20 +1,20 @@
 ---
 name: connecting-customer-domains
-description: "Starts and follows a doDomain connect session that points a customer's own domain at one of the user's apps, returns the DNS records the customer must add, and verifies them. Use when the user asks to 'start a connect session for shop.acme.com on my app', 'connect my customer's custom domain', 'onboard a customer domain', 'what DNS records does my customer need', 'have the records landed yet', or 'verify the domain'. Creating a session uses monthly connection quota and is confirmed first."
+description: "Starts and follows a DoDomain connect session that points a customer's own domain at one of the user's apps, returns the DNS records the customer must add, and verifies them. Use when the user asks to 'start a connect session for shop.acme.com on my app', 'connect my customer's custom domain', 'onboard a customer domain', 'what DNS records does my customer need', 'have the records landed yet', or 'verify the domain'. Creating a session uses monthly connection quota and is confirmed first."
 ---
 
-# Connect a customer domain with doDomain
+# Connect a customer domain with DoDomain
 
 Walk one domain from a new connect session to verified DNS. Creating a session uses one unit of the plan's monthly connection quota, so confirm before you create one.
 
 ## Connecting and calling the tools
 
-Every tool in this skill comes from the `dodomain` MCP server, the doDomain connector, and is written here as `dodomain:<tool>`.
+Every tool in this skill comes from the `dodomain` MCP server, the DoDomain connector, and is written here as `dodomain:<tool>`.
 
 - **Tools listed by name:** call them directly, for example `dodomain:check_domain`.
 - **Only `dodomain:search_tools` and `dodomain:execute_typescript` listed (Code Mode, the default):** call `dodomain:search_tools` first, then call each tool inside `dodomain:execute_typescript` as `external_<tool>` (for example `external_check_domain`); the program must `return` its result. Scopes, confirmations and gates are identical on both surfaces.
-- **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `dodomain:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects doDomain and approves that scope.
-- **No `dodomain` tools at all:** doDomain is not connected yet. Add the server as shown in https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain#install; it signs in with OAuth on first use.
+- **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `dodomain:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects DoDomain and approves that scope.
+- **No `dodomain` tools at all:** DoDomain is not connected yet. Add the server as shown in https://github.com/DevinoSolutions/mcp-servers/tree/main/dodomain#install; it signs in with OAuth on first use.
 
 ## Tools you will use
 

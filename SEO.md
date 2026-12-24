@@ -10,7 +10,8 @@ Enforced by `scripts/test_marketplace_seo.py` (run `python -m unittest scripts/t
 - Reuse the product's existing wording; do not add a capability that the product's skills, README, tool list or live registry description does not show.
 - No superlatives or unverifiable claims, no competitor names, no pricing wording, no Microsoft product names in app names. Privacy, terms and data-handling statements are not touched by SEO edits.
 - Source of truth: `.cursor-plugin/marketplace.json` + `<slug>/.cursor-plugin/plugin.json` (Cursor), `m365-agents/products.json` (Microsoft; `python scripts/gen_m365_agents.py` regenerates packages and `m365-agents/LISTINGS.md`), `registry/registry-copy.json` (registry; `python scripts/gen_registry_copy.py` renders `registry/REGISTRY_COPY.md`), `seo-terms.json` (terms).
-- `install-links.json`, `.grok-plugin`, `.mcp.json` and `copilot-plugins/` are generated from the Cursor manifests (`gen_install_links.py`, `gen_grok_plugins.py`, `gen_copilot_plugins.py`); regenerate them after any Cursor description change. The Microsoft `connectorDescription` must equal the `install-links.json` description.
+- `install-links.json`, `.grok-plugin`, `.mcp.json` and `copilot-plugins/` are generated from the Cursor manifests (`gen_install_links.py`, `gen_grok_plugins.py`, `gen_copilot_plugins.py`); regenerate them after any Cursor description change. `gen_copilot_plugins.py` takes the description, version and keywords of its ten generated packages (bioflow, demofy, marka, pubfly, safemeet, shorty, statify, unotes, videofy, voicelabs) from the Cursor manifest, so those three surfaces carry the same copy; the ten hand-written Copilot CLI packages keep their own copy. The Microsoft `connectorDescription` must equal the `install-links.json` description, which is the Cursor marketplace description.
+- Product names use the spelling on the product's own site. DoDomain is written "DoDomain" (page title, `og:site_name`, `application-name` and JSON-LD on dodomain.io, checked 2026-12-24), not "doDomain".
 
 ## Cursor (cursor.com/marketplace)
 
@@ -23,7 +24,7 @@ Enforced by `scripts/test_marketplace_seo.py` (run `python -m unittest scripts/t
 | Plugins without `displayName` show their lowercase name on the card; real plugins set `displayName` | INFERRED, so every manifest now sets it | https://cursor.com/marketplace |
 | Skill names and descriptions are searchable, so keep each skill description keyword-led | VERIFIED (search code) | https://cursor.com/marketplace |
 
-Rules we enforce: description 40 to 200 characters and leads with the primary term; 4 to 10 kebab-case keywords including the plugin name; 1 to 5 tags; marketplace entry equals the plugin manifest.
+Rules we enforce: description 40 to 200 characters and leads with the primary term; 4 to 10 kebab-case keywords including the plugin name; 1 to 5 tags; marketplace entry equals the plugin manifest; every product has a plugin folder and a marketplace entry (20 of 20 since Pubfly was added; Marka and SafeMeet already had folders but were not listed) and the plugin's MCP URL equals the product's Microsoft 365 `mcpUrl`.
 
 ## Microsoft 365 Copilot (Partner Center, "Apps and agents for Microsoft 365 and Copilot")
 
@@ -38,7 +39,9 @@ Rules we enforce: description 40 to 200 characters and leads with the primary te
 | Number and length limit of search keywords for these offers | NOT FOUND in the docs (only Business Central documents a limit of 3). We keep 5 or fewer, 40 characters each | unverified |
 | The category list is only shown inside Partner Center; ids such as `productivity` appear in the schema | VERIFIED | https://schema.mp.microsoft.com/schema/listing/2026-11-01 |
 
-Rules we enforce: short description at most 80 characters, ASCII, one sentence ending in a full stop, no URL, no word "app" (the phrase "app store" is allowed), no product name, leads with the primary term; long description at most 4000 characters and 500 words, leads with the primary term, names Microsoft 365 Copilot and lists example prompts; 2 to 5 keywords; at most 2 categories; the four held-back products (videofy, statify, unotes, upapi) stay `build: false`.
+Rules we enforce: short description at most 80 characters, ASCII, one sentence ending in a full stop, no URL, no word "app" anywhere (not even in "App Store"), no product name, leads with the primary term (for Pubfly, whose primary term is "app store releases", with "store releases"); long description at most 4000 characters and 500 words, leads with the primary term, names Microsoft 365 Copilot and lists example prompts; the example prompts, the connector description and the long-description body are scanned for superlatives, pricing words and competitor names; 2 to 5 keywords; at most 2 categories; the four held-back products (videofy, statify, unotes, upapi) stay `build: false`.
+
+Legal wording is pinned: `scripts/legal_snapshot.json` holds, per built package, the manifest `developer` block (name, website, privacy and terms URLs) and the long-description tail from "How it works" to the end (support, privacy and terms lines), with the product name written as `{name}`. `scripts/test_marketplace_seo.py` fails when either changes, so SEO copy edits cannot alter legal text unnoticed. Change the snapshot only in a commit that says the legal wording is meant to change.
 
 Screenshot captions (one line per shot, under 100 characters, only what is visible) live in `products.json` as `screenshotCaptions` and are printed in `m365-agents/LISTINGS.md`. Partner Center has no documented caption field, so paste them into whatever caption or alt-text box the portal offers. The screenshots themselves stay outside the repository. Several show promotional banners; check them against the "no unverified claims" rule before upload.
 

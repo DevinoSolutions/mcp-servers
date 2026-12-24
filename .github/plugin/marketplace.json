@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "bioflow",
-      "description": "Edit and publish your link-in-bio page, its links and blocks, and read page analytics and signups from BioFlow.",
+      "description": "Link in bio: edit and publish your page, its links and blocks, and read page analytics and signups from BioFlow.",
       "version": "1.0.0",
       "source": "copilot-plugins/bioflow"
     },
@@ -19,13 +19,13 @@
     },
     {
       "name": "demofy",
-      "description": "Turn a URL and one line of intent into a narrated product demo video, and manage your Demofy demos, projects and voices.",
+      "description": "Product demo videos: turn a URL and one line of intent into a narrated demo video, and manage your Demofy demos, projects and voices.",
       "version": "1.0.0",
       "source": "copilot-plugins/demofy"
     },
     {
       "name": "dodomain",
-      "description": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from doDomain.",
+      "description": "Connect customers' custom domains to your product: guided DNS setup, verification and certificates, managed from DoDomain.",
       "version": "1.1.0",
       "source": "copilot-plugins/dodomain"
     },
@@ -37,7 +37,7 @@
     },
     {
       "name": "marka",
-      "description": "Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.",
+      "description": "Online marketplace: search, draft and publish Marka listings, run orders and shipping, manage billing and connected marketplaces, and contact support.",
       "version": "1.0.0",
       "source": "copilot-plugins/marka"
     },
@@ -55,13 +55,13 @@
     },
     {
       "name": "pubfly",
-      "description": "Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review. Every store change is previewed and only sent once you confirm it.",
+      "description": "App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.",
       "version": "1.0.0",
       "source": "copilot-plugins/pubfly"
     },
     {
       "name": "safemeet",
-      "description": "Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.",
+      "description": "Anonymous text chat: find a one-to-one chat with strangers, read and reply, leave, report or block, and manage your account in SafeMeet.",
       "version": "1.0.0",
       "source": "copilot-plugins/safemeet"
     },
@@ -73,7 +73,7 @@
     },
     {
       "name": "shorty",
-      "description": "Summarize and transcribe videos, audio files, documents and web pages with Shorty.",
+      "description": "Video summaries and transcripts: summarize and transcribe videos, audio files, documents and web pages with Shorty.",
       "version": "1.0.0",
       "source": "copilot-plugins/shorty"
     },
@@ -85,7 +85,7 @@
     },
     {
       "name": "statify",
-      "description": "Read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
+      "description": "App store analytics: read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
       "version": "1.0.0",
       "source": "copilot-plugins/statify"
     },
@@ -97,7 +97,7 @@
     },
     {
       "name": "unotes",
-      "description": "Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes.",
+      "description": "University course materials: search past exams, assignments, lab reports and lecture notes, plus your uNotes flashcards and quizzes.",
       "version": "1.0.0",
       "source": "copilot-plugins/unotes"
     },
@@ -115,13 +115,13 @@
     },
     {
       "name": "videofy",
-      "description": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "description": "Marketing video: describe a video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
       "version": "1.0.0",
       "source": "copilot-plugins/videofy"
     },
     {
       "name": "voicelabs",
-      "description": "Generate speech from text in your voices and transcribe audio with VoiceLabs.",
+      "description": "Text to speech: generate speech from text in your voices, clone voices and transcribe audio with VoiceLabs.",
       "version": "1.0.0",
       "source": "copilot-plugins/voicelabs"
     }

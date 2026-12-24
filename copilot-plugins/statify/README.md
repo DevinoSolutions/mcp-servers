@@ -1,6 +1,6 @@
 # Statify plugin for GitHub Copilot CLI
 
-Read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.
+App store analytics: read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.
 
 The plugin adds the hosted Statify MCP server (`https://app.statify.now/api/mcp`, Streamable HTTP) to Copilot CLI, plus 3 skills for common tasks. Nothing runs locally and there is no API key to configure.
 

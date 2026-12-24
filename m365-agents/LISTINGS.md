@@ -111,9 +111,9 @@ Each block is the text for one offer. The short description and the name are the
 > Privacy policy: https://demofy.io/privacy
 > Terms of use: https://demofy.io/terms
 
-## doDomain
+## DoDomain
 
-- **Name:** doDomain
+- **Name:** DoDomain
 - **Short description (69 of 80 characters):** Custom domains: guided DNS setup and verification for your customers.
 - **Categories (2 or fewer):** Developer tools, IT administration
 - **Search keywords:** custom domain, DNS setup, domain verification, SSL certificate, white label domain
@@ -126,21 +126,21 @@ Each block is the text for one offer. The short description and the name are the
 
 **Long description**
 
-> Custom domains: use doDomain in Microsoft 365 Copilot to connect your customers' domains with guided DNS setup and verification.
+> Custom domains: use DoDomain in Microsoft 365 Copilot to connect your customers' domains with guided DNS setup and verification.
 >
 > **Ask Copilot to:**
 > - Start connecting my customer's custom domain to my product.
 > - Check whether the DNS records for this domain are verified.
 > - Show the certificate status for my connected domains.
 >
-> **What it does:** Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from doDomain.
+> **What it does:** Custom domains: connect your customers' custom domains to your product with guided DNS setup, verification and certificates, managed from DoDomain.
 >
 > **How it works**
-> - Microsoft 365 Copilot connects to the doDomain remote MCP server over HTTPS.
-> - You sign in to your own doDomain account with OAuth and approve the access Copilot gets.
-> - doDomain is built and run by Devino Solutions.
+> - Microsoft 365 Copilot connects to the DoDomain remote MCP server over HTTPS.
+> - You sign in to your own DoDomain account with OAuth and approve the access Copilot gets.
+> - DoDomain is built and run by Devino Solutions.
 >
-> You need an account with doDomain to use it (https://dodomain.io).
+> You need an account with DoDomain to use it (https://dodomain.io).
 >
 > Support: https://app.dodomain.io/support
 > Privacy policy: https://dodomain.io/privacy
@@ -204,7 +204,7 @@ Each block is the text for one offer. The short description and the name are the
 > - Show my open orders and shipping status.
 > - Which marketplaces are connected to my account?
 >
-> **What it does:** Search Marka listings, draft and publish them, run orders and shipping, manage billing and connected marketplaces, and contact support: everything the Marka app does, through one MCP server.
+> **What it does:** Online marketplace: search, draft and publish Marka listings, run orders and shipping, manage billing and connected marketplaces, and contact support.
 >
 > **How it works**
 > - Microsoft 365 Copilot connects to the Marka remote MCP server over HTTPS.
@@ -291,7 +291,7 @@ Each block is the text for one offer. The short description and the name are the
 ## Pubfly
 
 - **Name:** Pubfly
-- **Short description (76 of 80 characters):** App store releases: check Google Play, App Store and Microsoft Store status.
+- **Short description (72 of 80 characters):** Store releases: check status on Google Play, Apple and Microsoft stores.
 - **Categories (2 or fewer):** Developer tools, Project management
 - **Search keywords:** app store release, Google Play Console, App Store Connect, TestFlight, store listing
 - **Screenshot captions:** 1. Pubfly workspace setup checklist with the MCP address and API key step. / 2. Listings page with the three demo apps in the app selector. / 3. Connections page listing three demo apps added by store id.
@@ -311,7 +311,7 @@ Each block is the text for one offer. The short description and the name are the
 > - Give me the TestFlight overview for my iOS app.
 > - Is App Review waiting on me for anything?
 >
-> **What it does:** Google Play Console, App Store Connect and Microsoft Store releases from your AI agent: release status, listings and screenshots, TestFlight, and a watcher on App Review.
+> **What it does:** App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.
 >
 > **How it works**
 > - Microsoft 365 Copilot connects to the Pubfly remote MCP server over HTTPS.
@@ -346,7 +346,7 @@ Each block is the text for one offer. The short description and the name are the
 > - Show the new messages in my chat and reply.
 > - Leave this chat and block the other person.
 >
-> **What it does:** Anonymous one-to-one text chat with strangers: find a chat, read and reply, leave, report or block, and manage your account.
+> **What it does:** Anonymous text chat: find a one-to-one chat with strangers, read and reply, leave, report or block, and manage your account in SafeMeet.
 >
 > **How it works**
 > - Microsoft 365 Copilot connects to the SafeMeet remote MCP server over HTTPS.
