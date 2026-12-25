@@ -24,7 +24,7 @@ A server stays disconnected until the user signs in to that product. Run `/mcp a
 - `unotes` (uNotes): Search a library of university course materials (past exams, assignments, lab reports, lecture notes) and your uNotes flashcards and quizzes. Docs: https://unotes.net/docs
 - `upapi` (upAPI): Call a catalog of ready-to-use APIs through one upAPI account and key, without signing up for each upstream service. Docs: https://upapi.io/docs/mcp
 - `uptimely` (Uptimely): Manage uptime monitors, incidents and status pages, and read check results, in Uptimely. Docs: https://getuptimely.com/integrations
-- `videofy` (Videofy): Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it. Docs: https://videofy.now/llms.txt
+- `videofy` (Videofy): Describe a marketing video in one sentence and Videofy makes it with your product's words, logo and colors, plus music. Docs: https://videofy.now/llms.txt
 - `voicelabs` (VoiceLabs): Generate speech from text in your voices and transcribe audio with VoiceLabs. Docs: https://voicelabs.now/mcp
 
 ## Conventions

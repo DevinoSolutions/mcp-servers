@@ -115,7 +115,7 @@
     },
     {
       "name": "videofy",
-      "description": "Marketing video: describe a video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "description": "Marketing video: describe a video in one sentence and Videofy makes it with your product's words, logo and colors, plus music.",
       "version": "1.0.0",
       "source": "copilot-plugins/videofy"
     },

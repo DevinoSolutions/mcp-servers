@@ -3,7 +3,7 @@
   "name": "videofy",
   "displayName": "Videofy",
   "version": "1.0.0",
-  "description": "Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+  "description": "Describe a marketing video in one sentence and Videofy makes it with your product's words, logo and colors, plus music.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Make a 30-second marketing video for my product from https://example.com",
