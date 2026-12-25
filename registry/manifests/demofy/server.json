@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.demofy/demofy",
+  "title": "Demofy: Product Demo Videos",
+  "description": "Product demo videos: turn a URL and one line of intent into a narrated demo, from any MCP client.",
+  "websiteUrl": "https://demofy.io/docs/mcp",
+  "icons": [
+    {
+      "src": "https://app.demofy.io/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "version": "1.0.2",
+  "repository": {
+    "url": "https://github.com/DevinoSolutions/mcp-servers",
+    "source": "github",
+    "subfolder": "demofy"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.demofy.io/api/mcp"
+    }
+  ]
+}

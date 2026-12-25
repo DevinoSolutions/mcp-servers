@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "now.safemeet/safemeet",
+  "title": "SafeMeet: Anonymous Chat",
+  "description": "Anonymous text chat: talk one-to-one with a stranger or SafeMeet's AI from any MCP client.",
+  "websiteUrl": "https://safemeet.now/docs/agents",
+  "icons": [
+    {
+      "src": "https://app.safemeet.now/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/DevinoSolutions/mcp-servers",
+    "source": "github",
+    "subfolder": "safemeet"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.safemeet.now/api/mcp"
+    }
+  ]
+}
