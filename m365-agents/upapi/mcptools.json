@@ -1,0 +1,1572 @@
+{
+  "tools": [
+    {
+      "name": "call_op",
+      "description": "Run one upAPI operation by slug. Discover slugs and their parameters with `search_ops` first. Costs the operation's own quota units per call (1 for most, more for search/browser-backed ones) - the exact figure is in the search result. Failures come back as a tool error carrying upAPI's error code, not as a broken session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "The operation's own arguments, matching the parameters `search_ops` listed for it. Omit for an operation that takes none."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Operation slug exactly as `search_ops` returned it, e.g. \"github-repo.get\"."
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "connect_platform",
+      "description": "Connects a platform login (cookies), not an AI app connection. Returns a one-time link and steps for the user to log in and hand upAPI their session. Relay the steps; never ask for cookies in chat. Refused for API keys.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Optional account name"
+          },
+          "platform": {
+            "type": "string",
+            "description": "Platform",
+            "enum": [
+              "tiktok",
+              "instagram",
+              "linkedin",
+              "twitter",
+              "reddit",
+              "facebook",
+              "wellfound",
+              "contra",
+              "github",
+              "discord"
+            ]
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "platform"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "github_repo_get",
+      "description": "Fetch metadata (stars, forks, topics, license, dates) for a public GitHub repository via the REST API.\n\nupAPI operation `github-repo.get` (Developer Tools). Costs 1 unit of monthly quota per call.",
+      "inputSchema": {
+        "type": "object",
+        "title": "Input",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "title": "Owner",
+            "description": "Repo owner (user or org)",
+            "minLength": 1,
+            "maxLength": 39,
+            "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+          },
+          "repo": {
+            "type": "string",
+            "title": "Repo",
+            "description": "Repo name",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9._-]*[A-Za-z0-9_-][A-Za-z0-9._-]*$"
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "search_ops",
+      "description": "Find upAPI operations to call. upAPI is an API marketplace: 110 operations across 9 categories (Developer Tools, Finance, Maps, Media, SEO tools, Search, Social Media, Tools, Utility) - web search, any web page as Markdown, screenshots, text from images and PDFs, audio and video transcription, Google Maps places and reviews, Instagram profiles and posts, TikTok profiles and videos, Reddit posts, job listings, GitHub repositories and issues, crypto prices. Ask in plain words. Returns each match with its slug, what it does, its parameters, and what one call costs in quota units. Run one with `call_op`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Restrict to one catalog category, e.g. \"Search\", \"Developer Tools\", \"Maps\". Case-insensitive."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum operations to return. Defaults to 10.",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50
+          },
+          "query": {
+            "type": "string",
+            "description": "What you want to do, in plain words - e.g. \"search the web\", \"github repository stats\", \"convert currency\". Pass an empty string to browse everything."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "web_search_post",
+      "description": "Search the web and get structured results (titles, URLs, snippets). Asks DuckDuckGo first, then Yahoo and Brave if DuckDuckGo does not answer. No browser, fast.\n\nupAPI operation `web-search.post` (Search). Costs 1 unit of monthly quota per call.",
+      "inputSchema": {
+        "type": "object",
+        "title": "Input",
+        "properties": {
+          "maxResults": {
+            "type": "integer",
+            "title": "Maxresults",
+            "description": "Max results to return",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100
+          },
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "Search query",
+            "minLength": 1
+          },
+          "region": {
+            "type": "string",
+            "title": "Region",
+            "description": "Region code (wt-wt=global, us-en, uk-en, etc)",
+            "default": "wt-wt"
+          },
+          "timeLimit": {
+            "title": "Timelimit",
+            "description": "Only results from the last day (d), week (w), month (m) or year (y)",
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "d",
+                  "w",
+                  "m",
+                  "y"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "accept_invitation",
+      "description": "Accept an invitation addressed to your email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invitationId": {
+            "type": "string",
+            "description": "Invitation id"
+          }
+        },
+        "required": [
+          "invitationId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "assign_operation_to_product",
+      "description": "Add an operation to a product, or send it back to the default product.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "Kind",
+            "enum": [
+              "hosted",
+              "api"
+            ]
+          },
+          "operationId": {
+            "type": "string",
+            "description": "Operation id"
+          },
+          "productId": {
+            "type": "string",
+            "description": "Product id"
+          },
+          "remove": {
+            "type": "boolean",
+            "description": "Remove instead of add"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "productId",
+          "operationId",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "billing_status",
+      "description": "Current plan, renewal date, trial, quota used and remaining.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "change_password",
+      "description": "Set a new password. Accounts that already have one must also pass currentPassword.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "currentPassword": {
+            "type": "string",
+            "description": "Required if a password is already set"
+          },
+          "newPassword": {
+            "type": "string",
+            "description": "At least 8 characters"
+          }
+        },
+        "required": [
+          "newPassword"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_platform_account",
+      "description": "Re-checks a connected platform login and updates its status. Runs one metered operation where a reliable check exists.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "From list_platform_accounts"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "complete_onboarding",
+      "description": "Mark the welcome checklist done.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_api_key",
+      "description": "Ask the user which permissions the key needs; never choose for them. Creates a key and returns the secret once. Omit tiers for all. mode \"test\" mints a upapi_test_ key that answers every operation with a sample, never spends units and cannot use account tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "live (default) or test",
+            "enum": [
+              "live",
+              "test"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Key name"
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Tier"
+            }
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_product",
+      "description": "Group operations into a product.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "About"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_support_ticket",
+      "description": "Send a support request; the team replies by email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "File name"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "File URL"
+                }
+              },
+              "required": [
+                "name",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "body": {
+            "type": "string",
+            "description": "What happened, what you expected"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Short subject"
+          },
+          "type": {
+            "type": "string",
+            "description": "Kind",
+            "enum": [
+              "problem",
+              "feature_request",
+              "question",
+              "other"
+            ]
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "subject",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_upload_url",
+      "description": "A presigned upload URL for a file input of an operation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contentType": {
+            "type": "string",
+            "description": "MIME type"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Name"
+          },
+          "size": {
+            "type": "integer",
+            "description": "Bytes"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "fileName",
+          "contentType",
+          "size"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_user_api",
+      "description": "Publish a remote HTTP API as an operation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category"
+          },
+          "description": {
+            "type": "string",
+            "description": "What it does"
+          },
+          "execution": {
+            "type": "object",
+            "properties": {
+              "bodyMode": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "passthrough",
+                  "template"
+                ]
+              },
+              "headers": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "httpMethod": {
+                "type": "string",
+                "enum": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "DELETE"
+                ]
+              },
+              "remoteUrl": {
+                "type": "string"
+              },
+              "timeoutMs": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "remoteUrl"
+            ],
+            "additionalProperties": false
+          },
+          "inputFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "Name"
+          },
+          "secretHeaders": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "slug": {
+            "type": "string",
+            "description": "lowercase-with-dots-or-hyphens"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "execution",
+          "inputFields"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_account",
+      "description": "Ask the user to confirm the workspace name before calling; never decide for them. Permanently closes the account and deletes the workspace, its keys, APIs, functions and data (support can restore from backups on request). Cancels the paid plan first; a plan bought through Apple, Google or Amazon only the user can cancel, so when the answer has storeNotice, show it to them word for word. Needs a confirmToken; owner only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmToken": {
+            "type": "string",
+            "description": "From the CONFIRMATION_REQUIRED reply."
+          },
+          "workspaceName": {
+            "type": "string",
+            "description": "Exact workspace name, as a typo guard"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "workspaceName"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_hosted_function",
+      "description": "Deletes a function. Needs a confirmToken.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmToken": {
+            "type": "string",
+            "description": "From the CONFIRMATION_REQUIRED reply."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Slug"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_product",
+      "description": "Deletes a product; its operations move to the default product. Needs a confirmToken.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmToken": {
+            "type": "string",
+            "description": "From the CONFIRMATION_REQUIRED reply."
+          },
+          "productId": {
+            "type": "string",
+            "description": "Product id"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "productId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_user_api",
+      "description": "Deletes a published API. Needs a confirmToken.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmToken": {
+            "type": "string",
+            "description": "From the CONFIRMATION_REQUIRED reply."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Slug"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deploy_hosted_function",
+      "description": "Create a function from code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category"
+          },
+          "code": {
+            "type": "string",
+            "description": "Source"
+          },
+          "description": {
+            "type": "string",
+            "description": "About"
+          },
+          "inputFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "Name"
+          },
+          "secrets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "slug": {
+            "type": "string",
+            "description": "Slug"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeoutMs": {
+            "type": "integer"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "disconnect",
+      "description": "Revokes a connected app immediately. Needs a confirmToken.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "Client id from list_connections"
+          },
+          "confirmToken": {
+            "type": "string",
+            "description": "From the CONFIRMATION_REQUIRED reply."
+          }
+        },
+        "required": [
+          "clientId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "disconnect_platform_account",
+      "description": "Deletes a stored platform login (cookies), not an AI app connection. Needs a confirmToken. Refused for API keys.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmToken": {
+            "type": "string",
+            "description": "From the CONFIRMATION_REQUIRED reply."
+          },
+          "id": {
+            "type": "string",
+            "description": "From list_platform_accounts"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "export_data",
+      "description": "Profile, workspace, members, keys (prefixes only), BYO APIs, hosted functions, products and 30 days of call logs (all we keep) as JSON. Large exports return a download link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_account_summary",
+      "description": "Plan, role, usage and workspace summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_connect_links",
+      "description": "Install links for Claude, Cursor, VS Code, Claude Code, Codex and OpenCode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "string",
+            "description": "Optional agent id"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_hosted_function",
+      "description": "One function including its code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Slug"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_profile",
+      "description": "Your name, email, workspace and role.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_proxy_config",
+      "description": "Proxy URLs used for outbound requests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_referral",
+      "description": "Your referral link and earnings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_usage",
+      "description": "Monthly units used and remaining, per-minute limits, trial cap, compute and hosted-function usage, broken down by key and connected client.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "invite_member",
+      "description": "Ask the user who to invite and with which role; never choose for them. Emails an invitation (admin or owner).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Invitee email"
+          },
+          "role": {
+            "type": "string",
+            "description": "Role",
+            "enum": [
+              "member",
+              "admin"
+            ]
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_api_keys",
+      "description": "Keys with name, prefix, mode (live or test), scopes, last used.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_call_logs",
+      "description": "Recent operation calls with status, caller and cost.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "description": "Operation slug"
+          },
+          "page": {
+            "type": "integer",
+            "description": "1-based page"
+          },
+          "status": {
+            "type": "string",
+            "description": "Filter",
+            "enum": [
+              "success",
+              "error"
+            ]
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_connections",
+      "description": "AI apps connected to this account and when each last ran.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_granted_scopes",
+      "description": "Tiers and scopes this connection holds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_hosted_functions",
+      "description": "Your deployed functions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_invites",
+      "description": "Pending invitations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_members",
+      "description": "Workspace members and roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_plans",
+      "description": "Plans with price, monthly quota and limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_platform_accounts",
+      "description": "Platform logins (cookies) connected to this workspace, not AI apps: platform, account, status, last check. Never returns cookies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "description": "Optional slug"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_products",
+      "description": "Products and the operations in each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_support_tickets",
+      "description": "Your earlier support requests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_user_apis",
+      "description": "Remote-URL APIs you published to your workspace.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "manage_subscription",
+      "description": "cancel (at period end), refund (last payment, revokes access) or open the billing portal. cancel and refund need a confirmToken.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action",
+            "enum": [
+              "cancel",
+              "resume",
+              "refund",
+              "portal"
+            ]
+          },
+          "confirmToken": {
+            "type": "string",
+            "description": "From the CONFIRMATION_REQUIRED reply."
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "register_push_token",
+      "description": "Register a device push token for notifications.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "previousToken": {
+            "type": "string",
+            "description": "Token being rotated out"
+          },
+          "provider": {
+            "type": "string",
+            "description": "Provider",
+            "enum": [
+              "fcm",
+              "apns"
+            ]
+          },
+          "token": {
+            "type": "string",
+            "description": "Device token"
+          }
+        },
+        "required": [
+          "token",
+          "provider"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_member",
+      "description": "Remove a member from the workspace. Needs a confirmToken.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmToken": {
+            "type": "string",
+            "description": "From the CONFIRMATION_REQUIRED reply."
+          },
+          "userId": {
+            "type": "string",
+            "description": "Member user id"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "userId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_push_token",
+      "description": "Unregister a device push token.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Provider",
+            "enum": [
+              "fcm",
+              "apns"
+            ]
+          },
+          "token": {
+            "type": "string",
+            "description": "Device token"
+          }
+        },
+        "required": [
+          "token",
+          "provider"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "request_scopes",
+      "description": "Returns a click-ready link where the user grants more permission tiers to this connection, moves it to another of their workspaces (workspace), or both. Nothing changes until they approve.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tiers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Tier"
+            }
+          },
+          "workspace": {
+            "type": "string",
+            "description": "Workspace id to move this connection to (it works in one workspace at a time). Pass the id from an ORG_MISMATCH next."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "revoke_api_key",
+      "description": "Deletes a key immediately. Needs a confirmToken.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmToken": {
+            "type": "string",
+            "description": "From the CONFIRMATION_REQUIRED reply."
+          },
+          "keyId": {
+            "type": "string",
+            "description": "Key id"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "keyId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "revoke_invite",
+      "description": "Cancel a pending invitation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invitationId": {
+            "type": "string",
+            "description": "Invitation id"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "invitationId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rotate_api_key",
+      "description": "Creates a replacement with the same scopes and returns the secret once; the old key keeps working until you revoke it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string",
+            "description": "Key id"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "keyId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_proxy_config",
+      "description": "Replace the proxy URL list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proxyUrls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Proxy URL"
+            }
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "proxyUrls"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "test_proxy_config",
+      "description": "Check that a proxy URL works.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proxyUrl": {
+            "type": "string",
+            "description": "Proxy URL"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "proxyUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_hosted_function",
+      "description": "Change code, description, secrets, input fields, category, tags or timeout. Secrets you leave out of the patch are kept.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "patch": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "slug": {
+            "type": "string",
+            "description": "Slug"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "slug",
+          "patch"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_member_role",
+      "description": "Change a member between member and admin.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "description": "Role",
+            "enum": [
+              "member",
+              "admin"
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "description": "Member user id"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "userId",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_notification_prefs",
+      "description": "Read or change in-app tips and prompts and usage-alert emails. Omit both fields to just read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tipsAndPromptsEnabled": {
+            "type": "boolean",
+            "description": "Show tips and prompts"
+          },
+          "usageAlertEmailsEnabled": {
+            "type": "boolean",
+            "description": "Email me when a workspace I manage nears or reaches its limit"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_product",
+      "description": "Rename or redescribe a product.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "About"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name"
+          },
+          "productId": {
+            "type": "string",
+            "description": "Product id"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "productId",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_profile",
+      "description": "Change your display name or avatar URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "avatarUrl": {
+            "type": "string",
+            "description": "Avatar image URL"
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_referral_ui_state",
+      "description": "Dismiss or answer the referral prompts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "patch": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "patch"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_user_api",
+      "description": "Change one of your published APIs. Fields you leave out of the patch keep their stored value, including secret headers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "patch": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "slug": {
+            "type": "string",
+            "description": "Slug"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "slug",
+          "patch"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_workspace",
+      "description": "Rename the workspace (admin or owner).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Workspace name, 2-60 characters"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "upgrade_plan",
+      "description": "Returns a one-click checkout link for a plan. Ask the user which plan; never choose for them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string",
+            "description": "Plan slug from list_plans"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Approved workspace id only."
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

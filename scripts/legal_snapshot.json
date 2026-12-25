@@ -118,6 +118,15 @@
       },
       "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://snapvisor.io).\n\nSupport: https://snapvisor.io/support\nPrivacy policy: https://snapvisor.io/privacy\nTerms of use: https://snapvisor.io/terms\n"
     },
+    "statify": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://statify.now",
+        "privacyUrl": "https://statify.now/privacy",
+        "termsOfUseUrl": "https://statify.now/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://statify.now).\n\nSupport: https://statify.now/support\nPrivacy policy: https://statify.now/privacy\nTerms of use: https://statify.now/terms\n"
+    },
     "superbooks": {
       "developer": {
         "name": "Devino Solutions",
@@ -126,6 +135,24 @@
         "termsOfUseUrl": "https://superbooks.io/terms/"
       },
       "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://superbooks.io).\n\nSupport: https://app.superbooks.io/en/support\nPrivacy policy: https://superbooks.io/privacy/\nTerms of use: https://superbooks.io/terms/\n"
+    },
+    "unotes": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://unotes.net",
+        "privacyUrl": "https://unotes.net/privacy",
+        "termsOfUseUrl": "https://unotes.net/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://unotes.net).\n\nSupport: https://unotes.net/support\nPrivacy policy: https://unotes.net/privacy\nTerms of use: https://unotes.net/terms\n"
+    },
+    "upapi": {
+      "developer": {
+        "name": "Devino Solutions",
+        "websiteUrl": "https://upapi.io",
+        "privacyUrl": "https://upapi.io/privacy",
+        "termsOfUseUrl": "https://upapi.io/terms"
+      },
+      "legalTail": "**How it works**\n- Microsoft 365 Copilot connects to the {name} remote MCP server over HTTPS.\n- You sign in to your own {name} account with OAuth and approve the access Copilot gets.\n- {name} is built and run by Devino Solutions.\n\nYou need an account with {name} to use it (https://upapi.io).\n\nSupport: https://app.upapi.io/support\nPrivacy policy: https://upapi.io/privacy\nTerms of use: https://upapi.io/terms\n"
     },
     "uptimely": {
       "developer": {

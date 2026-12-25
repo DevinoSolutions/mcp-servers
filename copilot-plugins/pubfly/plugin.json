@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pubfly",
   "version": "1.0.0",
-  "description": "App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.",
+  "description": "App store releases: check release status, edit store listings (previewed, sent only once you confirm), see TestFlight and watch App Review on Google Play, App Store Connect and Microsoft Store.",
   "author": {
     "name": "Devino Solutions",
     "url": "https://devino.ca"

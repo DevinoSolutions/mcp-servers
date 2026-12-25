@@ -39,7 +39,7 @@ Rules we enforce: description 40 to 200 characters and leads with the primary te
 | Number and length limit of search keywords for these offers | NOT FOUND in the docs (only Business Central documents a limit of 3). We keep 5 or fewer, 40 characters each | unverified |
 | The category list is only shown inside Partner Center; ids such as `productivity` appear in the schema | VERIFIED | https://schema.mp.microsoft.com/schema/listing/2026-11-01 |
 
-Rules we enforce: short description at most 80 characters, ASCII, one sentence ending in a full stop, no URL, no word "app" anywhere (not even in "App Store"), no product name, leads with the primary term (for Pubfly, whose primary term is "app store releases", with "store releases"); long description at most 4000 characters and 500 words, leads with the primary term, names Microsoft 365 Copilot and lists example prompts; the example prompts, the connector description and the long-description body are scanned for superlatives, pricing words and competitor names; 2 to 5 keywords; at most 2 categories; the four held-back products (videofy, statify, unotes, upapi) stay `build: false`.
+Rules we enforce: short description at most 80 characters, ASCII, one sentence ending in a full stop, no URL, no word "app" anywhere (not even in "App Store"), no product name, leads with the primary term (for Pubfly, whose primary term is "app store releases", with "store releases"); long description at most 4000 characters and 500 words, leads with the primary term, names Microsoft 365 Copilot and lists example prompts; the example prompts, the connector description and the long-description body are scanned for superlatives, pricing words and competitor names; 2 to 5 keywords; at most 2 categories; the one held-back product (videofy) stays `build: false` (the other 19 are built).
 
 Legal wording is pinned: `scripts/legal_snapshot.json` holds, per built package, the manifest `developer` block (name, website, privacy and terms URLs) and the long-description tail from "How it works" to the end (support, privacy and terms lines), with the product name written as `{name}`. `scripts/test_marketplace_seo.py` fails when either changes, so SEO copy edits cannot alter legal text unnoticed. Change the snapshot only in a commit that says the legal wording is meant to change.
 
@@ -77,10 +77,10 @@ First term is the one the first line leads with. The rest are the words people t
 | sendly | transactional email | email campaigns; email marketing; contacts; contacts and lists; segments |
 | shorty | video summaries | video summary; summarizer; transcription; youtube summarizer |
 | snapvisor | visual regression testing | visual regression; visual testing; screenshot diffs; ui testing; build review |
-| statify (held back) | app store analytics | app reviews; keyword ranking; google play; App Store |
+| statify | app store analytics | app reviews; keyword ranking; google play; App Store |
 | superbooks | bookkeeping | invoices; accounting; expense tracking; business finances; financial reports |
-| unotes (held back) | course materials | past exams; study notes; flashcards; university |
-| upapi (held back) | api gateway | api catalog; api key; integrations |
+| unotes | course materials | past exams; study notes; flashcards; university |
+| upapi | api gateway | api catalog; api key; integrations |
 | uptimely | uptime monitoring | website monitoring; incident management; status page; alerts |
 | videofy (held back) | marketing video | video generator; video generation; ugc |
 | voicelabs | text to speech | voice cloning; transcription; speech generation; voiceover |

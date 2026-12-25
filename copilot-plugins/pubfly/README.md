@@ -1,6 +1,6 @@
 # Pubfly plugin for GitHub Copilot CLI
 
-App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.
+App store releases: check release status, edit store listings (previewed, sent only once you confirm), see TestFlight and watch App Review on Google Play, App Store Connect and Microsoft Store.
 
 The plugin adds the hosted Pubfly MCP server (`https://app.pubfly.io/api/mcp`, Streamable HTTP) to Copilot CLI. Nothing runs locally and there is no API key to configure.
 
