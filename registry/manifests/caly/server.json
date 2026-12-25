@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.trycaly/caly",
+  "title": "Caly: Meeting Scheduling",
+  "description": "Meeting scheduling: find open slots, book, reschedule or cancel meetings, and manage event types.",
+  "websiteUrl": "https://trycaly.com",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/DevinoSolutions/claude-plugins/main/plugins/caly/.claude-plugin/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "version": "1.0.2",
+  "repository": {
+    "url": "https://github.com/DevinoSolutions/mcp-servers",
+    "source": "github",
+    "subfolder": "caly"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.trycaly.com/mcp"
+    }
+  ]
+}

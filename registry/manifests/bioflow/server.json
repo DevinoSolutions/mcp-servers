@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.getbioflow/bioflow",
+  "title": "BioFlow: Link in Bio",
+  "description": "Link-in-bio pages: edit blocks and links, publish, and read analytics and leads from AI agents.",
+  "websiteUrl": "https://getbioflow.com",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/DevinoSolutions/claude-plugins/main/plugins/bioflow/.claude-plugin/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "version": "1.0.2",
+  "repository": {
+    "url": "https://github.com/DevinoSolutions/mcp-servers",
+    "source": "github",
+    "subfolder": "bioflow"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.getbioflow.com/api/mcp"
+    }
+  ]
+}
