@@ -1,6 +1,6 @@
 # Pubfly
 
-App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.
+App store releases: check release status, edit store listings (previewed, sent only once you confirm), see TestFlight and watch App Review on Google Play, App Store Connect and Microsoft Store.
 
 ## What you can ask Copilot
 

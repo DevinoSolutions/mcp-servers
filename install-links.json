@@ -245,7 +245,7 @@
     {
       "name": "pubfly",
       "displayName": "Pubfly",
-      "description": "App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.",
+      "description": "App store releases: check release status, edit store listings (previewed, sent only once you confirm), see TestFlight and watch App Review on Google Play, App Store Connect and Microsoft Store.",
       "mcpUrl": "https://app.pubfly.io/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/pubfly",
       "homepage": "https://pubfly.io/docs/mcp",

@@ -590,7 +590,7 @@
       "shortDescription": "Store releases: check status on Google Play, Apple and Microsoft stores.",
       "leadTerm": "App store releases",
       "leadAction": "check Google Play, App Store and Microsoft Store release status",
-      "connectorDescription": "App store releases: check release status, edit store listings and screenshots, see TestFlight and watch App Review on Google Play, App Store Connect and the Microsoft Store in Pubfly.",
+      "connectorDescription": "App store releases: check release status, edit store listings (previewed, sent only once you confirm), see TestFlight and watch App Review on Google Play, App Store Connect and Microsoft Store.",
       "asks": [
         "What is the release status of my apps in each store?",
         "Show my store listings and screenshots.",
@@ -936,7 +936,7 @@
       "termsUrl": "https://statify.now/terms",
       "supportUrl": "https://statify.now/support",
       "supportEmail": null,
-      "shortDescription": "App store analytics: read store analytics, reviews and keyword ranks.",
+      "shortDescription": "Store analytics: read downloads, reviews and keyword ranks in each store.",
       "leadTerm": "App store analytics",
       "leadAction": "read store analytics, reviews and keyword ranks",
       "connectorDescription": "App store analytics: read App Store, Google Play and Microsoft Store analytics, reviews and keyword ranks, every number quality-labelled, with Statify.",
@@ -957,10 +957,40 @@
         "Developer tools"
       ],
       "accentColor": "#111521",
-      "build": false,
-      "toolsSource": "none",
-      "tools": [],
-      "blocked": "tool file held back: tools/list needs a sign-in (401) and no client session could read it; the README Code Mode sentence is not trusted as the tool list"
+      "build": true,
+      "toolsSource": "live: tool definitions (name, description, input schema) copied from the schemas an already-connected, authenticated MCP client session showed on 2026-12-24; read-only listing, no tool was called; no token was read or reused. The raw tools/list over HTTP needs a token (401 without one), so it was not used. Code Mode server: tools/list is exactly search_tools and execute_typescript",
+      "tools": [
+        {
+          "name": "search_tools",
+          "description": "Find the Statify analytics tools this connection can reach, returned as TypeScript declarations to call from execute_typescript. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Words matched against each tool's name, title and description (case-insensitive), or several tool names separated by spaces, which always answer exactly those tools' declarations. Omit it, or match many tools, to get an index: one line per tool (name, read-only or write, title)."
+              }
+            }
+          }
+        },
+        {
+          "name": "execute_typescript",
+          "description": "Run a short TypeScript program that orchestrates Statify analytics tools (found via search_tools) in an isolated sandbox. See the server instructions for the full contract.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A TypeScript program body run in an isolated sandbox. Call the external_* functions search_tools declared; the program must `return` its result.",
+                "maxLength": 100000
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
     },
     {
       "slug": "superbooks",
@@ -1064,10 +1094,1170 @@
         "Productivity"
       ],
       "accentColor": "#2F99D6",
-      "build": false,
-      "toolsSource": "none",
-      "tools": [],
-      "blocked": "tool file held back: tools/list needs a sign-in (401); the server exposes many direct tools (not the Code Mode pair the README describes) and their definitions could not be exported without hand copying"
+      "build": true,
+      "toolsSource": "live: tool definitions (name, description, input schema) copied from the schemas an already-connected, authenticated MCP client session showed on 2026-12-24; read-only listing, no tool was called; no token was read or reused. The raw tools/list over HTTP needs a token (401 without one), so it was not used. This connection holds the read permission tier only, so the 53 tools listed are the ones that tier reaches; operations that need a higher tier are not in the list",
+      "tools": [
+        {
+          "name": "find_documents",
+          "description": "Look up finished documents by a name fragment or a pasted uNotes document link. For topic search across the library use search_library.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "excludeDocumentId": {
+                "type": "string"
+              },
+              "keyword": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "keyword"
+            ]
+          }
+        },
+        {
+          "name": "get_document",
+          "description": "Get the metadata of a single uNotes document by ID: title, type, course, school, year, season, professor, language, popularity counters, and its public URL. Use get_document_content to read the actual text.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "documentId": {
+                "type": "string",
+                "description": "The document ID to look up",
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "documentId"
+            ]
+          }
+        },
+        {
+          "name": "list_connections",
+          "description": "List the AI apps connected to this uNotes account (with what each may do and when it last called) and the sign-in providers linked to it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "list_my_flashcards",
+          "description": "List the authenticated user's own flashcard sets on uNotes, newest first. Use it for any question about the user's flashcards; optionally filter by title, subject, or course code. The document library search does not cover them.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 12,
+                "minimum": 1,
+                "maximum": 30
+              },
+              "query": {
+                "type": "string",
+                "description": "Filter by title, subject, or course code",
+                "maxLength": 500
+              },
+              "skip": {
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          }
+        },
+        {
+          "name": "list_my_quizzes",
+          "description": "List the authenticated user's own quizzes on uNotes (quizzes for the courses where the user has uploaded documents), newest first. Use it for any question about the user's quizzes, such as \"what quizzes do I have for CSI3131?\": put the course code or quiz title in query. This is the tool for the user's quizzes; the document library search does not cover them.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 12,
+                "minimum": 1,
+                "maximum": 30
+              },
+              "query": {
+                "type": "string",
+                "description": "Filter by quiz title, course code, or course name",
+                "maxLength": 500
+              },
+              "skip": {
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          }
+        },
+        {
+          "name": "list_schools_courses",
+          "description": "Search for schools and courses on uNotes. Use this when the student needs to find a school or course for uploading a document or creating flashcards.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "number",
+                "default": 10
+              },
+              "query": {
+                "type": "string",
+                "description": "Search query",
+                "maxLength": 500
+              },
+              "schoolId": {
+                "type": "string",
+                "description": "Filter courses by school ID (omit when unknown)",
+                "maxLength": 128
+              },
+              "type": {
+                "type": "string",
+                "description": "Whether to search 'schools' or 'courses' (defaults to 'courses')",
+                "enum": [
+                  "schools",
+                  "courses"
+                ],
+                "default": "courses"
+              }
+            }
+          }
+        },
+        {
+          "name": "list_sign_in_methods",
+          "description": "The ways the user can sign in to this uNotes account (Google, Apple, email and password), whether each one can be disconnected and why not, and the ones not connected yet. The last way in is never removable. Connecting a provider is a browser sign-in with that provider: give the user connectUrl. A password is set through request_password_reset.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "search_library",
+          "description": "Search the public uNotes document library by title, course, or type keywords. Call it with the query alone whenever no scope id is already known - schoolId and courseId are optional narrowing hints, never prerequisites, and must never be requested from the user. Course codes and school names the user typed belong in the query text. It searches documents only: it is not for the user's own quizzes or flashcards, which have their own listing tools.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "courseId": {
+                "type": "string",
+                "description": "Optional course UUID taken from the active context. Never a course code like \"MAT 1341\" - those go in query.",
+                "maxLength": 128
+              },
+              "limit": {
+                "type": "number",
+                "default": 10,
+                "description": "Max results to return"
+              },
+              "query": {
+                "type": "string",
+                "description": "Search query (title keywords)",
+                "maxLength": 500
+              },
+              "schoolId": {
+                "type": "string",
+                "description": "Optional school UUID taken from the active context. Never a school name and never asked for.",
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        },
+        {
+          "name": "billing_status",
+          "description": "Get the user's plan, subscription status, renewal or end date and trial state. Pass refresh=true to re-read the subscription from the billing provider first (use it right after a purchase).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "refresh": {
+                "type": "boolean",
+                "description": "Re-sync from the billing provider before answering."
+              }
+            }
+          }
+        },
+        {
+          "name": "calculate_final_grade",
+          "description": "Work out what score is needed on the final exam: current is the average so far (percent), weight is how much the final is worth (percent of the course), target is the course grade wanted (percent).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "current": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
+              },
+              "target": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "current",
+              "weight",
+              "target"
+            ]
+          }
+        },
+        {
+          "name": "calculate_gpa",
+          "description": "Compute a GPA from course grades on a grading scale (letter grades like 'A-' or percentages like 84). scale is a scale id such as standard-4-0 or university-of-toronto; credits default to 1. No account data is read or stored.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "courses": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 80,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "credits": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "grade": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20
+                    }
+                  },
+                  "required": [
+                    "grade"
+                  ]
+                }
+              },
+              "scale": {
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "required": [
+              "courses"
+            ]
+          }
+        },
+        {
+          "name": "export_flashcard_set",
+          "description": "Export a flashcard set. format=tsv returns Anki-importable text inline; format=pdf returns a one-click download link.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "tsv",
+                  "pdf"
+                ]
+              },
+              "setId": {
+                "type": "string",
+                "description": "Flashcard set id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "setId",
+              "format"
+            ]
+          }
+        },
+        {
+          "name": "export_quiz",
+          "description": "Get a one-click link to download a quiz as a printable PDF with an answer key.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "quizId": {
+                "type": "string",
+                "description": "Quiz id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "quizId"
+            ]
+          }
+        },
+        {
+          "name": "find_similar_documents",
+          "description": "Find documents whose file content is identical to a given document (by file hash), for spotting duplicates.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "documentId": {
+                "type": "string",
+                "description": "Document id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "documentId"
+            ]
+          }
+        },
+        {
+          "name": "get_audio_overview",
+          "description": "Check an audio overview: pass the jobId from create_audio_overview, or a documentId / lectureSessionId for the latest one. Once COMPLETED it includes the dialogue transcript and a time-limited audioUrl.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "documentId": {
+                "type": "string",
+                "description": "Document id",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "jobId": {
+                "type": "string",
+                "description": "Job id from create_*",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "lectureSessionId": {
+                "type": "string",
+                "description": "Lecture id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          }
+        },
+        {
+          "name": "get_card_states",
+          "description": "Get the user's spaced-repetition state (due date, stability, difficulty) for every card in one flashcard set they can read.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "setId": {
+                "type": "string",
+                "description": "Flashcard set id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "setId"
+            ]
+          }
+        },
+        {
+          "name": "get_chat_thread",
+          "description": "Open one of the user's chat threads with all its messages. includeFileUrl=true also returns a time-limited link to the file attached to the thread, when there is one.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "includeFileUrl": {
+                "type": "boolean"
+              },
+              "threadId": {
+                "type": "string",
+                "description": "Thread id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "threadId"
+            ]
+          }
+        },
+        {
+          "name": "get_comment",
+          "description": "Open one comment with its author and the document it is on. Comments on public documents are public.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "commentId": {
+                "type": "string",
+                "description": "Comment id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "commentId"
+            ]
+          }
+        },
+        {
+          "name": "get_course",
+          "description": "Open one course (name, code, school, the user's favorite/like flags). withStats=true adds how many documents of each type it holds. Use list_course_documents for its documents.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "courseId": {
+                "type": "string",
+                "description": "Course id",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "withStats": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "courseId"
+            ]
+          }
+        },
+        {
+          "name": "get_document_content",
+          "description": "Get the text content of a specific document, lecture session, or flashcard set. Use this when you need to read the actual content of a material to answer questions about it. Each call returns at most 12000 characters; long documents are read in parts with page or offset, and the result's note says which part you got and how to read the rest.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "documentId": {
+                "type": "string",
+                "description": "Document ID to reference",
+                "maxLength": 128
+              },
+              "flashcardSetId": {
+                "type": "string",
+                "description": "Flashcard set ID to reference",
+                "maxLength": 128
+              },
+              "lectureSessionId": {
+                "type": "string",
+                "description": "Lecture session ID to reference",
+                "maxLength": 128
+              },
+              "offset": {
+                "type": "integer",
+                "description": "Character offset to start reading from. Pass the nextOffset of the previous result to read the next part of a long document.",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "page": {
+                "type": "integer",
+                "description": "Start reading at this page (e.g. 16 when the student asks about page 16). Works when the text has page headings; the result says if it does not.",
+                "minimum": 1,
+                "maximum": 10000
+              }
+            }
+          }
+        },
+        {
+          "name": "get_document_download",
+          "description": "Check whether the user can download a document's original file today (their plan's daily limit) and get the one-click link to the document page, where the Download button is. The download itself counts against the daily limit when the user presses it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "documentId": {
+                "type": "string",
+                "description": "Document id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "documentId"
+            ]
+          }
+        },
+        {
+          "name": "get_document_metadata",
+          "description": "Get the school and course a document belongs to.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "documentId": {
+                "type": "string",
+                "description": "Document id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "documentId"
+            ]
+          }
+        },
+        {
+          "name": "get_due_cards",
+          "description": "Get the user's spaced-repetition review queue: flashcards due now across all sets (oldest due first), plus how many are due and how many were learned today. limit=0 returns counts only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        {
+          "name": "get_flashcard_set",
+          "description": "Get one flashcard set the user owns, with all its cards (prompt and answer).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "setId": {
+                "type": "string",
+                "description": "Flashcard set id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "setId"
+            ]
+          }
+        },
+        {
+          "name": "get_import_status",
+          "description": "Check a Quizlet import started with import_quizlet.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "jobId": {
+                "type": "string",
+                "description": "jobId from import_quizlet",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "jobId"
+            ]
+          }
+        },
+        {
+          "name": "get_lecture",
+          "description": "Open one of the user's lectures: title, status, notes, transcript and recording details.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "lectureId": {
+                "type": "string",
+                "description": "Lecture id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "lectureId"
+            ]
+          }
+        },
+        {
+          "name": "get_lecture_audio",
+          "description": "Say whether a lecture has a recording (format, length) and get a one-click link to the lecture page, where it plays.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "lectureId": {
+                "type": "string",
+                "description": "Lecture id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "lectureId"
+            ]
+          }
+        },
+        {
+          "name": "get_mind_map",
+          "description": "Check a mind map: pass the jobId from create_mind_map, or a documentId / lectureSessionId for the latest one. Once COMPLETED it includes the concept tree.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "documentId": {
+                "type": "string",
+                "description": "Document id",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "jobId": {
+                "type": "string",
+                "description": "Job id from create_*",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "lectureSessionId": {
+                "type": "string",
+                "description": "Lecture id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          }
+        },
+        {
+          "name": "get_profile",
+          "description": "Get the user's profile: name, username, email, whether a password is set, email-subscription state, notification categories and plan.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "get_quiz",
+          "description": "Load an existing quiz of a course (or one named quiz of that course) so the user can take it again, with its questions and answer options. Spends no AI quota.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "courseId": {
+                "type": "string",
+                "description": "Course id",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "quizId": {
+                "type": "string",
+                "description": "Quiz id of a specific quiz in that course",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "courseId"
+            ]
+          }
+        },
+        {
+          "name": "get_quiz_job",
+          "description": "Check a quiz generation started with generate_quiz: pass the documentId (latest job for that document) or the jobId.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "documentId": {
+                "type": "string",
+                "description": "Document id",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "jobId": {
+                "type": "string",
+                "description": "Job id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          }
+        },
+        {
+          "name": "get_quota_status",
+          "description": "Get the authenticated user's plan tier and current usage against each quota (AI chat, quiz generation, flashcard generation, uploads, downloads, transcription minutes, audio overviews, mind maps). A null limit means unlimited.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "feature": {
+                "type": "string",
+                "description": "Limit the response to one quota feature. Omit to get all of them.",
+                "enum": [
+                  "DOWNLOADS_DAILY",
+                  "AI_CHAT_DAILY",
+                  "QUIZ_GEN_MONTHLY",
+                  "FLASHCARD_GEN_MONTHLY",
+                  "TRANSCRIPTION_MINUTES_MONTHLY",
+                  "PUBLIC_UPLOADS_DAILY",
+                  "AUDIO_OVERVIEW_MONTHLY",
+                  "MIND_MAP_MONTHLY"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "get_referral_summary",
+          "description": "Show the user's Refer & Earn state: their personal invite link, clicks, signups, sales and earnings (pending, cleared, paid), plus their invite points. includeReferrals=true also lists the people they referred.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "includeReferrals": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "name": "get_school",
+          "description": "Open one school (name, abbreviation, course-code prefixes). Use list_schools_courses to browse its courses.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "schoolId": {
+                "type": "string",
+                "description": "School id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "schoolId"
+            ]
+          }
+        },
+        {
+          "name": "get_study_streak",
+          "description": "Get the authenticated user's daily study streak: current streak length, longest streak, whether they already studied today (UTC), and milestone badges (7/30/100/365 days).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "get_upload_job",
+          "description": "Check the progress of an upload started with upload_document or upload_document_from_url. Pass the jobId, or leave it out to list the user's uploads that are still running.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "jobId": {
+                "type": "string",
+                "description": "jobId from upload_document",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          }
+        },
+        {
+          "name": "list_api_keys",
+          "description": "List the user's active API keys (name, prefix, permissions, last used). The key value is never shown again after creation.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "list_chat_threads",
+          "description": "List the user's AI chat threads (newest first, with messages). source='brain' (default) is the study-assistant chat that ask_brain writes to; source='copilot' lists the in-app copilot conversations. Filter by scope or by the document, lecture or flashcard set a chat is about.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "documentId": {
+                "type": "string",
+                "description": "Document id",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "flashcardSetId": {
+                "type": "string",
+                "description": "Flashcard set id",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "lectureSessionId": {
+                "type": "string",
+                "description": "Lecture id",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "GENERAL",
+                  "DOCUMENT",
+                  "LECTURE_SESSION",
+                  "FLASHCARD_SET"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "brain",
+                  "copilot"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "list_course_documents",
+          "description": "List the documents of one course (use list_schools_courses to find the course id), optionally filtered by name, season or year, or get the course's document counts by type.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "counts": {
+                "type": "boolean",
+                "description": "true returns counts by document type instead of a list"
+              },
+              "courseId": {
+                "type": "string",
+                "description": "Course id",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "limit": {
+                "type": "integer",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 50
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "season": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "skip": {
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "year": {
+                "type": "string",
+                "maxLength": 10
+              }
+            },
+            "required": [
+              "courseId"
+            ]
+          }
+        },
+        {
+          "name": "list_favorites",
+          "description": "List the user's favorite courses, documents or schools. Optionally filter by name and page with skip and limit.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "entityType": {
+                "type": "string",
+                "enum": [
+                  "courses",
+                  "documents",
+                  "schools"
+                ]
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              },
+              "query": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "skip": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              }
+            },
+            "required": [
+              "entityType"
+            ]
+          }
+        },
+        {
+          "name": "list_flashcard_sets",
+          "description": "Search the public flashcard library (not just the user's own sets). query matches title and subject.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 60
+              },
+              "query": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "skip": {
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          }
+        },
+        {
+          "name": "list_granted_scopes",
+          "description": "Show which permission groups and scopes this connection currently holds.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "list_lecture_shares",
+          "description": "List the active share links of one of the user's lectures (who can view or edit).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "lectureId": {
+                "type": "string",
+                "description": "Lecture id",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "lectureId"
+            ]
+          }
+        },
+        {
+          "name": "list_lectures",
+          "description": "List the user's recorded lectures, newest edit first, optionally filtered by title.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 50
+              },
+              "query": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "skip": {
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          }
+        },
+        {
+          "name": "list_my_comments",
+          "description": "List the comments the user has written, newest first, each with the document it is on. Page with skip and limit.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              },
+              "skip": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              }
+            }
+          }
+        },
+        {
+          "name": "list_my_courses_schools",
+          "description": "List the courses or the schools the user created, optionally filtered by name.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 50
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "skip": {
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "courses",
+                  "schools"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        {
+          "name": "list_my_documents",
+          "description": "List the documents the user uploaded. scope=all (default) filters by name, season, year or type; processing shows uploads still being processed; stats and counts give totals by document type; quiz_sources lists the documents a quiz can be generated from.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 50
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "processing",
+                  "stats",
+                  "counts",
+                  "quiz_sources"
+                ],
+                "default": "all"
+              },
+              "season": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "skip": {
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "type": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "year": {
+                "type": "string",
+                "maxLength": 10
+              }
+            }
+          }
+        },
+        {
+          "name": "list_my_recent_materials",
+          "description": "List the authenticated user's own finished documents and lecture notes, newest first (kind, id, title, createdAt, course, courseId). Call it FIRST for \"my most recent note\", \"my last document\" or \"my notes on X\" (put X in query), and for a request about \"my document\" when none is open. Then read the one you pick with the document-content tool: pass its id as documentId for kind document, or as lectureSessionId for kind lecture. courseId is the id for course-scoped actions such as quizzes and is null when the item has no course. This lists only the user's own items, not the public library.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 8,
+                "minimum": 1,
+                "maximum": 20
+              },
+              "query": {
+                "type": "string",
+                "description": "Optional words from a title (\"biology\", \"chapter 3\") to filter by, for \"my notes on X\". Omit this field to list the most recent materials; never pass placeholder text like None.",
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        {
+          "name": "list_notifications",
+          "description": "Page the user's notification history, newest first.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 50
+              },
+              "skip": {
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 100000
+              }
+            }
+          }
+        },
+        {
+          "name": "list_plans",
+          "description": "List the paid plans (Premium, Pro) with their billing periods and prices. Use the id with upgrade_plan.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "list_quizzes",
+          "description": "Search the public quiz library by course, school or text (all published quizzes, not just the user's).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 60
+              },
+              "query": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "skip": {
+                "type": "integer",
+                "default": 0,
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          }
+        },
+        {
+          "name": "list_support_tickets",
+          "description": "List the support messages this user has sent, newest first.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 50
+              }
+            }
+          }
+        },
+        {
+          "name": "request_scopes",
+          "description": "Ask for more permissions. Returns a one-click approval link for the user; after they approve, the new permissions apply on the next call. Connections made with an API key have fixed permissions: create a new key instead.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tiers": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "description": "Ask the user, never choose for them. Which permission groups to ask for.",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "write",
+                    "destructive",
+                    "billing",
+                    "account",
+                    "connections",
+                    "support",
+                    "keys"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "tiers"
+            ]
+          }
+        }
+      ]
     },
     {
       "slug": "upapi",
@@ -1100,10 +2290,1578 @@
         "Productivity"
       ],
       "accentColor": "#C7D400",
-      "build": false,
-      "toolsSource": "none",
-      "tools": [],
-      "blocked": "tool file held back: tools/list needs a sign-in (401); the server exposes many direct tools (for example call_op and search_ops), not the Code Mode pair the README describes, and their definitions could not be exported without hand copying"
+      "build": true,
+      "toolsSource": "live: tool definitions (name, description, input schema) copied from the schemas an already-connected, authenticated MCP client session showed on 2026-12-24; read-only listing, no tool was called; no token was read or reused. The raw tools/list over HTTP needs a token (401 without one), so it was not used. This connection holds every permission tier, so the 63 tools listed are the full set it reaches",
+      "tools": [
+        {
+          "name": "call_op",
+          "description": "Run one upAPI operation by slug. Discover slugs and their parameters with `search_ops` first. Costs the operation's own quota units per call (1 for most, more for search/browser-backed ones) - the exact figure is in the search result. Failures come back as a tool error carrying upAPI's error code, not as a broken session.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "The operation's own arguments, matching the parameters `search_ops` listed for it. Omit for an operation that takes none."
+              },
+              "slug": {
+                "type": "string",
+                "description": "Operation slug exactly as `search_ops` returned it, e.g. \"github-repo.get\"."
+              }
+            },
+            "required": [
+              "slug"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "connect_platform",
+          "description": "Connects a platform login (cookies), not an AI app connection. Returns a one-time link and steps for the user to log in and hand upAPI their session. Relay the steps; never ask for cookies in chat. Refused for API keys.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Optional account name"
+              },
+              "platform": {
+                "type": "string",
+                "description": "Platform",
+                "enum": [
+                  "tiktok",
+                  "instagram",
+                  "linkedin",
+                  "twitter",
+                  "reddit",
+                  "facebook",
+                  "wellfound",
+                  "contra",
+                  "github",
+                  "discord"
+                ]
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "platform"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "github_repo_get",
+          "description": "Fetch metadata (stars, forks, topics, license, dates) for a public GitHub repository via the REST API.\n\nupAPI operation `github-repo.get` (Developer Tools). Costs 1 unit of monthly quota per call.",
+          "inputSchema": {
+            "type": "object",
+            "title": "Input",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "title": "Owner",
+                "description": "Repo owner (user or org)",
+                "minLength": 1,
+                "maxLength": 39,
+                "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+              },
+              "repo": {
+                "type": "string",
+                "title": "Repo",
+                "description": "Repo name",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9._-]*[A-Za-z0-9_-][A-Za-z0-9._-]*$"
+              }
+            },
+            "required": [
+              "owner",
+              "repo"
+            ]
+          }
+        },
+        {
+          "name": "search_ops",
+          "description": "Find upAPI operations to call. upAPI is an API marketplace: 110 operations across 9 categories (Developer Tools, Finance, Maps, Media, SEO tools, Search, Social Media, Tools, Utility) - web search, any web page as Markdown, screenshots, text from images and PDFs, audio and video transcription, Google Maps places and reviews, Instagram profiles and posts, TikTok profiles and videos, Reddit posts, job listings, GitHub repositories and issues, crypto prices. Ask in plain words. Returns each match with its slug, what it does, its parameters, and what one call costs in quota units. Run one with `call_op`.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "description": "Restrict to one catalog category, e.g. \"Search\", \"Developer Tools\", \"Maps\". Case-insensitive."
+              },
+              "limit": {
+                "type": "integer",
+                "description": "Maximum operations to return. Defaults to 10.",
+                "default": 10,
+                "minimum": 1,
+                "maximum": 50
+              },
+              "query": {
+                "type": "string",
+                "description": "What you want to do, in plain words - e.g. \"search the web\", \"github repository stats\", \"convert currency\". Pass an empty string to browse everything."
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "web_search_post",
+          "description": "Search the web and get structured results (titles, URLs, snippets). Asks DuckDuckGo first, then Yahoo and Brave if DuckDuckGo does not answer. No browser, fast.\n\nupAPI operation `web-search.post` (Search). Costs 1 unit of monthly quota per call.",
+          "inputSchema": {
+            "type": "object",
+            "title": "Input",
+            "properties": {
+              "maxResults": {
+                "type": "integer",
+                "title": "Maxresults",
+                "description": "Max results to return",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 100
+              },
+              "query": {
+                "type": "string",
+                "title": "Query",
+                "description": "Search query",
+                "minLength": 1
+              },
+              "region": {
+                "type": "string",
+                "title": "Region",
+                "description": "Region code (wt-wt=global, us-en, uk-en, etc)",
+                "default": "wt-wt"
+              },
+              "timeLimit": {
+                "title": "Timelimit",
+                "description": "Only results from the last day (d), week (w), month (m) or year (y)",
+                "default": null,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "d",
+                      "w",
+                      "m",
+                      "y"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        },
+        {
+          "name": "accept_invitation",
+          "description": "Accept an invitation addressed to your email.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "invitationId": {
+                "type": "string",
+                "description": "Invitation id"
+              }
+            },
+            "required": [
+              "invitationId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "assign_operation_to_product",
+          "description": "Add an operation to a product, or send it back to the default product.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "description": "Kind",
+                "enum": [
+                  "hosted",
+                  "api"
+                ]
+              },
+              "operationId": {
+                "type": "string",
+                "description": "Operation id"
+              },
+              "productId": {
+                "type": "string",
+                "description": "Product id"
+              },
+              "remove": {
+                "type": "boolean",
+                "description": "Remove instead of add"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "productId",
+              "operationId",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "billing_status",
+          "description": "Current plan, renewal date, trial, quota used and remaining.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "change_password",
+          "description": "Set a new password. Accounts that already have one must also pass currentPassword.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "currentPassword": {
+                "type": "string",
+                "description": "Required if a password is already set"
+              },
+              "newPassword": {
+                "type": "string",
+                "description": "At least 8 characters"
+              }
+            },
+            "required": [
+              "newPassword"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "check_platform_account",
+          "description": "Re-checks a connected platform login and updates its status. Runs one metered operation where a reliable check exists.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "From list_platform_accounts"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "complete_onboarding",
+          "description": "Mark the welcome checklist done.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "create_api_key",
+          "description": "Ask the user which permissions the key needs; never choose for them. Creates a key and returns the secret once. Omit tiers for all. mode \"test\" mints a upapi_test_ key that answers every operation with a sample, never spends units and cannot use account tools.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "description": "live (default) or test",
+                "enum": [
+                  "live",
+                  "test"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "description": "Key name"
+              },
+              "tiers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Tier"
+                }
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "create_product",
+          "description": "Group operations into a product.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "description": "About"
+              },
+              "name": {
+                "type": "string",
+                "description": "Name"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "create_support_ticket",
+          "description": "Send a support request; the team replies by email.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "File name"
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "File URL"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "body": {
+                "type": "string",
+                "description": "What happened, what you expected"
+              },
+              "subject": {
+                "type": "string",
+                "description": "Short subject"
+              },
+              "type": {
+                "type": "string",
+                "description": "Kind",
+                "enum": [
+                  "problem",
+                  "feature_request",
+                  "question",
+                  "other"
+                ]
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "subject",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "create_upload_url",
+          "description": "A presigned upload URL for a file input of an operation.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "contentType": {
+                "type": "string",
+                "description": "MIME type"
+              },
+              "fileName": {
+                "type": "string",
+                "description": "Name"
+              },
+              "size": {
+                "type": "integer",
+                "description": "Bytes"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "fileName",
+              "contentType",
+              "size"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "create_user_api",
+          "description": "Publish a remote HTTP API as an operation.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "description": "Category"
+              },
+              "description": {
+                "type": "string",
+                "description": "What it does"
+              },
+              "execution": {
+                "type": "object",
+                "properties": {
+                  "bodyMode": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "passthrough",
+                      "template"
+                    ]
+                  },
+                  "headers": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "httpMethod": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "POST",
+                      "PUT",
+                      "DELETE"
+                    ]
+                  },
+                  "remoteUrl": {
+                    "type": "string"
+                  },
+                  "timeoutMs": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "remoteUrl"
+                ],
+                "additionalProperties": false
+              },
+              "inputFields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "description": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "name": {
+                "type": "string",
+                "description": "Name"
+              },
+              "secretHeaders": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "slug": {
+                "type": "string",
+                "description": "lowercase-with-dots-or-hyphens"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "name",
+              "slug",
+              "execution",
+              "inputFields"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "delete_account",
+          "description": "Ask the user to confirm the workspace name before calling; never decide for them. Permanently closes the account and deletes the workspace, its keys, APIs, functions and data (support can restore from backups on request). Cancels the paid plan first; a plan bought through Apple, Google or Amazon only the user can cancel, so when the answer has storeNotice, show it to them word for word. Needs a confirmToken; owner only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "confirmToken": {
+                "type": "string",
+                "description": "From the CONFIRMATION_REQUIRED reply."
+              },
+              "workspaceName": {
+                "type": "string",
+                "description": "Exact workspace name, as a typo guard"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "workspaceName"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "delete_hosted_function",
+          "description": "Deletes a function. Needs a confirmToken.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "confirmToken": {
+                "type": "string",
+                "description": "From the CONFIRMATION_REQUIRED reply."
+              },
+              "slug": {
+                "type": "string",
+                "description": "Slug"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "slug"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "delete_product",
+          "description": "Deletes a product; its operations move to the default product. Needs a confirmToken.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "confirmToken": {
+                "type": "string",
+                "description": "From the CONFIRMATION_REQUIRED reply."
+              },
+              "productId": {
+                "type": "string",
+                "description": "Product id"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "productId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "delete_user_api",
+          "description": "Deletes a published API. Needs a confirmToken.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "confirmToken": {
+                "type": "string",
+                "description": "From the CONFIRMATION_REQUIRED reply."
+              },
+              "slug": {
+                "type": "string",
+                "description": "Slug"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "slug"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "deploy_hosted_function",
+          "description": "Create a function from code.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "description": "Category"
+              },
+              "code": {
+                "type": "string",
+                "description": "Source"
+              },
+              "description": {
+                "type": "string",
+                "description": "About"
+              },
+              "inputFields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "description": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "name": {
+                "type": "string",
+                "description": "Name"
+              },
+              "secrets": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "slug": {
+                "type": "string",
+                "description": "Slug"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "timeoutMs": {
+                "type": "integer"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "name",
+              "slug",
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "disconnect",
+          "description": "Revokes a connected app immediately. Needs a confirmToken.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "clientId": {
+                "type": "string",
+                "description": "Client id from list_connections"
+              },
+              "confirmToken": {
+                "type": "string",
+                "description": "From the CONFIRMATION_REQUIRED reply."
+              }
+            },
+            "required": [
+              "clientId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "disconnect_platform_account",
+          "description": "Deletes a stored platform login (cookies), not an AI app connection. Needs a confirmToken. Refused for API keys.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "confirmToken": {
+                "type": "string",
+                "description": "From the CONFIRMATION_REQUIRED reply."
+              },
+              "id": {
+                "type": "string",
+                "description": "From list_platform_accounts"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "export_data",
+          "description": "Profile, workspace, members, keys (prefixes only), BYO APIs, hosted functions, products and 30 days of call logs (all we keep) as JSON. Large exports return a download link.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_account_summary",
+          "description": "Plan, role, usage and workspace summary.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_connect_links",
+          "description": "Install links for Claude, Cursor, VS Code, Claude Code, Codex and OpenCode.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "agent": {
+                "type": "string",
+                "description": "Optional agent id"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_hosted_function",
+          "description": "One function including its code.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "description": "Slug"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "slug"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_profile",
+          "description": "Your name, email, workspace and role.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_proxy_config",
+          "description": "Proxy URLs used for outbound requests.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_referral",
+          "description": "Your referral link and earnings.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_usage",
+          "description": "Monthly units used and remaining, per-minute limits, trial cap, compute and hosted-function usage, broken down by key and connected client.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "invite_member",
+          "description": "Ask the user who to invite and with which role; never choose for them. Emails an invitation (admin or owner).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "description": "Invitee email"
+              },
+              "role": {
+                "type": "string",
+                "description": "Role",
+                "enum": [
+                  "member",
+                  "admin"
+                ]
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "email"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_api_keys",
+          "description": "Keys with name, prefix, mode (live or test), scopes, last used.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_call_logs",
+          "description": "Recent operation calls with status, caller and cost.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "description": "Operation slug"
+              },
+              "page": {
+                "type": "integer",
+                "description": "1-based page"
+              },
+              "status": {
+                "type": "string",
+                "description": "Filter",
+                "enum": [
+                  "success",
+                  "error"
+                ]
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_connections",
+          "description": "AI apps connected to this account and when each last ran.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_granted_scopes",
+          "description": "Tiers and scopes this connection holds.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_hosted_functions",
+          "description": "Your deployed functions.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_invites",
+          "description": "Pending invitations.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_members",
+          "description": "Workspace members and roles.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_plans",
+          "description": "Plans with price, monthly quota and limits.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_platform_accounts",
+          "description": "Platform logins (cookies) connected to this workspace, not AI apps: platform, account, status, last check. Never returns cookies.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "string",
+                "description": "Optional slug"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_products",
+          "description": "Products and the operations in each.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_support_tickets",
+          "description": "Your earlier support requests.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_user_apis",
+          "description": "Remote-URL APIs you published to your workspace.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "manage_subscription",
+          "description": "cancel (at period end), refund (last payment, revokes access) or open the billing portal. cancel and refund need a confirmToken.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "description": "Action",
+                "enum": [
+                  "cancel",
+                  "resume",
+                  "refund",
+                  "portal"
+                ]
+              },
+              "confirmToken": {
+                "type": "string",
+                "description": "From the CONFIRMATION_REQUIRED reply."
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "register_push_token",
+          "description": "Register a device push token for notifications.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "previousToken": {
+                "type": "string",
+                "description": "Token being rotated out"
+              },
+              "provider": {
+                "type": "string",
+                "description": "Provider",
+                "enum": [
+                  "fcm",
+                  "apns"
+                ]
+              },
+              "token": {
+                "type": "string",
+                "description": "Device token"
+              }
+            },
+            "required": [
+              "token",
+              "provider"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "remove_member",
+          "description": "Remove a member from the workspace. Needs a confirmToken.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "confirmToken": {
+                "type": "string",
+                "description": "From the CONFIRMATION_REQUIRED reply."
+              },
+              "userId": {
+                "type": "string",
+                "description": "Member user id"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "userId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "remove_push_token",
+          "description": "Unregister a device push token.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string",
+                "description": "Provider",
+                "enum": [
+                  "fcm",
+                  "apns"
+                ]
+              },
+              "token": {
+                "type": "string",
+                "description": "Device token"
+              }
+            },
+            "required": [
+              "token",
+              "provider"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "request_scopes",
+          "description": "Returns a click-ready link where the user grants more permission tiers to this connection, moves it to another of their workspaces (workspace), or both. Nothing changes until they approve.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tiers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Tier"
+                }
+              },
+              "workspace": {
+                "type": "string",
+                "description": "Workspace id to move this connection to (it works in one workspace at a time). Pass the id from an ORG_MISMATCH next."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "revoke_api_key",
+          "description": "Deletes a key immediately. Needs a confirmToken.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "confirmToken": {
+                "type": "string",
+                "description": "From the CONFIRMATION_REQUIRED reply."
+              },
+              "keyId": {
+                "type": "string",
+                "description": "Key id"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "keyId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "revoke_invite",
+          "description": "Cancel a pending invitation.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "invitationId": {
+                "type": "string",
+                "description": "Invitation id"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "invitationId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "rotate_api_key",
+          "description": "Creates a replacement with the same scopes and returns the secret once; the old key keeps working until you revoke it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "keyId": {
+                "type": "string",
+                "description": "Key id"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "keyId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_proxy_config",
+          "description": "Replace the proxy URL list.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "proxyUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Proxy URL"
+                }
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "proxyUrls"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "test_proxy_config",
+          "description": "Check that a proxy URL works.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "proxyUrl": {
+                "type": "string",
+                "description": "Proxy URL"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "proxyUrl"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_hosted_function",
+          "description": "Change code, description, secrets, input fields, category, tags or timeout. Secrets you leave out of the patch are kept.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "patch": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "slug": {
+                "type": "string",
+                "description": "Slug"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "slug",
+              "patch"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_member_role",
+          "description": "Change a member between member and admin.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "description": "Role",
+                "enum": [
+                  "member",
+                  "admin"
+                ]
+              },
+              "userId": {
+                "type": "string",
+                "description": "Member user id"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "userId",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_notification_prefs",
+          "description": "Read or change in-app tips and prompts and usage-alert emails. Omit both fields to just read.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tipsAndPromptsEnabled": {
+                "type": "boolean",
+                "description": "Show tips and prompts"
+              },
+              "usageAlertEmailsEnabled": {
+                "type": "boolean",
+                "description": "Email me when a workspace I manage nears or reaches its limit"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_product",
+          "description": "Rename or redescribe a product.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "description": "About"
+              },
+              "name": {
+                "type": "string",
+                "description": "Name"
+              },
+              "productId": {
+                "type": "string",
+                "description": "Product id"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "productId",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_profile",
+          "description": "Change your display name or avatar URL.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "avatarUrl": {
+                "type": "string",
+                "description": "Avatar image URL"
+              },
+              "name": {
+                "type": "string",
+                "description": "Display name"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_referral_ui_state",
+          "description": "Dismiss or answer the referral prompts.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "patch": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "patch"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_user_api",
+          "description": "Change one of your published APIs. Fields you leave out of the patch keep their stored value, including secret headers.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "patch": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "slug": {
+                "type": "string",
+                "description": "Slug"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "slug",
+              "patch"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "update_workspace",
+          "description": "Rename the workspace (admin or owner).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Workspace name, 2-60 characters"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "upgrade_plan",
+          "description": "Returns a one-click checkout link for a plan. Ask the user which plan; never choose for them.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "string",
+                "description": "Plan slug from list_plans"
+              },
+              "organizationId": {
+                "type": "string",
+                "description": "Approved workspace id only."
+              }
+            },
+            "required": [
+              "plan"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
     },
     {
       "slug": "uptimely",

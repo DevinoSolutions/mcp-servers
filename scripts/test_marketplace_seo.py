@@ -44,7 +44,7 @@ def load(path):
 
 TERMS = {k: v["primary"] for k, v in load(ROOT / "seo-terms.json").items() if not k.startswith("$")}
 PRODUCTS = load(OUT / "products.json")["products"]
-HELD_BACK = {"videofy", "statify", "unotes", "upapi"}
+HELD_BACK = {"videofy"}
 INSTALL = {s["name"]: s for s in load(ROOT / "install-links.json")["servers"]}
 REGISTRY = load(ROOT / "registry" / "registry-copy.json")
 PLUGINS = {p.parents[1].name: load(p) for p in sorted(ROOT.glob("*/.cursor-plugin/plugin.json"))}
