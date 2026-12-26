@@ -55,7 +55,7 @@ The server is remote, so there is nothing to run locally. It signs you in with O
 
 **Claude and ChatGPT:** add `https://app.pubfly.io/api/mcp` as a custom connector (remote MCP server, OAuth sign-in).
 
-**Any other MCP client:** Streamable HTTP endpoint `https://app.pubfly.io/api/mcp`. It is also published in the official MCP Registry as `now.publify/publify`.
+**Any other MCP client:** Streamable HTTP endpoint `https://app.pubfly.io/api/mcp`. It is also published in the official MCP Registry as `io.pubfly/pubfly`.
 
 ## How the tools appear
 
