@@ -546,7 +546,7 @@
     {
       "name": "videofy",
       "displayName": "Videofy",
-      "description": "Marketing video: describe a video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.",
+      "description": "Marketing video: describe a video in one sentence and Videofy makes it with your product's words, logo and colors, plus music.",
       "mcpUrl": "https://app.videofy.now/api/mcp",
       "docs": "https://github.com/DevinoSolutions/mcp-servers/tree/main/videofy",
       "homepage": "https://videofy.now/llms.txt",

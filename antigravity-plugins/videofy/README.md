@@ -1,6 +1,6 @@
 # Videofy for Antigravity
 
-Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.
+Describe a marketing video in one sentence and Videofy makes it with your product's words, logo and colors, plus music.
 
 This plugin connects [Google Antigravity](https://antigravity.google) to the hosted Videofy MCP server at `https://app.videofy.now/api/mcp` (Streamable HTTP). There is nothing to run locally and no API key: the first time the agent calls the server, a browser window opens on the Videofy sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. You need an account at https://videofy.now.
 

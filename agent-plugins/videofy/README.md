@@ -1,6 +1,6 @@
 # Videofy power
 
-Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.
+Describe a marketing video in one sentence and Videofy makes it with your product's words, logo and colors, plus music.
 
 This power connects Kiro to the hosted Videofy MCP server at `https://app.videofy.now/api/mcp` (Streamable HTTP). There is nothing to run locally and no API key: the first time Kiro calls the server, a browser window opens on the Videofy sign-in and consent screen (OAuth 2.1 with PKCE and dynamic client registration), where you choose what the agent may do. You need an account at https://videofy.now.
 

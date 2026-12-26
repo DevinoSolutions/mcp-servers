@@ -1,6 +1,6 @@
 # Videofy MCP server
 
-Describe a marketing video in one sentence and Videofy plans it, records your real product, narrates it in your voice and edits it.
+Describe a marketing video in one sentence and Videofy makes it with your product's words, logo and colors, plus music.
 
 ![Videofy](assets/logo.png)
 
