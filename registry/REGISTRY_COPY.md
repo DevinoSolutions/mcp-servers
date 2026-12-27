@@ -283,7 +283,7 @@ Registry name: `now.videofy/videofy` (live version 1.0.0)
 | Field | Live | Proposed |
 |---|---|---|
 | Title | Videofy | Videofy: Marketing Video (24) |
-| Description | Marketing videos from one sentence: records your real product, narrates in your voice, edits. (93) | Marketing video from one sentence, made with your product's words, logo and colors, plus music. (95 of 100) |
+| Description | Marketing videos from one sentence: records your real product, narrates in your voice, edits. (93) | Make a short motion graphics video for your product from one sentence, with your logo and colours. (98 of 100) |
 
 Proposed GitHub topics: `marketing-video`, `video-generation`, `videofy`, `ugc`
 
