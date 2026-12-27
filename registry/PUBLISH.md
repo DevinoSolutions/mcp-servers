@@ -36,7 +36,7 @@ curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=<name>"
 | DoDomain | `io.dodomain/mcp` | dodomain.io | http | 1.0.1 | 1.0.2 | `registry/manifests/dodomain/server.json` (this repo) |
 | uNotes | `net.unotes/unotes` | unotes.net | http | 1.0.1 | 1.0.2 | `registry/manifests/unotes/server.json` (this repo) |
 | upAPI | `io.upapi/upapi` | upapi.io | dns | 1.0.0 | 1.0.1 | `registry/manifests/upapi/server.json` (this repo) |
-| Videofy | `now.videofy/videofy` | videofy.now | dns | 1.0.0 | 1.0.1 | `registry/manifests/videofy/server.json` (this repo) |
+| Videofy | `now.videofy/videofy` | videofy.now | dns | 1.0.1 | 1.0.2 | `registry/manifests/videofy/server.json` (this repo) |
 | SafeMeet | `now.safemeet/safemeet` | safemeet.now | **none yet** | not listed | 1.0.0 | `registry/manifests/safemeet/server.json` (this repo) |
 | GetItDone | `com.nowgetitdone/getitdone` | nowgetitdone.com | dns | 1.0.2 | 1.1.1 | `server.json` in DevinoSolutions/GetItDone (PR #1737) |
 | Postify | `com.usepostify/postify` | usepostify.com | http | 1.0.1 | 1.0.2 | `server.json` in DevinoSolutions/postify (PR #1661) |
