@@ -243,6 +243,27 @@ def link_problems(links, url):
     return problems
 
 
+KIRO_LINE_RE = re.compile(r"^\*\*Kiro:\*\* \[[^\]]+\]\((https://kiro\.dev/launch/mcp/add\?[^)\s]+)\)", re.M)
+
+
+def kiro_link_problems(text, slug, url):
+    """What is wrong with the "Add to Kiro" line in a product README (kiro.dev/docs/mcp/share/)."""
+    found = KIRO_LINE_RE.findall(text)
+    if len(found) != 1:
+        return [f"expected one **Kiro:** one-click line, found {len(found)}"]
+    query = parse_qs(urlparse(found[0]).query)
+    if query.get("name") != [slug]:
+        return [f"Kiro link name {query.get('name')!r} != {slug!r}"]
+    try:
+        config = json.loads(query.get("config", [""])[0])
+    except ValueError as exc:
+        return [f"Kiro link config cannot be decoded: {exc}"]
+    expected = {"url": url, "disabled": False, "autoApprove": []}
+    if config != expected:
+        return [f"Kiro link config {config!r} != {expected!r}"]
+    return []
+
+
 def check_install_links(report, slug, url, entry):
     where = f"install-links.json servers[{slug}]"
     links = entry.get("links") or {}
@@ -479,6 +500,11 @@ def main(argv):
             for key, link in links.items():
                 if folder in installed and installed[folder].get(key) != link:
                     report.fail("mcp-url", f"README.md row for {folder}: {key} link differs from install-links.json")
+    for slug in sorted(products):
+        product_readme = root / slug / "README.md"
+        if product_readme.is_file():
+            for problem in kiro_link_problems(product_readme.read_text(encoding="utf-8"), slug, products[slug]):
+                report.fail("mcp-url", f"{slug}/README.md: {problem}")
     gemini = tree.json(root / "gemini-extension.json") if (root / "gemini-extension.json").is_file() else None
     for slug, server in ((gemini or {}).get("mcpServers") or {}).items():
         url = server.get("httpUrl") if isinstance(server, dict) else None

@@ -201,6 +201,28 @@ class CheckPackages(unittest.TestCase):
         self.edit_json("agent-plugins/caly/mcp.json", lambda d: d["mcpServers"]["caly"].update(url="https://example.invalid/mcp"))
         self.assert_fails("mcp-url")
 
+    def test_a_product_readme_without_its_kiro_line_fails(self):
+        self.edit("caly/README.md", lambda text: re.sub(r"^\*\*Kiro:\*\*[^\n]*\n\n", "", text, count=1, flags=re.M))
+        self.assert_fails("mcp-url")
+
+    def test_a_kiro_link_for_another_endpoint_fails(self):
+        self.edit("caly/README.md", lambda text: re.sub(r"(?m)^(\*\*Kiro:\*\*.*)mcp\.trycaly\.com", r"\1example.invalid", text, count=1))
+        self.assert_fails("mcp-url")
+
+    def test_every_product_readme_kiro_link_decodes_to_its_server(self):
+        # kiro.dev/docs/mcp/share/: ?name=<server>&config=<urlencoded {"url","disabled","autoApprove"}>
+        from urllib.parse import parse_qs, urlparse
+        products = sorted(p.parent for p in ROOT.glob("*/mcp.json"))
+        self.assertGreater(len(products), 0)
+        for folder in products:
+            (name, server), = json.loads((folder / "mcp.json").read_text(encoding="utf-8"))["mcpServers"].items()
+            links = re.findall(r"^\*\*Kiro:\*\* \[[^\]]+\]\((\S+?)\)$", (folder / "README.md").read_text(encoding="utf-8"), re.M)
+            self.assertEqual(len(links), 1, folder.name)
+            query = parse_qs(urlparse(links[0]).query)
+            self.assertTrue(links[0].startswith("https://kiro.dev/launch/mcp/add?"), folder.name)
+            self.assertEqual(query["name"], [name], folder.name)
+            self.assertEqual(json.loads(query["config"][0]), {"url": server["url"], "disabled": False, "autoApprove": []}, folder.name)
+
     def test_a_duplicate_json_key_fails(self):
         self.edit("copilot-plugins/caly/plugin.json",
                   lambda text: text.replace('"license": "MIT",', '"license": "MIT",' + NL + '  "license": "GPL",', 1))

@@ -24,6 +24,8 @@ The server is remote, so there is nothing to run locally. It signs you in with O
 }
 ```
 
+**Kiro:** [add the server in one click](https://kiro.dev/launch/mcp/add?name=postify&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.usepostify.com%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
 **Cline:** ask Cline to "install the Postify MCP server from https://github.com/DevinoSolutions/mcp-servers/tree/main/postify" (it follows [llms-install.md](llms-install.md)), or add this to `cline_mcp_settings.json`:
 
 ```json

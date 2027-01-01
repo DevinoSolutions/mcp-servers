@@ -38,6 +38,8 @@ The server is remote, so there is nothing to run locally. It signs you in with O
 }
 ```
 
+**Kiro:** [add the server in one click](https://kiro.dev/launch/mcp/add?name=pubfly&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.pubfly.io%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
 **VS Code (Copilot agent mode):** add to `.vscode/mcp.json`:
 
 ```json
